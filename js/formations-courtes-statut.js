@@ -74,6 +74,11 @@
       var code = codeDuTitre(p.textContent), s = code && session(code); if (!s || p.querySelector('.fcs-badge')) return;
       p.appendChild(badge(statut(s, j)));
     });
+    // 4 bis. Listes de choix (page Contact) : une session commencée ou terminée n'est plus proposée.
+    [].forEach.call(document.querySelectorAll('option[data-fc]'), function (o) {
+      var s = session(o.getAttribute('data-fc')); if (!s) return; var st = statut(s, j);
+      if ((st === 'en_cours' || st === 'terminee') && !o.selected) o.parentNode.removeChild(o);
+    });
     // 5. Page Formations courtes : encart « formations réalisées » avec la chaîne WhatsApp
     var colonne = document.querySelector('.fcx-fiche') && document.querySelector('.fcx-fiche').parentNode;
     var finies = SESSIONS.filter(function (s) { return statut(s, j) === 'terminee'; });
