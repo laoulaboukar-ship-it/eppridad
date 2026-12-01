@@ -34,7 +34,13 @@ async function sdb(queryFn, fallback){
 }
 
 function getDBv30(){
-  if(!_db) _db = supabase.createClient(SUPA_URL, SUPA_KEY);
+  if(!_db){
+    _db = supabase.createClient(SUPA_URL, SUPA_KEY);
+    // Sécurité (lot 3C) : les données des apprenants ne se lisent plus directement dans les tables.
+    // La Direction passe par admin_lire / admin_ecrire, l'apprenant par apprenant_lire / apprenant_ecrire.
+    const fromDirect = _db.from.bind(_db);
+    _db.from = function(table){ return routerTable(table) || fromDirect(table); };
+  }
   return _db;
 }
 
@@ -3781,7 +3787,8 @@ async function adminSecure(fonction, params){
 // Les inscriptions, contacts et commandes ne sont plus lus ni modifiés directement dans les tables :
 // le serveur vérifie la session de la Direction (admin_lire / admin_modifier). Les envois des formulaires
 // publics (inscription, contact, commande) ne changent pas.
-var ADMIN_TABLES_SECURISEES = ['inscriptions', 'contacts', 'commandes_marketplace', 'etudiants', 'notes', 'paiements', 'scolarite', 'absences'];
+var ADMIN_TABLES_SECURISEES = ['inscriptions', 'contacts', 'commandes_marketplace', 'etudiants', 'notes', 'paiements', 'scolarite', 'absences',
+  'acces_formations', 'certificats', 'progression_apprenant', 'resultats_quiz', 'soumissions_exercices', 'notifications_etudiant', 'quiz_questions'];
 async function adminLireRest(table, o){
   const r = await adminSecure('admin_lire', { p_table: table, p_requete: { select: o.select || '*', order: o.order || null, limit: o.limit || null, filters: o.filters || [] } });
   return Array.isArray(r.data) ? r.data : [];
@@ -3791,7 +3798,42 @@ async function adminModifierRest(table, filtres, champs){
   return null;
 }
 // Imite db.from(table) de supabase-js (select, eq, gte, lte, in, order, limit, single…) et renvoie { data, error }.
+// Les écritures (insert / update / delete) passent par admin_ecrire, ou admin_modifier pour les colonnes autorisées.
 function adminTable(table){
+  return tableSecurisee(table, adminLireRest, function(action, filtres, champs){
+    if(action === 'update' && (ADMIN_CONTENUS[table] || []).indexOf('update') < 0) return adminModifierRest(table, filtres, champs);
+    return adminEcrire(table, action, filtres, champs);
+  });
+}
+// ── DONNÉES DES APPRENANTS EN LIGNE (sécurité, lot 3C) ────────────────────────────────────────
+var TABLES_APPRENANT = ['acces_formations', 'certificats', 'progression_apprenant', 'resultats_quiz', 'soumissions_exercices', 'notifications_etudiant'];
+function jetonApprenant(){ try{ return localStorage.getItem('eppr_session_token_v30') || ''; }catch(_){ return ''; } }
+async function apprenantRpc(fonction, params){
+  const { data, error } = await _db.rpc(fonction, Object.assign({ p_matricule: _s.matricule, p_token: jetonApprenant() }, params));
+  if(error) throw new Error(error.message || 'Action refusée par le serveur.');
+  if(data && data.ok) return data;
+  if(data && data.code === 'SESSION'){
+    if(typeof forceLogout === 'function') forceLogout('Votre session a expiré. Reconnectez-vous pour retrouver vos formations.');
+  }
+  throw new Error((data && data.message) || 'Action refusée par le serveur.');
+}
+async function apprenantLireRest(table, o){
+  const r = await apprenantRpc('apprenant_lire', { p_table: table, p_requete: { select: o.select || '*', order: o.order || null, limit: o.limit || null, filters: o.filters || [] } });
+  return Array.isArray(r.data) ? r.data : [];
+}
+function apprenantTable(table){
+  return tableSecurisee(table, apprenantLireRest, function(action, filtres, champs){
+    const lignes = Array.isArray(champs) ? champs : [champs];
+    return lignes.reduce((p, c) => p.then(() => apprenantRpc('apprenant_ecrire', { p_table: table, p_action: action, p_filtres: filtres || [], p_champs: c || {} })), Promise.resolve());
+  });
+}
+// Choisit le chemin sécurisé pour une table protégée ; null = lecture directe habituelle.
+function routerTable(table){
+  if(typeof _s === 'undefined' || !_s || !TABLES_APPRENANT) return null;
+  if(_s.role === 'admin') return (TABLES_APPRENANT.indexOf(table) > -1 || table === 'quiz_questions') ? adminTable(table) : null;
+  return TABLES_APPRENANT.indexOf(table) > -1 ? apprenantTable(table) : null;
+}
+function tableSecurisee(table, lire, ecrire){
   const q = { select: '*', filters: [], order: null, limit: null, mode: null };
   const filtre = op => (c, v) => { q.filters.push({ col: c, val: op + '.' + v }); return b; };
   const b = {
@@ -3802,11 +3844,28 @@ function adminTable(table){
     limit(n){ q.limit = n; return b; },
     single(){ q.mode = 'single'; return b; },
     maybeSingle(){ q.mode = 'maybe'; return b; },
-    then(ok, ko){ return executer().then(ok, ko); }
+    then(ok, ko){ return executer().then(ok, ko); },
+    catch(ko){ return executer().then(null, ko); },
+    insert(champs){ return ecriture('insert', champs); },
+    update(champs){ return ecriture('update', champs); },
+    delete(){ return ecriture('delete', null); }
   };
+  // En cas de refus, la promesse échoue : le message s'affiche dans le « catch » de l'écran appelant.
+  function ecriture(action, champs){
+    const filtres = [];
+    let promesse = null;
+    const lancer = () => promesse || (promesse = ecrire(action, filtres, champs).then(() => ({ data: null, error: null })));
+    const e = {
+      eq(c, v){ filtres.push({ col: c, val: 'eq.' + v }); return e; },
+      select(){ return e; },
+      then(ok, ko){ return lancer().then(ok, ko); },
+      catch(ko){ return lancer().then(null, ko); }
+    };
+    return e;
+  }
   async function executer(){
     try{
-      let data = await adminLireRest(table, q);
+      let data = await lire(table, q);
       if(q.mode){
         if(!data.length) return q.mode === 'single' ? { data: null, error: { message: 'Aucune ligne trouvée.', code: 'PGRST116' } } : { data: null, error: null };
         data = data[0];
@@ -3844,7 +3903,8 @@ var ADMIN_CONTENUS = {
   ressources_module: ['insert', 'delete'],
   cours_documents: ['insert', 'update', 'delete'],
   galerie: ['insert', 'update', 'delete'],
-  produits_boutique: ['insert', 'update', 'delete']
+  produits_boutique: ['insert', 'update', 'delete'],
+  notifications_etudiant: ['insert']
 };
 var ACTION_HTTP = { POST: 'insert', PATCH: 'update', DELETE: 'delete' };
 async function adminEcrire(table, action, filtres, champs){

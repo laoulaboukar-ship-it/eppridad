@@ -230,10 +230,11 @@ async function verifierCertificat(){
     }
 
     // Requête Supabase
-    const res = await fetch(
-      `${SUPA_URL}/rest/v1/certificats?numero=eq.${encodeURIComponent(num)}&select=*`,
-      { headers:{ 'apikey': SUPA_KEY, 'Authorization': 'Bearer '+SUPA_KEY } }
-    );
+    const res = await fetch(`${SUPA_URL}/rest/v1/rpc/verifier_certificat_enligne`, {
+      method:'POST',
+      headers:{ 'apikey': SUPA_KEY, 'Authorization': 'Bearer '+SUPA_KEY, 'Content-Type':'application/json' },
+      body: JSON.stringify({ p_numero: num })
+    });
 
     if(!res.ok) throw new Error('Erreur réseau');
     const data = await res.json();
