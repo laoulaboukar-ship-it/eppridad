@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.eppridad.com/</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://www.eppridad.com/formations-courtes.html</loc><lastmod>2026-11-12</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.eppridad.com/formations-courtes.html</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.eppridad.com/formations-en-ligne.html</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.eppridad.com/filieres.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.eppridad.com/admission.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -14,4 +14,35 @@
   <url><loc>https://www.eppridad.com/infos.html</loc><lastmod>2026-12-01</lastmod><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.eppridad.com/espace.html</loc><lastmod>2026-12-01</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://www.eppridad.com/verifier.html</loc><lastmod>2026-12-01</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+<!-- SEO-PHASE2 -->
+  <url><loc>https://www.eppridad.com/formations/agriculture-maison-enfants.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/irrigation-goutte-a-goutte.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/maraichage-saison-seche.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/elevage-avicole-rentable.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/sante-petits-ruminants.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/fromage-artisanal.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/transformation-cereales.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/reboisement-desertification.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/digue-filtrante-pierres-seches.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/gestion-exploitation-agricole.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/agroforesterie-sahel.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/apiculture-niger.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/huile-sesame-karite.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/pisciculture-aquaculture.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/ferme-integree-400m2.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/decouvrir-metiers-agriculture.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/management-qualite-normalisation.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/produire-utiliser-compost.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/plan-affaires-agricole-niger.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/creer-business-agricole-rentable.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/agriculture-numerique-technologies.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/transformer-produits-agricoles-marque.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/marketing-digital-produits-agricoles.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/elevage-moderne-rentable.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/agriculture-intelligence-artificielle.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/creer-marque-agroalimentaire.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/drones-agricoles-agriculture-intelligente.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/agriculture-hors-sol-low-cost.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.eppridad.com/formations/mon-jardin-productif.html</loc><lastmod>2026-12-01</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<!-- /SEO-PHASE2 -->
 </urlset>
