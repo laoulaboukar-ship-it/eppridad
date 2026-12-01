@@ -936,7 +936,7 @@ async function sauvegarderModuleURLs(moduleId,btn){
   const vidUrl=document.getElementById('vid-'+moduleId)?.value.trim()||null;
   const pdfUrl=document.getElementById('pdf-'+moduleId)?.value.trim()||null;
   try{
-    await getDBv30().from('modules_cours').update({video_url:vidUrl||null,pdf_url:pdfUrl||null,contenu_url:vidUrl||null}).eq('id',moduleId);
+    await adminContenu('modules_cours').update({video_url:vidUrl||null,pdf_url:pdfUrl||null,contenu_url:vidUrl||null}).eq('id',moduleId);
     toast('✅ URLs sauvegardées !');
     if(btn){btn.textContent='✅ Sauvegardé';btn.style.background='#2e7d52';setTimeout(()=>{btn.textContent='💾 Sauvegarder';btn.style.background='#16503f';},2000);}
   }catch(e){toast('❌ Erreur: '+e.message);}
@@ -944,7 +944,7 @@ async function sauvegarderModuleURLs(moduleId,btn){
 
 async function togglePublicationFormation(formId,estPublie){
   try{
-    await getDBv30().from('formations_enligne').update({publie:!estPublie}).eq('id',formId);
+    await adminContenu('formations_enligne').update({publie:!estPublie}).eq('id',formId);
     toast(!estPublie?'✅ Formation publiée !':'⬇ Formation dépubliée');
     loadAdmFormations();
   }catch(e){toast('❌ '+e.message);}

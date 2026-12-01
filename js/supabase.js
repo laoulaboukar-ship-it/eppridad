@@ -155,6 +155,11 @@ var sb = {
       return method === 'GET' ? window.EPPR_ADMIN.lire(table, { select, filters, order, limit })
                               : window.EPPR_ADMIN.modifier(table, filters, body);
     }
+    // Sécurité (lot 3B) : créations, modifications et suppressions des contenus par la Direction.
+    if (window.EPPR_ADMIN && window.EPPR_ADMIN.ecrit && window.EPPR_ADMIN.ecrit(table, method)) {
+      await window.EPPR_ADMIN.ecrire(table, method, filters, body);
+      return null;
+    }
     let url = `${SUPABASE_URL}/rest/v1/${table}`;
     const params = new URLSearchParams();
     // select uniquement pour les GET (PATCH/DELETE n'ont pas besoin de select)

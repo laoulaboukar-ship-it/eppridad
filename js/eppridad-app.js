@@ -3353,7 +3353,7 @@ async function ajouterContenuGalerie(){
   try{
     fb.textContent='⏳ Enregistrement…'; fb.style.color='rgba(255,255,255,.6)'; fb.style.display='block';
     const db2 = getDBv30();
-    const { error } = await db2.from('galerie').insert({
+    const { error } = await adminContenu('galerie').insert({
       titre, type, url, thumbnail, categorie:cat, description:desc,
       publie:true, ordre:999, created_at:new Date().toISOString()
     });
@@ -3420,7 +3420,7 @@ async function rafraichirListeGalerie(){
 async function togglePubliGalerie(id, publie){
   try{
     const db2 = getDBv30();
-    await db2.from('galerie').update({publie}).eq('id',id);
+    await adminContenu('galerie').update({publie}).eq('id',id);
     await rafraichirListeGalerie();
   }catch(e){ toast('Erreur : '+e.message); }
 }
@@ -3429,7 +3429,7 @@ async function supprimerGalerie(id){
   if(!confirm('Supprimer ce contenu de la galerie ?')) return;
   try{
     const db2 = getDBv30();
-    await db2.from('galerie').delete().eq('id',id);
+    await adminContenu('galerie').delete().eq('id',id);
     await rafraichirListeGalerie();
   }catch(e){ toast('Erreur : '+e.message); }
 }
@@ -3829,8 +3829,49 @@ async function adminPaiementsAvecEleves(debut, fin){
 window.EPPR_ADMIN = {
   gere: function(table, methode){ return !!(_s && _s.role === 'admin') && ADMIN_TABLES_SECURISEES.indexOf(table) > -1 && (methode === 'GET' || methode === 'PATCH'); },
   lire: adminLireRest,
-  modifier: adminModifierRest
+  modifier: adminModifierRest,
+  ecrit: function(table, methode){ const a = ACTION_HTTP[methode]; return !!(_s && _s.role === 'admin') && !!a && (ADMIN_CONTENUS[table] || []).indexOf(a) > -1; },
+  ecrire: function(table, methode, filtres, champs){ return adminEcrire(table, ACTION_HTTP[methode], filtres, champs); }
 };
+
+// ── ÉCRITURES SÉCURISÉES DES CONTENUS (sécurité, lot 3B) ─────────────────────────────────────
+// Formations, modules, quiz, ressources, documents, galerie et boutique : la Direction les crée, modifie et supprime
+// par admin_ecrire (le serveur vérifie sa session). Liste identique à public.admin_contenus_autorises().
+var ADMIN_CONTENUS = {
+  formations_enligne: ['update'],
+  modules_cours: ['insert', 'update', 'delete'],
+  quiz_questions: ['insert'],
+  ressources_module: ['insert', 'delete'],
+  cours_documents: ['insert', 'update', 'delete'],
+  galerie: ['insert', 'update', 'delete'],
+  produits_boutique: ['insert', 'update', 'delete']
+};
+var ACTION_HTTP = { POST: 'insert', PATCH: 'update', DELETE: 'delete' };
+async function adminEcrire(table, action, filtres, champs){
+  const lignes = (action === 'insert' && Array.isArray(champs)) ? champs : [champs];
+  let r = null;
+  for(const c of lignes){
+    r = await adminSecure('admin_ecrire', { p_table: table, p_action: action, p_filtres: filtres || [], p_champs: action === 'delete' ? null : (c || {}) });
+  }
+  return r;
+}
+// Imite db.from(table).insert(...) / .update(...).eq(...) / .delete().eq(...) de supabase-js.
+// En cas de refus, la promesse échoue (le message s'affiche dans le « catch » de l'écran appelant).
+function adminContenu(table){
+  function ecriture(action, champs){
+    const filtres = [];
+    const b = {
+      eq(c, v){ filtres.push({ col: c, val: 'eq.' + v }); return b; },
+      then(ok, ko){ return adminEcrire(table, action, filtres, champs).then(() => ({ data: null, error: null })).then(ok, ko); }
+    };
+    return b;
+  }
+  return {
+    insert(champs){ return ecriture('insert', champs); },
+    update(champs){ return ecriture('update', champs); },
+    delete(){ return ecriture('delete', null); }
+  };
+}
 
 // Bouton « Révoquer » de la liste des accès : remplace, sans le modifier, l'ancien traitement de js/espace-etudiant.js
 // (ce fichier est chargé avant celui-ci ; la fonction ci-dessous prend donc sa place).
@@ -4554,7 +4595,7 @@ async function togglePublicationFormation(formationId, publieActuel){
   if(!confirm(nouvelEtat ? 'Publier cette formation sur le site public ?' : 'Dépublier cette formation ? Elle ne sera plus visible des apprenants.')) return;
   try{
     const db2 = getDBv30();
-    await db2.from('formations_enligne').update({publie:nouvelEtat}).eq('id',formationId);
+    await adminContenu('formations_enligne').update({publie:nouvelEtat}).eq('id',formationId);
     toast(nouvelEtat ? '✅ Formation publiée' : '⏸ Formation dépubliée');
     if(typeof loadAdmFormations==='function') loadAdmFormations();
   }catch(e){
@@ -4622,7 +4663,7 @@ async function sauvegarderPdfModule(moduleId, formationId, titreFormation){
   const fb = document.getElementById('modules-form-feedback');
   if(!url){ if(fb) fb.textContent="⚠️ Collez un lien avant d'enregistrer."; return; }
   try{
-    await getDBv30().from('modules_cours').update({pdf_url:url}).eq('id',moduleId);
+    await adminContenu('modules_cours').update({pdf_url:url}).eq('id',moduleId);
     if(fb) fb.textContent='✅ PDF enregistré pour ce module';
     setTimeout(()=>voirModulesFormation(formationId, titreFormation), 1000);
   }catch(e){
