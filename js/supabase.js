@@ -149,6 +149,12 @@ async function emailValidationPreInscription(to_email, to_name, reference, filie
 var sb = {
   async query(table, options = {}) {
     const { method='GET', body, select='*', filters=[], order, limit } = options;
+    // Sécurité (lot 2) : quand la Direction est connectée, ses lectures et modifications de ces tables
+    // passent par les fonctions serveur qui vérifient sa session (voir js/eppridad-app.js, window.EPPR_ADMIN).
+    if (window.EPPR_ADMIN && window.EPPR_ADMIN.gere(table, method)) {
+      return method === 'GET' ? window.EPPR_ADMIN.lire(table, { select, filters, order, limit })
+                              : window.EPPR_ADMIN.modifier(table, filters, body);
+    }
     let url = `${SUPABASE_URL}/rest/v1/${table}`;
     const params = new URLSearchParams();
     // select uniquement pour les GET (PATCH/DELETE n'ont pas besoin de select)

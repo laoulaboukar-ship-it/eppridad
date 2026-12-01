@@ -753,8 +753,8 @@ async function loadAdmDashboard(){
     // SDK v2 : requêtes séquentielles (Promise.all incompatible avec SDK Supabase v2)
     const cptData = await adminApi('lister_comptes', {}).then(r=>r.data).catch(()=>[]);
     const etudRes = await db2.from('etudiants').select('matricule,nom,prenom,filiere,niveau,classe,actif').limit(500);
-    const inscRes = await db2.from('inscriptions').select('id,prenom,nom,telephone,email,filiere,type_inscription,statut,reference,note_admin,paiement,lu,ville,message,created_at').order('created_at',{ascending:false}).limit(300);
-    const cmdRes  = await db2.from('commandes_marketplace').select('id,statut,total_fcfa,prenom,nom,created_at').order('created_at',{ascending:false}).limit(200);
+    const inscRes = await adminTable('inscriptions').select('id,prenom,nom,telephone,email,filiere,type_inscription,statut,reference,note_admin,paiement,lu,ville,message,created_at').order('created_at',{ascending:false}).limit(300);
+    const cmdRes  = await adminTable('commandes_marketplace').select('id,statut,total_fcfa,prenom,nom,created_at').order('created_at',{ascending:false}).limit(200);
     window._adminData = {
       comptes:    cptData||[],
       etudiants:  etudRes.data||[],
@@ -2912,7 +2912,7 @@ async function loadAdmRapport(){
 
     // Charger inscriptions, paiements et formations via clé publique (tables non sensibles)
     const [{data:inscriptions},{data:paiements},{data:formations}] = await Promise.all([
-      db2.from('inscriptions').select('*').gte('created_at',debut).lte('created_at',fin).order('created_at',{ascending:false}),
+      adminTable('inscriptions').select('*').gte('created_at',debut).lte('created_at',fin).order('created_at',{ascending:false}),
       db2.from('paiements').select('*,etudiants(nom,prenom,matricule)').gte('created_at',debut).lte('created_at',fin),
       db2.from('formations_enligne').select('id,titre,emoji'),
     ]);
@@ -3436,7 +3436,7 @@ async function chargerTelephonesInscriptions(){
   window._telByName = {};
   try{
     const db2 = getDBv30();
-    const {data} = await db2.from('inscriptions').select('nom,prenom,telephone,email').limit(500);
+    const {data} = await adminTable('inscriptions').select('nom,prenom,telephone,email').limit(500);
     (data||[]).forEach(i=>{
       const key = `${(i.nom||'').trim().toLowerCase()} ${(i.prenom||'').trim().toLowerCase()}`;
       const key2 = `${(i.prenom||'').trim().toLowerCase()} ${(i.nom||'').trim().toLowerCase()}`;
@@ -3620,7 +3620,7 @@ async function rechercherTelephoneApprenant(matricule, email){
       emailCible = compte?.email;
     }
     if(!emailCible) return '';
-    const { data:insc } = await db.from('inscriptions').select('telephone').eq('email', emailCible).order('created_at',{ascending:false}).limit(1).single();
+    const { data:insc } = await adminTable('inscriptions').select('telephone').eq('email', emailCible).order('created_at',{ascending:false}).limit(1).single();
     return insc?.telephone || '';
   }catch(_){ return ''; }
 }
@@ -3767,6 +3767,52 @@ async function adminSecure(fonction, params){
   }
   throw new Error('Session admin expirée. Reconnectez-vous.');
 }
+// ── LECTURES ET MODIFICATIONS SÉCURISÉES DU CENTRE DE CONTRÔLE (sécurité, lot 2) ──────────────
+// Les inscriptions, contacts et commandes ne sont plus lus ni modifiés directement dans les tables :
+// le serveur vérifie la session de la Direction (admin_lire / admin_modifier). Les envois des formulaires
+// publics (inscription, contact, commande) ne changent pas.
+var ADMIN_TABLES_SECURISEES = ['inscriptions', 'contacts', 'commandes_marketplace'];
+async function adminLireRest(table, o){
+  const r = await adminSecure('admin_lire', { p_table: table, p_requete: { select: o.select || '*', order: o.order || null, limit: o.limit || null, filters: o.filters || [] } });
+  return Array.isArray(r.data) ? r.data : [];
+}
+async function adminModifierRest(table, filtres, champs){
+  await adminSecure('admin_modifier', { p_table: table, p_filtres: filtres || [], p_champs: champs || {} });
+  return null;
+}
+// Imite db.from(table) de supabase-js (select, eq, gte, lte, in, order, limit, single…) et renvoie { data, error }.
+function adminTable(table){
+  const q = { select: '*', filters: [], order: null, limit: null, mode: null };
+  const filtre = op => (c, v) => { q.filters.push({ col: c, val: op + '.' + v }); return b; };
+  const b = {
+    select(c){ q.select = c || '*'; return b; },
+    eq: filtre('eq'), neq: filtre('neq'), gt: filtre('gt'), gte: filtre('gte'), lt: filtre('lt'), lte: filtre('lte'), ilike: filtre('ilike'),
+    in(c, liste){ q.filters.push({ col: c, val: 'in.(' + (liste || []).join(',') + ')' }); return b; },
+    order(c, o){ q.order = c + '.' + (o && o.ascending === false ? 'desc' : 'asc'); return b; },
+    limit(n){ q.limit = n; return b; },
+    single(){ q.mode = 'single'; return b; },
+    maybeSingle(){ q.mode = 'maybe'; return b; },
+    then(ok, ko){ return executer().then(ok, ko); }
+  };
+  async function executer(){
+    try{
+      let data = await adminLireRest(table, q);
+      if(q.mode){
+        if(!data.length) return q.mode === 'single' ? { data: null, error: { message: 'Aucune ligne trouvée.', code: 'PGRST116' } } : { data: null, error: null };
+        data = data[0];
+      }
+      return { data, error: null };
+    }catch(e){ return { data: null, error: { message: e.message } }; }
+  }
+  return b;
+}
+// Utilisé par js/supabase.js (sb.select / sb.update) pour les écrans hérités de js/espace-etudiant.js.
+window.EPPR_ADMIN = {
+  gere: function(table, methode){ return !!(_s && _s.role === 'admin') && ADMIN_TABLES_SECURISEES.indexOf(table) > -1 && (methode === 'GET' || methode === 'PATCH'); },
+  lire: adminLireRest,
+  modifier: adminModifierRest
+};
+
 // Bouton « Révoquer » de la liste des accès : remplace, sans le modifier, l'ancien traitement de js/espace-etudiant.js
 // (ce fichier est chargé avant celui-ci ; la fonction ci-dessous prend donc sa place).
 async function revokeAcces(id){
@@ -4826,8 +4872,8 @@ async function ouvrirFicheApprenant(email, prenom, nom, telephone, reference){
 
     // 2. Inscriptions liées (par email ou référence)
     const {data:inscriptionsLiees} = email
-      ? await db2.from('inscriptions').select('*').eq('email', email)
-      : await db2.from('inscriptions').select('*').eq('reference', reference);
+      ? await adminTable('inscriptions').select('*').eq('email', email)
+      : await adminTable('inscriptions').select('*').eq('reference', reference);
 
     // Inscription précise concernée par cette fiche (utilisée pour retrouver la bonne formation)
     const inscriptionCiblee = (inscriptionsLiees||[]).find(x=>x.reference===reference)
