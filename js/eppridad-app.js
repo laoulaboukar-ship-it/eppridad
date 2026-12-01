@@ -760,7 +760,7 @@ async function loadAdmDashboard(){
     // SDK Supabase v2 : chaque query retourne {data, error} — pas de .catch() chaîné
     // SDK v2 : requêtes séquentielles (Promise.all incompatible avec SDK Supabase v2)
     const cptData = await adminApi('lister_comptes', {}).then(r=>r.data).catch(()=>[]);
-    const etudRes = await db2.from('etudiants').select('matricule,nom,prenom,filiere,niveau,classe,actif').limit(500);
+    const etudRes = await adminTable('etudiants').select('matricule,nom,prenom,filiere,niveau,classe,actif').limit(500);
     const inscRes = await adminTable('inscriptions').select('id,prenom,nom,telephone,email,filiere,type_inscription,statut,reference,note_admin,paiement,lu,ville,message,created_at').order('created_at',{ascending:false}).limit(300);
     const cmdRes  = await adminTable('commandes_marketplace').select('id,statut,total_fcfa,prenom,nom,created_at').order('created_at',{ascending:false}).limit(200);
     window._adminData = {
@@ -1868,10 +1868,10 @@ async function loadAdmComptes(){
   try{
     const db2=getDBv30();
     // Charger id en plus pour que la fiche notes fonctionne (etudiant_id)
-    const etudRes = await db2.from('etudiants').select('id,matricule,nom,prenom,filiere,niveau,classe,actif').limit(500);
+    const etudRes = await adminTable('etudiants').select('id,matricule,nom,prenom,filiere,niveau,classe,actif').limit(500);
     const cptData = await adminApi('lister_comptes', {}).then(r=>r.data).catch(()=>[]);
     // Charger aussi scolarite pour affichage correct dans la fiche
-    const scolariteRes = await db2.from('scolarite').select('matricule,annee,montant,verse,remise,nette,solde,statut').eq('annee','2025/2026');
+    const scolariteRes = await adminTable('scolarite').select('matricule,annee,montant,verse,remise,nette,solde,statut').eq('annee','2025/2026');
     if(!window._adminData) window._adminData={comptes:[],etudiants:[],notes:[],inscriptions:[],commandes:[]};
     window._adminData.etudiants=etudRes.data||[];
     window._adminData.comptes=cptData||[];
@@ -1913,8 +1913,8 @@ async function impersonateStudent(matricule){
   try{
     const db2=getDBv30();
     const [notesRes, scolariteRes] = await Promise.all([
-      e?.id ? db2.from('notes').select('matiere,note,coefficient,semestre,annee_scolaire').eq('etudiant_id',e.id).eq('annee_scolaire','2025/2026') : Promise.resolve({data:[]}),
-      db2.from('scolarite').select('montant,verse,remise,nette,solde,statut').eq('matricule',matricule).eq('annee','2025/2026').single(),
+      e?.id ? adminTable('notes').select('matiere,note,coefficient,semestre,annee_scolaire').eq('etudiant_id',e.id).eq('annee_scolaire','2025/2026') : Promise.resolve({data:[]}),
+      adminTable('scolarite').select('montant,verse,remise,nette,solde,statut').eq('matricule',matricule).eq('annee','2025/2026').single(),
     ]);
     notes = notesRes.data||[];
     scolariteRow = scolariteRes.data||null;
@@ -2921,7 +2921,7 @@ async function loadAdmRapport(){
     // Charger inscriptions, paiements et formations via clé publique (tables non sensibles)
     const [{data:inscriptions},{data:paiements},{data:formations}] = await Promise.all([
       adminTable('inscriptions').select('*').gte('created_at',debut).lte('created_at',fin).order('created_at',{ascending:false}),
-      db2.from('paiements').select('*,etudiants(nom,prenom,matricule)').gte('created_at',debut).lte('created_at',fin),
+      adminPaiementsAvecEleves(debut, fin),
       db2.from('formations_enligne').select('id,titre,emoji'),
     ]);
 
@@ -3779,7 +3779,7 @@ async function adminSecure(fonction, params){
 // Les inscriptions, contacts et commandes ne sont plus lus ni modifiés directement dans les tables :
 // le serveur vérifie la session de la Direction (admin_lire / admin_modifier). Les envois des formulaires
 // publics (inscription, contact, commande) ne changent pas.
-var ADMIN_TABLES_SECURISEES = ['inscriptions', 'contacts', 'commandes_marketplace'];
+var ADMIN_TABLES_SECURISEES = ['inscriptions', 'contacts', 'commandes_marketplace', 'etudiants', 'notes', 'paiements', 'scolarite', 'absences'];
 async function adminLireRest(table, o){
   const r = await adminSecure('admin_lire', { p_table: table, p_requete: { select: o.select || '*', order: o.order || null, limit: o.limit || null, filters: o.filters || [] } });
   return Array.isArray(r.data) ? r.data : [];
@@ -3813,6 +3813,15 @@ function adminTable(table){
     }catch(e){ return { data: null, error: { message: e.message } }; }
   }
   return b;
+}
+// Paiements de la période, chacun avec le nom de l'élève (remplace la jointure « etudiants(nom,prenom,matricule) »).
+async function adminPaiementsAvecEleves(debut, fin){
+  const p = await adminTable('paiements').select('*').gte('created_at', debut).lte('created_at', fin);
+  if(p.error || !p.data || !p.data.length) return p;
+  const ids = [...new Set(p.data.map(x => x.etudiant_id).filter(Boolean))];
+  const e = ids.length ? await adminTable('etudiants').select('id,nom,prenom,matricule').in('id', ids) : { data: [] };
+  const parId = {}; (e.data || []).forEach(x => { parId[x.id] = { nom: x.nom, prenom: x.prenom, matricule: x.matricule }; });
+  return { data: p.data.map(x => Object.assign({}, x, { etudiants: parId[x.etudiant_id] || null })), error: null };
 }
 // Utilisé par js/supabase.js (sb.select / sb.update) pour les écrans hérités de js/espace-etudiant.js.
 window.EPPR_ADMIN = {
