@@ -100,7 +100,7 @@
     var qt = el('div', 'cfp-qr-txt'); qt.appendChild(el('b', '', 'Contrôlez ce certificat')); qt.appendChild(document.createTextNode('www.eppridad.com/verifier')); qz.appendChild(qt); page.appendChild(qz);
 
     page.appendChild(signature('formateur', signatureFormateur, d.formateur_nom || '', d.formateur_titre || 'Formateur', 'EPPRIDAD', 'Signature du formateur'));
-    page.appendChild(signature('fondateur', 'images/cachet-signature-boukar-laoula.png', 'Boukar Laoula', 'Directeur Général & Fondateur', 'EPPRIDAD', 'Cachet et signature du Directeur Général'));
+    page.appendChild(signature('fondateur', cachetDG, 'Boukar Laoula', 'Directeur Général & Fondateur', 'EPPRIDAD', 'Cachet et signature du Directeur Général'));
     page.appendChild(sceau(uid));
     var num = el('div', 'cfp-numero', 'N° de certificat : '); num.appendChild(el('b', '', d.numero || '')); page.appendChild(num);
     page.appendChild(el('div', 'cfp-slogan', 'FORMER LES BÂTISSEURS DU MONDE RURAL'));
@@ -145,5 +145,8 @@
     return imagesPretes(zone).then(function () { window.print(); });
   }
 
-  window.EPPRCertPresentiel = { construire: construire, imprimer: imprimer, telechargerPng: telechargerPng, qrDataUrl: qrDataUrl, urlControle: urlControle, dateLongue: dateLongue, LARGEUR_A4: LARGEUR_A4 };
+  /* Cachet et signature du Directeur Général : fournis par le serveur à la Direction connectée (plus de fichier public). */
+  var cachetDG = '';
+  function definirCachet(u) { cachetDG = (typeof u === 'string' && u.indexOf('data:image/') === 0) ? u : ''; }
+  window.EPPRCertPresentiel = { definirCachet: definirCachet, construire: construire, imprimer: imprimer, telechargerPng: telechargerPng, qrDataUrl: qrDataUrl, urlControle: urlControle, dateLongue: dateLongue, LARGEUR_A4: LARGEUR_A4 };
 })();

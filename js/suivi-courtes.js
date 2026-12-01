@@ -932,6 +932,8 @@
     return appeler('admin_courtes_certificats', avecToken()).then(function (d) {
       if (!d || !d.ok) { CERT.erreur = (d && d.message) || 'Chargement impossible.'; return; }
       CERT.liste = d.certificats || []; CERT.formateurs = d.formateurs || []; CERT.intitules = d.intitules || {}; CERT.charge = true; CERT.installe = true; CERT.erreur = '';
+      // cachet du Directeur Général, fourni par le serveur à la Direction connectée (plus de fichier public)
+      return appeler('admin_cachet', avecToken()).then(function (c) { if (c && c.ok && moteurCert() && moteurCert().definirCachet) moteurCert().definirCachet(c.image); }, function () {});
     }, function (e) { if (e && e.expiree) throw e; if (e && e.installation) CERT.installe = false; else CERT.erreur = texteErreur(e); });
   }
   function formateurParId(id) { for (var i = 0; i < CERT.formateurs.length; i++) if (String(CERT.formateurs[i].id) === String(id)) return CERT.formateurs[i]; return null; }

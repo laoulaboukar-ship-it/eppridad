@@ -1549,6 +1549,7 @@ async function afficherCertificat(){
     container.scrollIntoView({behavior:'smooth'});
     return;
   }
+  await chargerCachet();
   const nomAffiche = cert.nom_apprenant || _s.nom;
   const dateStr = cert.date_emission ? new Date(cert.date_emission).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}) : '—';
   const formTitre = document.getElementById('cs-formation-titre').textContent;
@@ -1688,7 +1689,7 @@ function buildCertificatMarkup(cw, num, nom, form, mention, score, date, verifyU
     </div>
 
     <div class="signature-zone">
-      <img class="sig-img" src="https://www.eppridad.com/images/cachet-signature-boukar-laoula.png" alt="Cachet et signature du Directeur Général" crossorigin="anonymous" onerror="this.style.display='none'">
+      ${_cachetDG ? `<img class="sig-img" src="${_cachetDG}" alt="Cachet et signature du Directeur Général">` : ''}
       <div class="sig-line"></div>
       <div class="sig-name">Boukar Laoula</div>
       <div class="sig-title">Directeur Général &amp; Fondateur<br>EPPRIDAD</div>
@@ -1767,6 +1768,7 @@ async function telechargerCertificatImage(num,nom,form,mention,score,date,bouton
   try{
     if(bouton){ bouton.disabled = true; bouton.textContent = '⏳ Génération…'; }
     const h2c = await chargerHtml2Canvas();
+    await chargerCachet();
     hors = document.createElement('div');
     hors.style.cssText = 'position:fixed;left:-20000px;top:0;width:' + CERT_LARGEUR_A4 + 'px';
     hors.innerHTML = _certMarkup(num,nom,form,mention,score,date).html;   // copie à taille réelle, hors écran : capture nette même sur téléphone
@@ -1783,7 +1785,8 @@ async function telechargerCertificatImage(num,nom,form,mention,score,date,bouton
     if(bouton){ bouton.disabled = false; bouton.textContent = original; }
   }
 }
-function imprimerCertificat(num,nom,form,mention,score,date){
+async function imprimerCertificat(num,nom,form,mention,score,date){
+  await chargerCachet();
   fermerCertificatPlein();
   const { verifyUrl, html } = _certMarkup(num,nom,form,mention,score,date);
   const ov = document.createElement('div');
@@ -3826,6 +3829,19 @@ function apprenantTable(table){
     const lignes = Array.isArray(champs) ? champs : [champs];
     return lignes.reduce((p, c) => p.then(() => apprenantRpc('apprenant_ecrire', { p_table: table, p_action: action, p_filtres: filtres || [], p_champs: c || {} })), Promise.resolve());
   });
+}
+// ── CACHET ET SIGNATURE DU DIRECTEUR GÉNÉRAL ─────────────────────────────────────────────────
+// L'image n'est plus un fichier public du site : le serveur la fournit seulement à la Direction connectée
+// ou à un apprenant connecté qui a obtenu un certificat. En cas d'échec, le certificat reste valable et
+// contrôlable par son numéro et son QR code ; seule l'image du cachet n'apparaît pas.
+var _cachetDG = null;
+async function chargerCachet(){
+  if(_cachetDG) return _cachetDG;
+  try{
+    const r = (typeof _s !== 'undefined' && _s && _s.role === 'admin') ? await adminSecure('admin_cachet', {}) : await apprenantRpc('apprenant_cachet', {});
+    _cachetDG = (r && r.image) || null;
+  }catch(_){ }
+  return _cachetDG || '';
 }
 // Choisit le chemin sécurisé pour une table protégée ; null = lecture directe habituelle.
 function routerTable(table){
