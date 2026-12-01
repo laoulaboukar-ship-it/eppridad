@@ -666,11 +666,13 @@ async function loadEtudDashboard(){
   const el = document.getElementById('page-dashboard');
   el.innerHTML='<div style="padding:40px;text-align:center;color:var(--w3)"><div style="font-size:32px;margin-bottom:12px">⏳</div>Chargement…</div>';
   try{
+    // Sécurité (lot 3) : le serveur exige désormais le jeton de session de l'élève, pas seulement son matricule.
     const res = await fetch(`${SUPABASE_URL}/functions/v1/etudiant-data`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ matricule: _s.matricule })
+      body: JSON.stringify({ matricule: _s.matricule, token: localStorage.getItem('eppr_session_token_v30') || '' })
     });
+    if(res.status === 401){ forceLogout('Votre session a expiré. Reconnectez-vous pour voir vos notes et votre scolarité.'); return; }
     const data = await res.json();
     if(!res.ok) throw new Error(data.error || 'Erreur de chargement.');
     // Stocker dans _sessionData pour que Notes et Scolarite y accèdent
