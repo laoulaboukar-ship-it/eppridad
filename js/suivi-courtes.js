@@ -9,9 +9,9 @@
   var FORMATIONS = [
     { code: 'potager', court: 'Potager', titre: 'Créer son potager productif', dates: '14 et 15 novembre 2026', jours: 'samedi 14 et dimanche 15 novembre', limite: 'mercredi 11 novembre' },
     { code: 'poulets', court: 'Poulets', titre: 'Réussir son élevage de poulets', dates: '19 et 20 décembre 2026', jours: 'samedi 19 et dimanche 20 décembre', limite: 'mercredi 16 décembre' },
-    { code: 'compost', court: 'Compost', titre: 'Fabriquer son compost', dates: 'date à venir', jours: 'date à venir', limite: 'date à venir' },
-    { code: 'goutte', court: 'Goutte-à-goutte', titre: 'Installer son goutte-à-goutte', dates: 'date à venir', jours: 'date à venir', limite: 'date à venir' },
-    { code: 'vente', court: 'Vente', titre: 'Vendre ses produits au bon prix', dates: 'date à venir', jours: 'date à venir', limite: 'date à venir' }
+    { code: 'compost', court: 'Compost', titre: 'Fabriquer son compost', dates: '23 et 24 janvier 2027', jours: 'samedi 23 et dimanche 24 janvier', limite: 'mercredi 20 janvier' },
+    { code: 'goutte', court: 'Goutte-à-goutte', titre: 'Installer son goutte-à-goutte', dates: '27 et 28 février 2027', jours: 'samedi 27 et dimanche 28 février', limite: 'mercredi 24 février' },
+    { code: 'vente', court: 'Vente', titre: 'Vendre ses produits au bon prix', dates: '27 et 28 mars 2027', jours: 'samedi 27 et dimanche 28 mars', limite: 'mercredi 24 mars' }
   ];
   var STATUTS = [
     { code: 'a_contacter', lib: 'À contacter' }, { code: 'contacte', lib: 'Contacté' }, { code: 'attente_paiement', lib: 'En attente de paiement' },

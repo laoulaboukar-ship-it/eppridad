@@ -12,9 +12,9 @@
   var SESSIONS = [
     { code: 'potager', titre: 'Créer son potager productif', debut: '2026-11-14', fin: '2026-11-15' },
     { code: 'poulets', titre: 'Réussir son élevage de poulets', debut: '2026-12-19', fin: '2026-12-20' },
-    { code: 'compost', titre: 'Fabriquer son compost', debut: null, fin: null },
-    { code: 'goutte', titre: 'Installer son goutte-à-goutte', debut: null, fin: null },
-    { code: 'vente', titre: 'Vendre ses produits au bon prix', debut: null, fin: null }
+    { code: 'compost', titre: 'Fabriquer son compost', debut: '2027-01-23', fin: '2027-01-24' },
+    { code: 'goutte', titre: 'Installer son goutte-à-goutte', debut: '2027-02-27', fin: '2027-02-28' },
+    { code: 'vente', titre: 'Vendre ses produits au bon prix', debut: '2027-03-27', fin: '2027-03-28' }
   ];
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   function jourIso(d) { return d.toISOString().slice(0, 10); }
