@@ -11,10 +11,10 @@
   var CHAINE = 'https://whatsapp.com/channel/0029VbE1NXLFi8xbQOucTt2X';
   var SESSIONS = [
     { code: 'potager', titre: 'Créer son potager productif', debut: '2026-11-14', fin: '2026-11-15' },
-    { code: 'poulets', titre: 'Réussir son élevage de poulets', debut: '2026-11-28', fin: '2026-11-29' },
-    { code: 'compost', titre: 'Fabriquer son compost', debut: '2026-12-05', fin: '2026-12-06' },
-    { code: 'goutte', titre: 'Installer son goutte-à-goutte', debut: '2026-12-12', fin: '2026-12-13' },
-    { code: 'vente', titre: 'Vendre ses produits au bon prix', debut: '2026-12-19', fin: '2026-12-20' }
+    { code: 'poulets', titre: 'Réussir son élevage de poulets', debut: '2026-12-19', fin: '2026-12-20' },
+    { code: 'compost', titre: 'Fabriquer son compost', debut: null, fin: null },
+    { code: 'goutte', titre: 'Installer son goutte-à-goutte', debut: null, fin: null },
+    { code: 'vente', titre: 'Vendre ses produits au bon prix', debut: null, fin: null }
   ];
   var MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
   function jourIso(d) { return d.toISOString().slice(0, 10); }
@@ -25,15 +25,16 @@
   }
   function texteJour(iso) { var p = iso.split('-'); return parseInt(p[2], 10) + ' ' + MOIS[parseInt(p[1], 10) - 1]; }
   // « 14 et 15 novembre » (ou « 31 octobre et 1 novembre » si la session chevauche deux mois)
-  function texteSession(s) { var a = s.debut.split('-'), b = s.fin.split('-'); return a[1] === b[1] ? parseInt(a[2], 10) + ' et ' + texteJour(s.fin) : texteJour(s.debut) + ' et ' + texteJour(s.fin); }
+  function texteSession(s) { if (!s.debut) return 'date à venir'; var a = s.debut.split('-'), b = s.fin.split('-'); return a[1] === b[1] ? parseInt(a[2], 10) + ' et ' + texteJour(s.fin) : texteJour(s.debut) + ' et ' + texteJour(s.fin); }
   function statut(s, j) {
+    if (!s.debut) return 'a_venir';
     j = j || aujourdhui(); var limite = decale(s.debut, -3);
     if (j > s.fin) return 'terminee';
     if (j >= s.debut) return 'en_cours';
     if (j > limite) return 'dernieres';
     return 'ouverte';
   }
-  var LIB = { ouverte: 'Préinscription ouverte', dernieres: 'Dernières places', en_cours: 'En cours ce week-end', terminee: 'Terminée ✓' };
+  var LIB = { a_venir: 'Date à venir', ouverte: 'Préinscription ouverte', dernieres: 'Dernières places', en_cours: 'En cours ce week-end', terminee: 'Terminée ✓' };
   function session(code) { for (var i = 0; i < SESSIONS.length; i++) if (SESSIONS[i].code === code) return SESSIONS[i]; return null; }
   function prochaine(j) { j = j || aujourdhui(); for (var i = 0; i < SESSIONS.length; i++) { var st = statut(SESSIONS[i], j); if (st === 'ouverte' || st === 'dernieres') return SESSIONS[i]; } return null; }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined && txt !== null) e.textContent = txt; return e; }
@@ -99,7 +100,7 @@
   if (!document.getElementById('fcs-style')) {
     var st = document.createElement('style'); st.id = 'fcs-style';
     st.textContent = '.fcs-badge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.2px;vertical-align:middle;white-space:nowrap;font-style:normal}' +
-      '.fcs-ouverte{background:#e8f5e9;color:#1a5d1a}.fcs-dernieres{background:#fff4d6;color:#8a6200}.fcs-en_cours{background:#e3f2fd;color:#0d47a1}.fcs-terminee{background:#eceff1;color:#455a64}' +
+      '.fcs-ouverte{background:#e8f5e9;color:#1a5d1a}.fcs-dernieres{background:#fff4d6;color:#8a6200}.fcs-en_cours{background:#e3f2fd;color:#0d47a1}.fcs-terminee{background:#eceff1;color:#455a64}.fcs-a_venir{background:#f3eefc;color:#5b3f8c}' +
       '.fc-card .fcs-badge{display:table;margin:8px auto 0}.fc-mini-card p .fcs-badge{display:table;margin:6px 0 0;font-size:10.5px!important;line-height:1.5!important;padding:1px 8px!important;font-weight:700!important}#panel-courte li .fcs-badge{margin-left:6px}' +
       '.fcs-ferme{opacity:.55;cursor:not-allowed}.fcs-ferme:hover{border-color:#cdd8cd!important}' +
       '.fcs-fini{background:#f4f8f4;border:1px solid #cfe3cf;border-left:4px solid #d4af37;border-radius:10px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.6}' +
