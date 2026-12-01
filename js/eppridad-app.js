@@ -406,6 +406,14 @@ function closeSB(){ document.getElementById('sidebar').classList.remove('open');
 
 // ── DASHBOARD ────────────────────────────────────────────────
 async function loadDashboard(){
+  // Sécurité (lot 2) : le mot de passe de la Direction n'est gardé qu'en mémoire. Après un rechargement
+  // de la page, il faut se reconnecter : sinon les écrans protégés resteraient vides.
+  if(_s && _s.role==='admin' && !_adminPwd){
+    doLogout();
+    const e = document.getElementById('err-cnx');
+    if(e) e.textContent = 'Par sécurité, reconnectez-vous pour ouvrir le centre de contrôle.';
+    return;
+  }
   setTitle('Tableau de bord');
   if(_s.role==='admin') return loadAdmDashboard();
   if(_s.role==='enligne'){ showPage('page-dashboard'); return loadEnligneDashboard(); }
