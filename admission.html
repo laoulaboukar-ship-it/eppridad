@@ -68,7 +68,7 @@
   <div class="page-hero-inner">
     <div class="page-breadcrumb"><a href="index.html">Accueil</a><span>›</span><span class="current">Admission</span></div>
     <h1>Admission <span class="gold">2026–2027</span></h1>
-    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.4);border-radius:6px;padding:8px 16px;margin-bottom:16px"><span style="color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase">✅ Rentrée 2025–2026 en cours</span></div><p>Les inscriptions pour la prochaine rentrée <strong>2026–2027</strong> sont ouvertes. Anticipez dès maintenant et rejoignez une communauté de jeunes professionnels engagés pour le développement de l'Afrique.</p>
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.4);border-radius:6px;padding:8px 16px;margin-bottom:16px"><span style="color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase">✅ Année <span data-annee="courante">2026–2027</span> en cours</span></div><p>Les inscriptions pour l’année <strong data-annee="inscriptions">2026–2027</strong> sont ouvertes. Anticipez dès maintenant et rejoignez une communauté de jeunes professionnels engagés pour le développement de l'Afrique.</p>
   </div>
 </div>
 
@@ -189,9 +189,9 @@
         <div style="display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap">
           <div style="font-size:36px">📋</div>
           <div style="flex:1">
-            <h4 style="font-family:'Cormorant Garamond',serif;font-size:18px;color:#1a5d1a;margin-bottom:6px">Fiche d'inscription officielle EPPRIDAD</h4>
+            <h4 style="font-family:'Cormorant Garamond',serif;font-size:18px;color:#1a5d1a;margin-bottom:6px">Fiche d'inscription EPPRIDAD</h4>
             <p style="font-size:13px;color:#4a5e4a;line-height:1.6;margin-bottom:14px">
-              Téléchargez, imprimez et remplissez la fiche d'inscription avec le logo officiel EPPRIDAD.<br>
+              Téléchargez, imprimez et remplissez la fiche d'inscription avec le logo EPPRIDAD.<br>
               <strong style="color:#1a5d1a">À déposer en personne à :</strong> EPPRIDAD, Niamey, Rive Droite, Niger<br>
               <span style="color:#8a8a6a;font-size:12px">📞 +227 99 85 15 32 &nbsp;|&nbsp; ✉️ eppridad@gmail.com</span>
             </p>
@@ -323,4 +323,10 @@
   </script>
 <script src="js/chatbot.js"></script>
 <script src="js/bandeau-infos.js" defer></script>
+<script>/* Année scolaire automatique : de septembre à août ; inscriptions de juillet à juin. */
+(function () { var d = new Date(), y = d.getFullYear(), m = d.getMonth(), c = m >= 8 ? y : y - 1, i = m >= 6 ? y : y - 1;
+  var v = { courante: c + '–' + (c + 1), inscriptions: i + '–' + (i + 1) };
+  document.querySelectorAll('[data-annee]').forEach(function (e) { var k = e.getAttribute('data-annee'); if (v[k]) e.textContent = v[k]; });
+  document.querySelectorAll('a[href*="Demande fiche inscription EPPRIDAD"]').forEach(function (a) { a.href = a.href.replace(/EPPRIDAD(%20| )\d{4}-\d{4}/, 'EPPRIDAD$1' + i + '-' + (i + 1)); });
+})();</script>
 </body></html>

@@ -1882,7 +1882,10 @@ async function loadAdmComptes(){
     const etudRes = await adminTable('etudiants').select('id,matricule,nom,prenom,filiere,niveau,classe,actif').limit(500);
     const cptData = await adminApi('lister_comptes', {}).then(r=>r.data).catch(()=>[]);
     // Charger aussi scolarite pour affichage correct dans la fiche
-    const scolariteRes = await adminTable('scolarite').select('matricule,annee,montant,verse,remise,nette,solde,statut').eq('annee','2025/2026');
+    const scolariteTout = await adminTable('scolarite').select('matricule,annee,montant,verse,remise,nette,solde,statut');
+    const scolParEleve = {};
+    (scolariteTout.data||[]).forEach(l => { const k = l.matricule; if(!scolParEleve[k] || anneeDe(l.annee) > anneeDe(scolParEleve[k].annee)) scolParEleve[k] = l; });
+    const scolariteRes = { data: Object.values(scolParEleve) };
     if(!window._adminData) window._adminData={comptes:[],etudiants:[],notes:[],inscriptions:[],commandes:[]};
     window._adminData.etudiants=etudRes.data||[];
     window._adminData.comptes=cptData||[];
@@ -1920,15 +1923,17 @@ async function impersonateStudent(matricule){
   modal.innerHTML=`<div style="background:var(--v1);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:40px;max-width:520px;width:100%;text-align:center;color:var(--w3)">⏳ Chargement…</div>`;
 
   // Charger notes ET scolarite en parallèle
-  let notes=[], scolariteRow=null;
+  let notes=[], scolariteRow=null, anneeNotes=null, anneeScol=null;
   try{
     const db2=getDBv30();
     const [notesRes, scolariteRes] = await Promise.all([
-      e?.id ? adminTable('notes').select('matiere,note,coefficient,semestre,annee_scolaire').eq('etudiant_id',e.id).eq('annee_scolaire','2025/2026') : Promise.resolve({data:[]}),
-      adminTable('scolarite').select('montant,verse,remise,nette,solde,statut').eq('matricule',matricule).eq('annee','2025/2026').single(),
+      e?.id ? adminTable('notes').select('matiere,note,coefficient,semestre,annee_scolaire').eq('etudiant_id',e.id) : Promise.resolve({data:[]}),
+      adminTable('scolarite').select('annee,montant,verse,remise,nette,solde,statut').eq('matricule',matricule),
     ]);
-    notes = notesRes.data||[];
-    scolariteRow = scolariteRes.data||null;
+    anneeNotes = plusRecente(notesRes.data, 'annee_scolaire');
+    notes = lignesAnnee(notesRes.data, 'annee_scolaire', anneeNotes);
+    anneeScol = plusRecente(scolariteRes.data, 'annee');
+    scolariteRow = lignesAnnee(scolariteRes.data, 'annee', anneeScol)[0] || null;
   }catch(_){}
 
   // Calculs
@@ -1972,7 +1977,7 @@ async function impersonateStudent(matricule){
         <div style="font-size:11px;color:var(--w3)">Dernier accès : ${derAcces}</div>
       </div>
       <div style="background:rgba(255,255,255,.05);border-radius:12px;padding:14px">
-        <div style="font-size:10px;color:var(--w3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px">Moyenne 2025/2026</div>
+        <div style="font-size:10px;color:var(--w3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px">Moyenne ${escH(anneeNotes||'')}</div>
         <div style="font-size:22px;font-weight:800;color:${moyAff!=null?(moyAff>=10?'#4caf50':'var(--rd)'):'var(--w3)'}">
           ${moyAff!=null ? parseFloat(moyAff).toFixed(2)+'/20' : '—'}
         </div>
@@ -1983,7 +1988,7 @@ async function impersonateStudent(matricule){
     </div>
 
     <div style="background:rgba(255,255,255,.05);border-radius:12px;padding:14px;margin-bottom:18px">
-      <div style="font-size:10px;color:var(--w3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px">Scolarité 2025/2026</div>
+      <div style="font-size:10px;color:var(--w3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px">Scolarité ${escH(anneeScol||'')}</div>
       <div style="display:flex;justify-content:space-between;margin-bottom:6px">
         <span style="font-size:12px;color:var(--w3)">Montant net</span>
         <span style="font-size:12px;font-weight:700;color:var(--w)">${fmt(montantNet)} FCFA</span>
@@ -3830,6 +3835,16 @@ function apprenantTable(table){
     return lignes.reduce((p, c) => p.then(() => apprenantRpc('apprenant_ecrire', { p_table: table, p_action: action, p_filtres: filtres || [], p_champs: c || {} })), Promise.resolve());
   });
 }
+// ── ANNÉE SCOLAIRE AUTOMATIQUE ─────────────────────────────────────────────────────────────
+// Plus d'année écrite en dur : on prend la plus récente présente dans les données (« 2025/2026 », « 2026-2027 »…).
+// Quand les notes ou la scolarité de la nouvelle année sont saisies, l'affichage bascule tout seul.
+function anneeDe(x){ const m = /^(\d{4})\D(\d{4})$/.exec(String(x||'').trim()); return m ? +m[1] : -1; }
+function plusRecente(lignes, col){
+  let best = null;
+  (lignes||[]).forEach(l => { if(anneeDe(l[col]) > anneeDe(best)) best = l[col]; });
+  return best;
+}
+function lignesAnnee(lignes, col, annee){ return (lignes||[]).filter(l => annee != null && anneeDe(l[col]) === anneeDe(annee)); }
 // ── CACHET ET SIGNATURE DU DIRECTEUR GÉNÉRAL ─────────────────────────────────────────────────
 // L'image n'est plus un fichier public du site : le serveur la fournit seulement à la Direction connectée
 // ou à un apprenant connecté qui a obtenu un certificat. En cas d'échec, le certificat reste valable et

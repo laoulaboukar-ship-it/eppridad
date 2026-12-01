@@ -652,7 +652,7 @@ new MutationObserver(maj).observe(err,{childList:true,characterData:true,subtree
       <button class="menu-toggle" onclick="toggleSB()">☰</button>
       <div class="topbar-info">
         <div class="topbar-title" id="tb-title">Tableau de bord</div>
-        <div class="topbar-sub" id="tb-sub">EPPRIDAD · Année 2026-2027</div>
+        <div class="topbar-sub" id="tb-sub">EPPRIDAD · Année <span id="tb-annee">2026-2027</span></div>
       </div>
       <div class="topbar-acts">
         <a href="https://www.eppridad.com" class="tb-btn" title="Site EPPRIDAD" target="_blank">🌐</a>
@@ -758,11 +758,14 @@ function toast(msg, dur){
   t._timer = setTimeout(function(){ t.style.opacity = '0'; }, dur || 3000);
 }
 
+// Année scolaire affichée en haut : de septembre à août (ex. décembre 2026 → 2026-2027)
+function anneeScolaireAffichee(){ var d = new Date(), y = d.getFullYear(), a = d.getMonth() >= 8 ? y : y - 1; return a + '-' + (a + 1); }
+(function(){ var e = document.getElementById('tb-annee'); if(e) e.textContent = anneeScolaireAffichee(); })();
 function setTitle(title, sub){
   var t = document.getElementById('tb-title');
   var s = document.getElementById('tb-sub');
   if(t) t.textContent = title || '';
-  if(s) s.textContent = sub || 'EPPRIDAD · Année 2026-2027';
+  if(s) s.textContent = sub || ('EPPRIDAD · Année ' + anneeScolaireAffichee());
 }
 
 function saveSession(data){

@@ -5,6 +5,8 @@
 const EPPRIDAD_WHATSAPP = '22799851532';
 const EPPRIDAD_EMAIL    = 'eppridad@gmail.com';
 
+// Année des inscriptions : de juillet à juin (ex. décembre 2026 → 2026–2027, juillet 2027 → 2027–2028)
+function anneeInscriptions() { var d = new Date(), y = d.getFullYear(), a = d.getMonth() >= 6 ? y : y - 1; return a + '–' + (a + 1); }
 function collectFormData(form) {
   const data = {};
   form.querySelectorAll('input, select, textarea').forEach(el => {
@@ -98,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
       { prenom:d.prenom, nom:d.nom, telephone:d.telephone, email:d.email||null,
         date_naissance:d.dob||null, filiere:d.filiere, niveau:d.niveau, ville:d.ville||null,
         statut:'en_attente', lu:false },
-      'Demande d\'Inscription 2025–2026', d);
+      'Demande d\'Inscription ' + anneeInscriptions(), d);
     fAdm.reset();
   });
 

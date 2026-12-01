@@ -12,6 +12,7 @@
   var CLE = (window.CFG && window.CFG.SUPABASE_ANON_KEY) || 'sb_publishable_PnJERdL-4gumDe-wHQNLfg_HborRshv';
 
   // Faits de l'école (à mettre à jour ici seulement, pour tout le site).
+  var ANNEE_INSC = (function () { var d = new Date(), y = d.getFullYear(), a = d.getMonth() >= 6 ? y : y - 1; return a + '-' + (a + 1); })();
   var FAITS = [
     { ico: '🏫', court: '28 élèves formés en 2025-2026', titre: '28 élèves formés en 2025-2026',
       texte: 'Notre première promotion a suivi sa formation complète, en salle et sur le terrain.' },
@@ -22,7 +23,7 @@
     { ico: '📸', court: 'Nos formations pratiques en images sur notre chaîne WhatsApp', titre: 'Nos formations en images',
       texte: 'Chaque formation pratique du week-end est partagée en photos, en direct, sur notre chaîne WhatsApp. Venez voir nos participants à l\u2019œuvre.',
       liens: [['Suivre notre chaîne WhatsApp', 'https://whatsapp.com/channel/0029VbE1NXLFi8xbQOucTt2X']] },
-    { ico: '📝', court: 'Inscriptions 2026-2027 ouvertes — rejoignez l’EPPRIDAD !', titre: 'Inscriptions 2026-2027 ouvertes',
+    { ico: '📝', court: 'Inscriptions ' + ANNEE_INSC + ' ouvertes — rejoignez l’EPPRIDAD !', titre: 'Inscriptions ' + ANNEE_INSC + ' ouvertes',
       texte: 'Formations diplômantes, formations pratiques du week-end ou formations en ligne : il est encore temps de nous rejoindre.',
       liens: [['S’inscrire', 'inscription.html'], ['Formations en ligne', 'formations-en-ligne.html']] }
   ];
