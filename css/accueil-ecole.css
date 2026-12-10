@@ -1,0 +1,102 @@
+/* Accueil — rubriques « école d'abord » (diplômes, équipe, sites, vie à l'école, piliers) */
+.ae-wrap{max-width:1140px;margin:0 auto}
+.ae-head{margin-bottom:40px}
+.ae-head .section-desc{margin-top:10px}
+.ae-center{text-align:center}
+.ae-center .section-desc{margin-left:auto;margin-right:auto}
+.ae-photo{position:relative;border-radius:14px;overflow:hidden;background:#0d1f0d}
+.ae-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ae-photo figcaption{position:absolute;left:10px;bottom:10px;right:10px;font-size:12px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.85);line-height:1.35}
+
+/* Diplômes et parcours */
+.ae-diplomes{background:var(--white)}
+.ae-parcours{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:etape}
+.ae-etape{position:relative;background:#f8fdf9;border:1px solid rgba(26,93,26,.12);border-radius:16px;padding:22px 18px 20px}
+.ae-etape:before{content:"";position:absolute;top:0;left:18px;right:18px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(to right,var(--green),var(--green-light))}
+.ae-etape .ae-niv{font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+.ae-etape h3{font-family:'Cormorant Garamond',serif;font-size:25px;line-height:1.1;color:#1a2a1a;margin-bottom:8px}
+.ae-etape p{font-size:13.5px;color:#4a6a5a;line-height:1.6}
+.ae-etape .ae-badge{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;color:#7a5f10;background:var(--gold-pale);border:1px solid rgba(212,175,55,.35);border-radius:50px;padding:3px 10px}
+.ae-etape.ae-futur{background:linear-gradient(135deg,#0a1f0a,#123512);border-color:rgba(212,175,55,.35)}
+.ae-etape.ae-futur:before{background:linear-gradient(to right,var(--gold),var(--gold-light))}
+.ae-etape.ae-futur .ae-niv{color:var(--gold)}
+.ae-etape.ae-futur h3{color:#fff}
+.ae-etape.ae-futur p{color:rgba(255,255,255,.7)}
+.ae-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+
+/* Équipe */
+.ae-equipe{background:linear-gradient(135deg,#050e05,#0d2a0d)}
+.ae-equipe .section-title{color:#fff}
+.ae-equipe .section-desc{color:rgba(255,255,255,.65)}
+.ae-equipe-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.ae-chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}
+.ae-chiffre{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.2);border-radius:14px;padding:18px 12px;text-align:center}
+.ae-chiffre b{display:block;font-family:'Cormorant Garamond',serif;font-size:44px;line-height:1;color:var(--gold)}
+.ae-chiffre span{display:block;margin-top:6px;font-size:12px;color:rgba(255,255,255,.7);line-height:1.4}
+.ae-direction{display:flex;gap:14px;align-items:flex-start;background:rgba(212,175,55,.08);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:16px 18px;color:rgba(255,255,255,.85);font-size:14.5px;line-height:1.65}
+.ae-direction .ae-ico{font-size:24px;flex-shrink:0}
+.ae-equipe .ae-photo{aspect-ratio:4/3}
+
+/* Sites de pratique */
+.ae-sites{background:var(--off-white)}
+.ae-sites-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ae-site{background:#fff;border-radius:16px;padding:22px 18px;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.ae-site .ae-num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:14px;margin-bottom:10px}
+.ae-site h3{font-size:16px;font-weight:800;color:#1a2a1a;margin-bottom:6px}
+.ae-site p{font-size:13.5px;color:#5a7a6a;line-height:1.6}
+.ae-galerie{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.ae-galerie .ae-photo{aspect-ratio:3/4}
+.ae-amenag{margin-top:18px;font-size:14px;color:#4a6a5a;line-height:1.65}
+.ae-convention{display:flex;gap:16px;align-items:flex-start;margin-top:22px;background:#fff;border:1px solid rgba(212,175,55,.4);border-radius:16px;padding:20px 22px}
+.ae-convention .ae-ico{font-size:30px;flex-shrink:0}
+.ae-convention h3{font-size:16px;font-weight:800;color:#1a2a1a;margin-bottom:4px}
+.ae-convention p{font-size:14px;color:#4a6a5a;line-height:1.65}
+
+/* Vie à l'école */
+.ae-vie{background:var(--white)}
+.ae-vie-top{display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+.ae-vie-top .ae-photo{min-height:320px}
+.ae-vie-info{display:flex;flex-direction:column;gap:12px}
+.ae-carte{background:#f8fdf9;border:1px solid rgba(26,93,26,.12);border-radius:14px;padding:16px 18px}
+.ae-carte h3{font-size:15px;font-weight:800;color:#1a2a1a;margin-bottom:4px}
+.ae-carte p{font-size:13.5px;color:#5a7a6a;line-height:1.6}
+.ae-credo{background:linear-gradient(135deg,#0a1f0a,#1a5d1a);border:none}
+.ae-credo h3{color:var(--gold)}
+.ae-credo ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.ae-credo li{font-family:'Cormorant Garamond',serif;font-size:20px;color:#fff;line-height:1.25}
+.ae-atelier{display:grid;grid-template-columns:260px 1fr;gap:20px;margin-top:28px;align-items:start}
+.ae-video{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:9/16}
+.ae-video video{width:100%;height:100%;display:block;object-fit:cover}
+.ae-atelier-txt h3{font-family:'Cormorant Garamond',serif;font-size:28px;color:#1a2a1a;margin-bottom:6px;line-height:1.15}
+.ae-atelier-txt>p{font-size:14.5px;color:#5a7a6a;line-height:1.7;margin-bottom:14px}
+.ae-atelier-photos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ae-atelier-photos .ae-photo{aspect-ratio:3/4}
+.ae-liens{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+/* Quatre piliers */
+.ae-piliers{background:#f8fdf9}
+.ae-piliers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ae-pilier{display:flex;flex-direction:column;background:#fff;border-radius:18px;padding:24px 20px;box-shadow:0 2px 14px rgba(0,0,0,.06);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s;border-top:3px solid var(--green)}
+.ae-pilier:hover{transform:translateY(-3px);box-shadow:0 8px 26px rgba(0,0,0,.1)}
+.ae-pilier .ae-pnum{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1}
+.ae-pilier .ae-pico{font-size:30px;margin:8px 0}
+.ae-pilier h3{font-size:17px;font-weight:800;color:#1a2a1a;margin-bottom:4px;line-height:1.3}
+.ae-pilier .ae-pour{font-size:12px;font-weight:700;color:var(--green);margin-bottom:8px}
+.ae-pilier p{font-size:13.5px;color:#5a7a6a;line-height:1.6;flex:1}
+.ae-pilier .ae-plien{margin-top:12px;font-size:13px;font-weight:800;color:var(--green)}
+
+@media(max-width:1000px){
+  .ae-parcours{grid-template-columns:repeat(2,1fr)}
+  .ae-etape.ae-futur{grid-column:1/-1}
+  .ae-sites-grid,.ae-piliers-grid{grid-template-columns:repeat(2,1fr)}
+  .ae-equipe-grid,.ae-vie-top{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .ae-parcours,.ae-sites-grid,.ae-piliers-grid{grid-template-columns:1fr}
+  .ae-galerie,.ae-atelier-photos{grid-template-columns:repeat(2,1fr)}
+  .ae-chiffres{grid-template-columns:repeat(3,1fr);gap:8px}
+  .ae-chiffre b{font-size:34px}
+  .ae-atelier{grid-template-columns:1fr}
+  .ae-video{max-width:300px;margin:0 auto;width:100%}
+  .ae-vie-top .ae-photo{min-height:220px}
+}
