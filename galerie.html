@@ -89,6 +89,7 @@
       <button class="filter-btn" data-filter="campus">Campus</button>
       <button class="filter-btn" data-filter="terrain">Terrain &amp; Pratique</button>
       <button class="filter-btn" data-filter="elevage">Élevage</button>
+      <button class="filter-btn" data-filter="transformation">Transformation</button>
       <button class="filter-btn" data-filter="sport">Sport &amp; Vie étudiante</button>
       <button class="filter-btn" data-filter="bureau">Administration</button>
     </div>
@@ -96,16 +97,28 @@
 
   <!-- Photos dynamiques depuis Supabase, avec filet de secours statique -->
   <div class="gallery-masonry" id="galleryGrid">
-    <!-- Filet de secours : photos statiques, remplacées par le JS si Supabase répond -->
+    <!-- Photos récentes (décembre 2026) puis photos historiques ; le JS ajoute les photos de Supabase sans doublon -->
+    <div class="gal-item reveal" data-cat="sport"><img loading="lazy" decoding="async" src="images/ecole/promotion-groupe.jpg" alt="Les élèves de l’EPPRIDAD et leurs encadreurs"><div class="gal-overlay"><span class="gal-label">Les élèves de l’EPPRIDAD et leurs encadreurs</span></div></div>
+    <div class="gal-item reveal reveal-delay-1" data-cat="elevage"><img loading="lazy" decoding="async" src="images/ecole/elevage-encadreur.jpg" alt="Séance pratique d’élevage avec un encadreur"><div class="gal-overlay"><span class="gal-label">Séance pratique d’élevage avec un encadreur</span></div></div>
+    <div class="gal-item reveal reveal-delay-2" data-cat="terrain"><img loading="lazy" decoding="async" src="images/ecole/agri-sol.jpg" alt="Observation du sol avec un formateur"><div class="gal-overlay"><span class="gal-label">Observation du sol avec un formateur</span></div></div>
+    <div class="gal-item reveal" data-cat="transformation"><img loading="lazy" decoding="async" src="images/ecole/transfo-galettes.jpg" alt="Atelier de transformation alimentaire"><div class="gal-overlay"><span class="gal-label">Atelier de transformation alimentaire</span></div></div>
+    <div class="gal-item reveal reveal-delay-1" data-cat="terrain"><img loading="lazy" decoding="async" src="images/ecole/terrain-pratique.jpg" alt="Travaux pratiques sur une parcelle"><div class="gal-overlay"><span class="gal-label">Travaux pratiques sur une parcelle</span></div></div>
+    <div class="gal-item reveal reveal-delay-2" data-cat="elevage"><img loading="lazy" decoding="async" src="images/ecole/elevage-pratique.jpg" alt="Étude des petits ruminants"><div class="gal-overlay"><span class="gal-label">Étude des petits ruminants</span></div></div>
+    <div class="gal-item reveal" data-cat="transformation"><img loading="lazy" decoding="async" src="images/ecole/transfo-portrait1.jpg" alt="Façonnage lors de l’atelier de transformation"><div class="gal-overlay"><span class="gal-label">Façonnage lors de l’atelier de transformation</span></div></div>
+    <div class="gal-item reveal reveal-delay-1" data-cat="terrain"><img loading="lazy" decoding="async" src="images/ecole/agri-parcelle.jpg" alt="Une parcelle cultivée par les élèves"><div class="gal-overlay"><span class="gal-label">Une parcelle cultivée par les élèves</span></div></div>
+    <div class="gal-item reveal reveal-delay-2" data-cat="transformation"><img loading="lazy" decoding="async" src="images/ecole/labo-transformation.jpg" alt="Démonstration de moulage en atelier"><div class="gal-overlay"><span class="gal-label">Démonstration de moulage en atelier</span></div></div>
+    <div class="gal-item reveal" data-cat="sport"><img loading="lazy" decoding="async" src="images/ecole/tenue-ecole.jpg" alt="Élèves en tenue de l’école"><div class="gal-overlay"><span class="gal-label">Élèves en tenue de l’école</span></div></div>
+    <div class="gal-item reveal reveal-delay-1" data-cat="transformation"><img loading="lazy" decoding="async" src="images/ecole/transfo-cuisson.jpg" alt="Cuisson des préparations au feu de bois"><div class="gal-overlay"><span class="gal-label">Cuisson des préparations au feu de bois</span></div></div>
+    <div class="gal-item reveal reveal-delay-2" data-cat="transformation"><img loading="lazy" decoding="async" src="images/ecole/transfo-mortier.jpg" alt="Pilage traditionnel en atelier"><div class="gal-overlay"><span class="gal-label">Pilage traditionnel en atelier</span></div></div>
+    <div class="gal-item reveal" data-cat="transformation"><img loading="lazy" decoding="async" src="images/ecole/transfo-portrait2.jpg" alt="Préparation des produits transformés"><div class="gal-overlay"><span class="gal-label">Préparation des produits transformés</span></div></div>
     <div class="gal-item reveal" data-cat="campus"><img src="images/campus_ground.jpg" alt="Entrée principale EPPRIDAD"><div class="gal-overlay"><span class="gal-label">Entrée principale du campus</span></div></div>
     <div class="gal-item reveal reveal-delay-1" data-cat="terrain"><img src="images/formation1.jpg" alt="Formation pratique terrain"><div class="gal-overlay"><span class="gal-label">Formation pratique sur le terrain</span></div></div>
-    <div class="gal-item reveal reveal-delay-2" data-cat="elevage"><img src="images/elevage1.jpg" alt="Élevage et santé animale"><div class="gal-overlay"><span class="gal-label">Cours d'élevage et santé animale</span></div></div>
+    <div class="gal-item reveal reveal-delay-2" data-cat="campus"><img src="images/elevage1.jpg" alt="Élèves en travaux pratiques sur la terrasse du siège"><div class="gal-overlay"><span class="gal-label">Travaux pratiques sur la terrasse du siège</span></div></div>
     <div class="gal-item reveal" data-cat="campus"><img src="images/campus_building.jpg" alt="Bâtiment principal EPPRIDAD"><div class="gal-overlay"><span class="gal-label">Bâtiment principal</span></div></div>
     <div class="gal-item reveal reveal-delay-1" data-cat="terrain"><img loading="lazy" decoding="async" src="images/agri1.jpg" alt="Agriculture pratique"><div class="gal-overlay"><span class="gal-label">Travaux agricoles pratiques</span></div></div>
-    <div class="gal-item reveal reveal-delay-2" data-cat="sport"><img loading="lazy" decoding="async" src="images/sport_club.jpg" alt="EPPRIDAD Sport Club U13"><div class="gal-overlay"><span class="gal-label">EPPRIDAD Sport Club — Équipe U13</span></div></div>
+    <div class="gal-item reveal reveal-delay-2" data-cat="sport"><img loading="lazy" decoding="async" src="images/sport_club.jpg" alt="Élèves de l’EPPRIDAD dans la cour de l’école"><div class="gal-overlay"><span class="gal-label">Élèves dans la cour de l’école</span></div></div>
     <div class="gal-item reveal" data-cat="terrain"><img loading="lazy" decoding="async" src="images/students1.jpg" alt="Promotion EPPRIDAD"><div class="gal-overlay"><span class="gal-label">Promotion EPPRIDAD en uniforme</span></div></div>
     <div class="gal-item reveal reveal-delay-1" data-cat="elevage"><img loading="lazy" decoding="async" src="images/elevage2.jpg" alt="Pratique élevage"><div class="gal-overlay"><span class="gal-label">Suivi sanitaire des animaux</span></div></div>
-    <div class="gal-item reveal reveal-delay-2" data-cat="campus"><img loading="lazy" decoding="async" src="images/campus_ground.jpg" alt="Cour du campus"><div class="gal-overlay"><span class="gal-label">Cour principale du campus</span></div></div>
     <div class="gal-item reveal" data-cat="terrain"><img loading="lazy" decoding="async" src="images/agri2.jpg" alt="Maraîchage EPPRIDAD"><div class="gal-overlay"><span class="gal-label">Maraîchage intensif — site de pratique</span></div></div>
     <div class="gal-item reveal reveal-delay-1" data-cat="bureau"><img loading="lazy" decoding="async" src="images/campus_gate.jpg" alt="Administration EPPRIDAD"><div class="gal-overlay"><span class="gal-label">Secrétariat et administration</span></div></div>
     <div class="gal-item reveal reveal-delay-2" data-cat="terrain"><img loading="lazy" decoding="async" src="images/terrain1.jpg" alt="Activités terrain"><div class="gal-overlay"><span class="gal-label">Activités pratiques terrain</span></div></div>
@@ -252,21 +265,30 @@ async function chargerGalerie() {
     const photos = items.filter(i => i.type !== 'video');
     const videos = items.filter(i => i.type === 'video');
 
-    // ── Photos : remplace les statiques si Supabase en a ──
+    // ── Photos : ajoute celles de Supabase qui ne sont pas déjà affichées (sans doublon) ──
     if (photos.length) {
       const grid = document.getElementById('galleryGrid');
-      grid.innerHTML = photos.map((p, i) => `
-        <div class="gal-item reveal${i%3===1?' reveal-delay-1':i%3===2?' reveal-delay-2':''}"
-             data-cat="${p.categorie||'campus'}" style="cursor:pointer">
-          <img src="${p.url}" alt="${p.titre||'Photo EPPRIDAD'}"
+      const nomFichier = s => String(s||'').split('?')[0].split('/').pop().toLowerCase();
+      const deja = new Set([...grid.querySelectorAll('img')].map(img => nomFichier(img.getAttribute('src'))));
+      const esc = s => String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      const nouvelles = photos.filter(p => {
+        const f = nomFichier(p.url);
+        if (!f || deja.has(f)) return false;
+        deja.add(f); return true;
+      });
+      if (nouvelles.length) {
+        grid.insertAdjacentHTML('beforeend', nouvelles.map((p, i) => `
+        <div class="gal-item reveal visible${i%3===1?' reveal-delay-1':i%3===2?' reveal-delay-2':''}"
+             data-cat="${esc(p.categorie||'campus')}" style="cursor:pointer">
+          <img src="${esc(p.url)}" alt="${esc(p.titre||'Photo EPPRIDAD')}"
                loading="lazy" style="width:100%;height:100%;object-fit:cover">
           <div class="gal-overlay">
-            <span class="gal-label">${p.titre||''}</span>
+            <span class="gal-label">${esc(p.titre||'')}</span>
           </div>
-        </div>`
-      ).join('');
-      initLightboxPhotos();
-      appliquerFiltre(_currentFilter);
+        </div>`).join(''));
+        initLightboxPhotos();
+        appliquerFiltre(_currentFilter);
+      }
     }
 
     // ── Vidéos : affiche la section si on en a ────────────
