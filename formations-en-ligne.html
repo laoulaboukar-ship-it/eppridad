@@ -475,6 +475,11 @@ select.form-input:focus, .modal-body select.form-input:focus{background:#fff;}
 .fm-prix{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--gold);}
 .fm-prix small{font-family:inherit;font-size:14px;color:rgba(255,255,255,.55);}
 .fm-prix s{font-size:16px;color:rgba(255,255,255,.4);margin-right:6px;}
+.pf-cp-normal{font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:rgba(255,255,255,.75);margin-bottom:3px;}
+.pf-cp-normal s{color:#ff8a80;text-decoration-thickness:2px;text-decoration-color:#ff5252;font-weight:700;margin-left:4px;}
+.pf-cp-eco{font-family:'Outfit',sans-serif;font-size:11.5px;font-weight:700;color:#E8C766;margin-top:5px;}
+.fm-prix-fetes .pf-cp-normal{font-size:14px;}
+.fm-prix-fetes .pf-cp-eco{font-size:12.5px;}
 .tag-fetes{background:#C0392B !important;color:#fff !important;}
 .fm-prix em.em-fetes{background:#C0392B;color:#fff;}
 .fm-proche{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
@@ -1234,7 +1239,7 @@ function prixReduit(c){ return c && c.prix>0 && (promoFetes() || !!c.promo); }
 function prixTexteHtml(c){
   if(!c || !c.prix) return 'Gratuit';
   return prixReduit(c)
-    ? '<s style="opacity:.6">'+c.prix.toLocaleString('fr-FR')+'</s> '+prixEffectif(c).toLocaleString('fr-FR')+' FCFA <b style="color:#C0392B">('+_esc(etiquetteReduc(c))+')</b>'
+    ? 'prix normal <s style="color:#C0392B;font-weight:700">'+c.prix.toLocaleString('fr-FR')+' FCFA</s> → <b style="color:var(--g)">'+prixEffectif(c).toLocaleString('fr-FR')+' FCFA</b> <b style="color:#C0392B">('+_esc(etiquetteReduc(c))+')</b>'
     : c.prix.toLocaleString('fr-FR')+' FCFA';
 }
 
@@ -1283,6 +1288,13 @@ function renderCourses(list){
     var prixHtml;
     if(c.prix===0){
       prixHtml='<div class="eppr-price-free">Gratuit</div>';
+    } else if(promoFetes()){
+      var pf=prixEffectif(c);
+      prixHtml='<div class="pf-cp">'+
+        '<div class="pf-cp-normal">Prix normal <s>'+c.prix.toLocaleString('fr-FR')+' FCFA</s></div>'+
+        '<div class="eppr-price">'+pf.toLocaleString('fr-FR')+' <span>FCFA</span><span class="eppr-promo-tag tag-fetes">-39 %</span></div>'+
+        '<div class="pf-cp-eco">🎄 Prix Fêtes · vous économisez '+(c.prix-pf).toLocaleString('fr-FR')+' FCFA</div>'+
+      '</div>';
     } else if(prixReduit(c)){
       var pp=prixEffectif(c);
       prixHtml='<div><div class="eppr-price-old">'+c.prix.toLocaleString('fr-FR')+' FCFA</div>'+
@@ -1341,6 +1353,7 @@ function openFiche(id){
   var c=getFormationData(id); if(!c) return;
   var idArg=_idArg(c.id);
   var prix = c.prix===0 ? '<div class="fm-prix">Gratuit</div>'
+    : promoFetes() ? '<div class="fm-prix fm-prix-fetes"><div class="pf-cp-normal">Prix normal <s>'+c.prix.toLocaleString('fr-FR')+' FCFA</s></div>'+prixEffectif(c).toLocaleString('fr-FR')+' <small>FCFA</small> <em class="em-fetes">-39 % Fêtes</em><div class="pf-cp-eco">🎄 Vous économisez '+(c.prix-prixEffectif(c)).toLocaleString('fr-FR')+' FCFA, jusqu\'au 10 janvier</div></div>'
     : (prixReduit(c) ? '<div class="fm-prix"><s>'+c.prix.toLocaleString('fr-FR')+' FCFA</s> '+prixEffectif(c).toLocaleString('fr-FR')+' <small>FCFA</small> <em'+(promoFetes()?' class="em-fetes"':'')+'>'+_esc(etiquetteReduc(c))+'</em></div>'
                : '<div class="fm-prix">'+c.prix.toLocaleString('fr-FR')+' <small>FCFA</small></div>');
   var mods=(c.modules||[]).map(function(m,i){ return '<li><span>'+(i+1)+'</span>'+_esc(m)+'</li>'; }).join('') || '<li><span>…</span>Programme détaillé dans votre espace après inscription</li>';

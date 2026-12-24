@@ -42,7 +42,7 @@
       carte.appendChild(el('div', 'ol-card-icon', c.emoji || '📚'));
       carte.appendChild(el('div', 'ol-card-title', c.titre));
       carte.appendChild(el('div', 'ol-card-dur', '⏱ ' + (c.duree ? c.duree + 'h · ' : '') + (c.niveau || '')));
-      var prix = el('div', 'ol-card-price', fcfa(p)); if (fetes() && c.prix > 0) { var ancien = el('s', null, fcfa(c.prix)); ancien.style.cssText = 'display:block;font-size:.75em;opacity:.6;font-weight:600'; prix.insertBefore(ancien, prix.firstChild); prix.appendChild(el('small', null, ' (' + window.EPPR_PROMO.libelle + ')')); } else if (c.reduction) prix.appendChild(el('small', null, ' (-' + c.reduction + ' %)'));
+      var prix = el('div', 'ol-card-price', fcfa(p)); if (fetes() && c.prix > 0) { var ancien = el('span', null, 'Prix normal '); ancien.style.cssText = 'display:block;font-size:.72em;font-weight:600;opacity:.85'; var barre = el('s', null, fcfa(c.prix)); barre.style.cssText = 'color:#C0392B;text-decoration-thickness:2px'; ancien.appendChild(barre); prix.insertBefore(ancien, prix.firstChild); prix.appendChild(el('small', null, ' (' + window.EPPR_PROMO.libelle + ')')); } else if (c.reduction) prix.appendChild(el('small', null, ' (-' + c.reduction + ' %)'));
       carte.appendChild(prix);
       function choisir() { if (typeof window.selectOL === 'function') window.selectOL(carte, c.titre, p); }
       carte.addEventListener('click', choisir);

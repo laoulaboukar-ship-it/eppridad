@@ -67,7 +67,7 @@
     '.pf-bloc-a a{border-radius:11px;padding:11px 16px;font-size:13.5px;font-weight:800;text-decoration:none;white-space:nowrap}' +
     '.pf-bloc-a a.pf-b1{color:#14200f}' +
     '.pf-bloc-a a.pf-b2{color:#E8C766}' +
-    '.pf-old{display:block;font-size:.55em;font-weight:600;color:rgba(128,128,128,.9);text-decoration:line-through;line-height:1.2}' +
+    '.pf-old{display:block;font-size:.5em;font-weight:600;color:#6b6b6b;line-height:1.3;font-family:Outfit,system-ui,sans-serif}.pf-old s{color:#C0392B;text-decoration-thickness:2px;font-weight:700}' +
     '.pf-tagp{display:inline-block;vertical-align:middle;margin-left:8px;background:#C0392B;color:#fff;border-radius:6px;padding:3px 8px;font:800 12px Outfit,system-ui,sans-serif;letter-spacing:.02em}' +
     '.pf-note{display:block;font-size:12px;font-weight:600;color:#B8860B;margin-top:4px}';
 
@@ -143,11 +143,11 @@
       var p = lirePrix(e.textContent); if (!p) return;
       e.setAttribute('data-pf', '1');
       while (e.firstChild) e.removeChild(e.firstChild);
-      e.appendChild(el('span', 'pf-old', fcfa(p) + ' FCFA'));
+      var o = el('span', 'pf-old'); o.appendChild(document.createTextNode('Prix normal ')); o.appendChild(el('s', null, fcfa(p) + ' FCFA')); e.appendChild(o);
       e.appendChild(document.createTextNode(fcfa(P.prix(p)) + ' '));
       e.appendChild(el('small', null, 'FCFA'));
       e.appendChild(el('span', 'pf-tagp', '-' + P.taux + ' %'));
-      e.appendChild(el('span', 'pf-note', '🎄 Offre des Fêtes jusqu’au ' + P.finTexte));
+      e.appendChild(el('span', 'pf-note', '🎄 Prix Fêtes : vous économisez ' + fcfa(p - P.prix(p)) + ' FCFA, jusqu’au ' + P.finTexte));
     });
     document.querySelectorAll('[data-prix-fetes]:not([data-pf])').forEach(function (e) {
       var p = lirePrix(e.getAttribute('data-prix-fetes')); if (!p) return;
