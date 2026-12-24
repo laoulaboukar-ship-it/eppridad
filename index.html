@@ -58,6 +58,7 @@
 .fa-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#d4af37,#f0d060);color:#0a150a;font-weight:800;font-size:15px;padding:14px 26px;border-radius:14px;text-decoration:none;white-space:nowrap;box-shadow:0 6px 22px rgba(212,175,55,.35);transition:transform .2s}
 .fa-cta:hover{transform:translateY(-2px)}
 .fa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fa-prix{display:none;font-size:13px;color:#fff;margin:2px 0 4px}.pf-actif .fa-prix{display:block}.fa-prix s{color:rgba(255,255,255,.45);margin-right:4px}.fa-prix b{color:#E8C766;font-size:15px}.fa-prix i{font-style:normal;background:#C0392B;color:#fff;border-radius:5px;padding:1px 6px;font-size:11px;font-weight:800;margin-left:4px}
 .fa-card{position:relative;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:20px 20px 18px;text-decoration:none;color:#fff;transition:transform .2s,border-color .2s,background .2s}
 .fa-card:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.5);background:rgba(212,175,55,.07)}
 .fa-emoji{font-size:30px;line-height:1}
@@ -74,6 +75,7 @@
 @keyframes felPulse{0%{box-shadow:0 0 0 0 rgba(212,175,55,.5)}70%{box-shadow:0 0 0 12px rgba(212,175,55,0)}100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}}
 @media(prefers-reduced-motion:reduce){.hero-btns .hb-fel{animation:none}}
 </style>
+<script src="js/promo-fetes.js" defer></script>
 <script src="js/mesure.js" async></script>
 </head>
 <body>
@@ -220,6 +222,7 @@
 <!-- ═══════ FORMATIONS EN LIGNE : accès direct dès l'accueil ═══════ -->
 <section class="fel-accueil" id="formations-en-ligne-accueil" aria-labelledby="fa-titre">
   <div class="fa-wrap">
+    <div data-promo-fetes-bloc></div>
     <div class="fa-head">
       <div>
         <div class="fa-tag">📱 Académie numérique EPPRIDAD</div>
@@ -229,12 +232,12 @@
       <a href="formations-en-ligne.html" class="fa-cta">Voir les 33 formations →</a>
     </div>
     <div class="fa-grid">
-        <a class="fa-card" href="formations-en-ligne.html#formation-19"><span class="fa-emoji">🚀</span><span class="fa-titre">Créer son business agricole rentable</span><span class="fa-meta">⏱ 10h · 5 modules</span><span class="fa-voir">Voir le programme →</span></a>
-        <a class="fa-card" href="formations-en-ligne.html#formation-14"><span class="fa-emoji">🌱</span><span class="fa-titre">Ferme intégrée 400 m²</span><span class="fa-meta">⏱ 25h · 10 modules</span><span class="fa-voir">Voir le programme →</span></a>
-        <a class="fa-card" href="formations-en-ligne.html#formation-3"><span class="fa-emoji">🐔</span><span class="fa-titre">Élevage avicole rentable</span><span class="fa-meta">⏱ 12h · 5 modules</span><span class="fa-voir">Voir le programme →</span></a>
-        <a class="fa-card" href="formations-en-ligne.html#formation-2"><span class="fa-emoji">🥬</span><span class="fa-titre">Maraîchage en saison sèche</span><span class="fa-meta">⏱ 8h · 5 modules</span><span class="fa-voir">Voir le programme →</span></a>
-        <a class="fa-card" href="formations-en-ligne.html#formation-13"><span class="fa-emoji">🐟</span><span class="fa-titre">Pisciculture au Sahel</span><span class="fa-meta">⏱ 10h · 5 modules</span><span class="fa-voir">Voir le programme →</span></a>
-        <a class="fa-card" href="formations-en-ligne.html#formation-15"><span class="fa-free">Gratuit</span><span class="fa-emoji">🎓</span><span class="fa-titre">Découvrir les métiers de l’agriculture</span><span class="fa-meta">⏱ 5h · 5 modules</span><span class="fa-voir">Voir le programme →</span></a>
+        <a class="fa-card" href="formations-en-ligne.html#formation-19"><span class="fa-emoji">🚀</span><span class="fa-titre">Créer son business agricole rentable</span><span class="fa-meta">⏱ 10h · 5 modules</span><span class="fa-prix"><s>40 000</s> <b data-prix-fetes="40000">40 000</b> FCFA <i>-39 %</i></span><span class="fa-voir">Voir le programme →</span></a>
+        <a class="fa-card" href="formations-en-ligne.html#formation-14"><span class="fa-emoji">🌱</span><span class="fa-titre">Ferme intégrée 400 m²</span><span class="fa-meta">⏱ 25h · 10 modules</span><span class="fa-prix"><s>75 000</s> <b data-prix-fetes="75000">75 000</b> FCFA <i>-39 %</i></span><span class="fa-voir">Voir le programme →</span></a>
+        <a class="fa-card" href="formations-en-ligne.html#formation-3"><span class="fa-emoji">🐔</span><span class="fa-titre">Élevage avicole rentable</span><span class="fa-meta">⏱ 12h · 5 modules</span><span class="fa-prix"><s>12 000</s> <b data-prix-fetes="12000">12 000</b> FCFA <i>-39 %</i></span><span class="fa-voir">Voir le programme →</span></a>
+        <a class="fa-card" href="formations-en-ligne.html#formation-2"><span class="fa-emoji">🥬</span><span class="fa-titre">Maraîchage en saison sèche</span><span class="fa-meta">⏱ 8h · 5 modules</span><span class="fa-prix"><s>12 000</s> <b data-prix-fetes="12000">12 000</b> FCFA <i>-39 %</i></span><span class="fa-voir">Voir le programme →</span></a>
+        <a class="fa-card" href="formations-en-ligne.html#formation-13"><span class="fa-emoji">🐟</span><span class="fa-titre">Pisciculture au Sahel</span><span class="fa-meta">⏱ 10h · 5 modules</span><span class="fa-prix"><s>15 000</s> <b data-prix-fetes="15000">15 000</b> FCFA <i>-39 %</i></span><span class="fa-voir">Voir le programme →</span></a>
+        <a class="fa-card" href="formations-en-ligne.html#formation-15"><span class="fa-free">Gratuit</span><span class="fa-emoji">🎓</span><span class="fa-titre">Découvrir les métiers de l’agriculture</span><span class="fa-meta">⏱ 5h · 5 modules</span><span class="fa-prix"><b>Gratuite</b></span><span class="fa-voir">Voir le programme →</span></a>
     </div>
     <div class="fa-bas">
       <a href="formations-en-ligne.html" class="fa-cta fa-cta-large">🎓 Accéder au catalogue des formations en ligne</a>
@@ -510,7 +513,7 @@
 
         <div style="font-size:36px;margin-bottom:14px;">📚</div>
         <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;color:#fff;margin-bottom:10px;line-height:1.2;">Nos cours <span style="color:#d4af37">en ligne</span></h3>
-        <p style="color:rgba(255,255,255,.6);font-size:14px;line-height:1.75;margin-bottom:24px;">Agriculture, élevage, transformation, environnement. Des formations courtes et certifiantes accessibles depuis votre mobile. Dès 10 000 FCFA.</p>
+        <p style="color:rgba(255,255,255,.6);font-size:14px;line-height:1.75;margin-bottom:24px;">Agriculture, élevage, transformation, environnement. Des formations courtes et certifiantes accessibles depuis votre mobile. Dès <span data-prix-fetes="10000">10 000</span> FCFA.</p>
 
         <!-- Mini stats -->
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:28px;">

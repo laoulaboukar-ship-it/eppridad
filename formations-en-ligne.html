@@ -412,14 +412,14 @@
 .enroll-step.done{background:var(--gp);color:var(--g);}
 .enroll-step span{display:block;font-size:14px;margin-bottom:2px;}
 .form-group{margin-bottom:15px;}
-.form-label{display:block;font-size:12px;font-weight:600;color:var(--tl);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
-.form-input{width:100%;background:#f0f7f2;border:2px solid #a8c8b4;border-radius:10px;padding:13px 15px;font-size:14px;color:#0a2218 !important;-webkit-text-fill-color:#0a2218 !important;outline:none;transition:all .2s;font-family:inherit;font-weight:500;caret-color:#0a2218;}
-.form-input:focus{border-color:#16503f;box-shadow:0 0 0 3px rgba(22,80,63,.12);background:#fff;}
-.form-input::placeholder{color:#6a9a7a !important;-webkit-text-fill-color:#6a9a7a !important;}
-.form-input:-webkit-autofill,.form-input:-webkit-autofill:focus{-webkit-text-fill-color:#0a2218 !important;-webkit-box-shadow:0 0 0 100px #f0f7f2 inset !important;}
-select.form-input{background:#fff;color:#0a2218 !important;-webkit-text-fill-color:#0a2218 !important;appearance:auto;-webkit-appearance:auto;}
-select.form-input option{background:#fff !important;color:#0a2218 !important;font-weight:500;}
-select.form-input:focus{background:#fff;}
+.form-label, .modal-body .form-label{display:block;font-size:12px;font-weight:600;color:var(--tl);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
+.form-input, .modal-body .form-input{width:100%;background:#f0f7f2;border:2px solid #a8c8b4;border-radius:10px;padding:13px 15px;font-size:14px;color:#0a2218 !important;-webkit-text-fill-color:#0a2218 !important;outline:none;transition:all .2s;font-family:inherit;font-weight:500;caret-color:#0a2218;}
+.form-input:focus, .modal-body .form-input:focus{border-color:#16503f;box-shadow:0 0 0 3px rgba(22,80,63,.12);background:#fff;}
+.form-input::placeholder, .modal-body .form-input::placeholder{color:#6a9a7a !important;-webkit-text-fill-color:#6a9a7a !important;}
+.form-input:-webkit-autofill, .form-input:-webkit-autofill:focus, .modal-body .form-input:-webkit-autofill, .modal-body .form-input:-webkit-autofill:focus{-webkit-text-fill-color:#0a2218 !important;-webkit-box-shadow:0 0 0 100px #f0f7f2 inset !important;}
+select.form-input, .modal-body select.form-input{background:#fff;color:#0a2218 !important;-webkit-text-fill-color:#0a2218 !important;appearance:auto;-webkit-appearance:auto;}
+select.form-input option, .modal-body select.form-input option{background:#fff !important;color:#0a2218 !important;font-weight:500;}
+select.form-input:focus, .modal-body select.form-input:focus{background:#fff;}
 .pay-methods-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
 .pay-method{border:2px solid var(--bdr);border-radius:10px;padding:13px;cursor:pointer;transition:all .2s;text-align:center;background:#fff;}
 .pay-method:hover,.pay-method.selected{border-color:var(--g);background:var(--gp);}
@@ -475,6 +475,18 @@ select.form-input:focus{background:#fff;}
 .fm-prix{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--gold);}
 .fm-prix small{font-family:inherit;font-size:14px;color:rgba(255,255,255,.55);}
 .fm-prix s{font-size:16px;color:rgba(255,255,255,.4);margin-right:6px;}
+.tag-fetes{background:#C0392B !important;color:#fff !important;}
+.fm-prix em.em-fetes{background:#C0392B;color:#fff;}
+.fm-proche{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+.fm-proche-btn{flex:1 1 180px;background:rgba(255,255,255,.06);border:1.5px solid rgba(212,175,55,.45);color:var(--gold);border-radius:11px;padding:11px 12px;font:700 13px 'Outfit',sans-serif;cursor:pointer;}
+.fm-proche-btn:hover{background:rgba(212,175,55,.12);}
+.pour-qui{display:flex;gap:8px;margin-bottom:14px;}
+.pq-opt{flex:1;padding:11px 8px;border-radius:10px;border:1.5px solid rgba(26,93,26,.25);background:#fff;color:var(--dark);font:700 13px 'Outfit',sans-serif;cursor:pointer;}
+.pq-opt.on{background:var(--g);border-color:var(--g);color:#fff;}
+.cadeau-info{background:#fff8e1;border:1px solid rgba(201,168,76,.4);border-radius:10px;padding:11px 13px;font-size:12.5px;color:#5a4200;line-height:1.55;margin-bottom:12px;}
+.cadeau-bloc{border:1.5px dashed rgba(201,168,76,.6);border-radius:12px;padding:12px 12px 2px;margin-bottom:12px;}
+.cadeau-titre{font-size:12px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;}
+.lien-proche{display:block;width:100%;margin-top:10px;background:none;border:0;color:var(--g);font:600 12.5px 'Outfit',sans-serif;text-decoration:underline;cursor:pointer;line-height:1.5;padding:6px;}
 .fm-prix em{font-style:normal;font-family:'Outfit',sans-serif;font-size:12px;background:rgba(212,175,55,.15);color:var(--gold);padding:3px 8px;border-radius:12px;vertical-align:middle;}
 .fm-btn{background:linear-gradient(135deg,var(--gold),var(--gol));color:#0a150a;border:none;border-radius:14px;padding:15px 24px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s;}
 .fm-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(212,175,55,.35);}
@@ -533,6 +545,7 @@ select.form-input:focus{background:#fff;}
 <!-- SEO-PHASE2 -->
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Formations en ligne EPPRIDAD", "numberOfItems": 33, "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://www.eppridad.com/formations/agriculture-maison-enfants.html", "name": "L'agriculture à la maison pour les enfants"}, {"@type": "ListItem", "position": 2, "url": "https://www.eppridad.com/formations/irrigation-goutte-a-goutte.html", "name": "Maîtriser l'irrigation goutte-à-goutte"}, {"@type": "ListItem", "position": 3, "url": "https://www.eppridad.com/formations/maraichage-saison-seche.html", "name": "Maraîchage en saison sèche au Niger"}, {"@type": "ListItem", "position": 4, "url": "https://www.eppridad.com/formations/elevage-avicole-rentable.html", "name": "Démarrer un élevage avicole rentable"}, {"@type": "ListItem", "position": 5, "url": "https://www.eppridad.com/formations/sante-petits-ruminants.html", "name": "Santé et soins des petits ruminants"}, {"@type": "ListItem", "position": 6, "url": "https://www.eppridad.com/formations/fromage-artisanal.html", "name": "Fabriquer du fromage artisanal"}, {"@type": "ListItem", "position": 7, "url": "https://www.eppridad.com/formations/transformation-cereales.html", "name": "Transformation et conservation des céréales"}, {"@type": "ListItem", "position": 8, "url": "https://www.eppridad.com/formations/reboisement-desertification.html", "name": "Reboisement et lutte contre la désertification"}, {"@type": "ListItem", "position": 9, "url": "https://www.eppridad.com/formations/digue-filtrante-pierres-seches.html", "name": "Construire une digue filtrante en pierres sèches"}, {"@type": "ListItem", "position": 10, "url": "https://www.eppridad.com/formations/gestion-exploitation-agricole.html", "name": "Créer et gérer une petite exploitation agricole"}, {"@type": "ListItem", "position": 11, "url": "https://www.eppridad.com/formations/agroforesterie-sahel.html", "name": "Agroforesterie au Sahel"}, {"@type": "ListItem", "position": 12, "url": "https://www.eppridad.com/formations/apiculture-niger.html", "name": "Apiculture moderne au Niger"}, {"@type": "ListItem", "position": 13, "url": "https://www.eppridad.com/formations/huile-sesame-karite.html", "name": "Huile de sésame et karité — Extraction artisanale"}, {"@type": "ListItem", "position": 14, "url": "https://www.eppridad.com/formations/pisciculture-aquaculture.html", "name": "Pisciculture et aquaculture au Sahel"}, {"@type": "ListItem", "position": 15, "url": "https://www.eppridad.com/formations/ferme-integree-400m2.html", "name": "Ferme Intégrée 400 m²"}, {"@type": "ListItem", "position": 16, "url": "https://www.eppridad.com/formations/decouvrir-metiers-agriculture.html", "name": "Découvrir les métiers de l'agriculture moderne"}, {"@type": "ListItem", "position": 17, "url": "https://www.eppridad.com/formations/management-qualite-normalisation.html", "name": "Management de la Qualité & Normalisation"}, {"@type": "ListItem", "position": 18, "url": "https://www.eppridad.com/formations/produire-utiliser-compost.html", "name": "Produire et utiliser le compost"}, {"@type": "ListItem", "position": 19, "url": "https://www.eppridad.com/formations/plan-affaires-agricole-niger.html", "name": "Construire et défendre son plan d'affaires agricole"}, {"@type": "ListItem", "position": 20, "url": "https://www.eppridad.com/formations/creer-business-agricole-rentable.html", "name": "Créer son business agricole rentable"}, {"@type": "ListItem", "position": 21, "url": "https://www.eppridad.com/formations/agriculture-numerique-technologies.html", "name": "Agriculture numérique & technologies agricoles"}, {"@type": "ListItem", "position": 22, "url": "https://www.eppridad.com/formations/transformer-produits-agricoles-marque.html", "name": "Transformer les produits agricoles et créer une marque"}, {"@type": "ListItem", "position": 23, "url": "https://www.eppridad.com/formations/marketing-digital-produits-agricoles.html", "name": "Marketing digital pour vendre ses produits agricoles"}, {"@type": "ListItem", "position": 24, "url": "https://www.eppridad.com/formations/elevage-moderne-rentable.html", "name": "Élevage moderne rentable"}, {"@type": "ListItem", "position": 25, "url": "https://www.eppridad.com/formations/agriculture-intelligence-artificielle.html", "name": "Agriculture & Intelligence Artificielle"}, {"@type": "ListItem", "position": 26, "url": "https://www.eppridad.com/formations/creer-marque-agroalimentaire.html", "name": "Créer sa marque agroalimentaire"}, {"@type": "ListItem", "position": 27, "url": "https://www.eppridad.com/formations/drones-agricoles-agriculture-intelligente.html", "name": "Drones agricoles et agriculture intelligente"}, {"@type": "ListItem", "position": 28, "url": "https://www.eppridad.com/formations/agriculture-hors-sol-low-cost.html", "name": "Agriculture hors sol low-cost"}, {"@type": "ListItem", "position": 29, "url": "https://www.eppridad.com/formations/mon-jardin-productif.html", "name": "Mon jardin productif"}, {"@type": "ListItem", "position": 30, "url": "https://www.eppridad.com/formations/transformer-tomate-puree-concentre-sechee.html", "name": "Transformer la tomate : purée, concentré et tomate séchée"}, {"@type": "ListItem", "position": 31, "url": "https://www.eppridad.com/formations/conserver-valoriser-oignon-stockage-sechage-poudre.html", "name": "Conserver et valoriser l'oignon : stockage, séchage et poudre"}, {"@type": "ListItem", "position": 32, "url": "https://www.eppridad.com/formations/transformer-arachide-huile-pate-tourteau.html", "name": "Transformer l'arachide : huile, pâte et tourteau"}, {"@type": "ListItem", "position": 33, "url": "https://www.eppridad.com/formations/jus-sirops-smoothies-compotes-fruits-locaux.html", "name": "Jus, sirops, smoothies et compotes : bissap, gingembre, baobab et fruits de saison"}]}</script>
 <!-- /SEO-PHASE2 -->
+<script src="js/promo-fetes.js"></script>
 <script src="js/mesure.js" async></script>
 </head>
 <body>
@@ -617,6 +630,8 @@ select.form-input:focus{background:#fff;}
       <h2>Choisissez votre <span>formation</span></h2>
       <p>33 formations disponibles. Choisissez, inscrivez-vous, payez et accédez à votre espace étudiant.</p>
     </div>
+
+    <div data-promo-fetes-bloc></div>
 
     <!-- Bandeau accès rapide espace étudiant -->
     <div class="catalog-student-bar">
@@ -1207,9 +1222,20 @@ function getFormationData(courseId){
 // prixEffectif — le prix réellement dû, promo appliquée si la formation en a une.
 // Utilisé PARTOUT (carte, formulaire d'inscription, montant à payer, note admin)
 // pour que le prix annoncé au visiteur soit toujours le même que celui demandé au paiement.
+function promoFetes(){ return !!(window.EPPR_PROMO && window.EPPR_PROMO.active()); }
 function prixEffectif(c){
-  if(!c) return 0;
+  if(!c || !c.prix) return 0;
+  if(promoFetes()) return window.EPPR_PROMO.prix(c.prix);   // Offre des Fêtes : remplace la réduction habituelle (pas de cumul)
   return c.promo ? Math.round(c.prix*0.7) : c.prix;
+}
+function etiquetteReduc(c){ return promoFetes() ? window.EPPR_PROMO.libelle : (c.promo||''); }
+function prixReduit(c){ return c && c.prix>0 && (promoFetes() || !!c.promo); }
+// Ligne de prix pour le formulaire : « 40 000 → 24 400 FCFA (-39 % Fêtes) »
+function prixTexteHtml(c){
+  if(!c || !c.prix) return 'Gratuit';
+  return prixReduit(c)
+    ? '<s style="opacity:.6">'+c.prix.toLocaleString('fr-FR')+'</s> '+prixEffectif(c).toLocaleString('fr-FR')+' FCFA <b style="color:#C0392B">('+_esc(etiquetteReduc(c))+')</b>'
+    : c.prix.toLocaleString('fr-FR')+' FCFA';
 }
 
 
@@ -1257,10 +1283,10 @@ function renderCourses(list){
     var prixHtml;
     if(c.prix===0){
       prixHtml='<div class="eppr-price-free">Gratuit</div>';
-    } else if(c.promo){
-      var pp=Math.round(c.prix*0.7);
+    } else if(prixReduit(c)){
+      var pp=prixEffectif(c);
       prixHtml='<div><div class="eppr-price-old">'+c.prix.toLocaleString('fr-FR')+' FCFA</div>'+
-        '<div class="eppr-price">'+pp.toLocaleString('fr-FR')+' <span>FCFA</span><span class="eppr-promo-tag">'+c.promo+'</span></div></div>';
+        '<div class="eppr-price">'+pp.toLocaleString('fr-FR')+' <span>FCFA</span><span class="eppr-promo-tag'+(promoFetes()?' tag-fetes':'')+'">'+_esc(etiquetteReduc(c))+'</span></div></div>';
     } else {
       prixHtml='<div class="eppr-price">'+c.prix.toLocaleString('fr-FR')+' <span>FCFA</span></div>';
     }
@@ -1315,7 +1341,7 @@ function openFiche(id){
   var c=getFormationData(id); if(!c) return;
   var idArg=_idArg(c.id);
   var prix = c.prix===0 ? '<div class="fm-prix">Gratuit</div>'
-    : (c.promo ? '<div class="fm-prix"><s>'+c.prix.toLocaleString('fr-FR')+' FCFA</s> '+prixEffectif(c).toLocaleString('fr-FR')+' <small>FCFA</small> <em>'+_esc(c.promo)+'</em></div>'
+    : (prixReduit(c) ? '<div class="fm-prix"><s>'+c.prix.toLocaleString('fr-FR')+' FCFA</s> '+prixEffectif(c).toLocaleString('fr-FR')+' <small>FCFA</small> <em'+(promoFetes()?' class="em-fetes"':'')+'>'+_esc(etiquetteReduc(c))+'</em></div>'
                : '<div class="fm-prix">'+c.prix.toLocaleString('fr-FR')+' <small>FCFA</small></div>');
   var mods=(c.modules||[]).map(function(m,i){ return '<li><span>'+(i+1)+'</span>'+_esc(m)+'</li>'; }).join('') || '<li><span>…</span>Programme détaillé dans votre espace après inscription</li>';
   var lien=_lienFiche(c);
@@ -1331,6 +1357,10 @@ function openFiche(id){
     '<div class="fm-foot">'+prix+
       (c.dispo?'<button class="fm-btn" onclick="closeFiche();openEnroll('+idArg+')">'+(c.prix===0?'Commencer gratuitement':'S\'inscrire à cette formation')+' →</button>':'<span class="fm-bientot">Bientôt disponible</span>')+
     '</div>'+
+    (c.dispo?'<div class="fm-proche">'+
+      (c.prix>0?'<button type="button" class="fm-proche-btn" onclick="closeFiche();openEnroll('+idArg+',true)">🎁 Offrir à un proche</button>':'')+
+      '<button type="button" class="fm-proche-btn" onclick="envoyerLienProche('+idArg+')">📤 Envoyer le lien à un proche</button>'+
+    '</div>':'')+
     (lien?'<a class="fm-lien" href="'+lien+'">Voir la fiche complète de la formation</a>':'');
   var m=document.getElementById('fiche-modal'); m.classList.add('open'); document.body.style.overflow='hidden';
   if(window.mesure) mesure('voir_programme',{formation:c.titre});
@@ -1376,15 +1406,33 @@ var currentCourse=null;
 var enrollStep=1;
 var selectedPay=null;
 
-function openEnroll(id){
+var modeCadeau=false;
+function openEnroll(id,cadeau){
   currentCourse=getFormationData(id);
   if(!currentCourse)return;
+  var flag=false; try{ flag=sessionStorage.getItem('eppr_offrir')==='1'; }catch(_){}
+  modeCadeau = !!(cadeau || flag) && currentCourse.prix>0;
   if(window.mesure) mesure('debut_inscription',{formation:currentCourse.titre,value:prixEffectif(currentCourse),currency:'XOF'});
   enrollStep=1;selectedPay=null;
   document.getElementById('enroll-modal-title').textContent='🎓 '+currentCourse.titre;
   renderEnrollStep();
   document.getElementById('enroll-modal').classList.add('open');
 }
+function lienFormation(c){ return 'https://www.eppridad.com/formations-en-ligne.html#formation-'+c.id; }
+function envoyerLienProche(id){
+  var c=getFormationData(id); if(!c) return;
+  var url=lienFormation(c);
+  var txt='Bonjour ! Je te recommande cette formation en ligne de l\'EPPRIDAD : « '+c.titre+' ». '+
+    (c.prix>0?'Prix : '+prixEffectif(c).toLocaleString('fr-FR')+' FCFA'+(promoFetes()?' au lieu de '+c.prix.toLocaleString('fr-FR')+' FCFA (offre des Fêtes -39 % jusqu\'au 10 janvier)':'')+'. ':'Elle est gratuite. ')+
+    'Cours sur téléphone, quiz et certificat EPPRIDAD avec QR code. Inscris-toi ici : '+url;
+  if(window.mesure) mesure('envoyer_lien_proche',{formation:c.titre});
+  if(navigator.share && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+    navigator.share({title:c.titre,text:txt}).catch(function(){});
+  } else {
+    window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
+  }
+}
+function basculerCadeau(v){ modeCadeau=!!v; enrollStep=1; renderEnrollStep(); }
 function closeEnroll(){document.getElementById('enroll-modal').classList.remove('open');}
 
 function renderEnrollStep(){
@@ -1408,10 +1456,22 @@ function renderEnrollStep(){
     body.innerHTML=stepsHtml+`
       <div style="background:var(--gp);border:1px solid rgba(26,93,26,.2);border-radius:10px;padding:14px;margin-bottom:18px;">
         <div style="font-size:13px;font-weight:700;color:var(--g);margin-bottom:4px;">${c.emoji} ${c.titre}</div>
-        <div style="font-size:12px;color:var(--tl);">⏱ ${c.duree} · ${c.niveau} · 🏅 Certifiante · Prix : ${prixEffectif(c).toLocaleString('fr-FR')} FCFA</div>
+        <div style="font-size:12px;color:var(--tl);">⏱ ${c.duree} · ${c.niveau} · 🏅 Certifiante · Prix : ${prixTexteHtml(c)}</div>
       </div>
-      <div class="form-group"><label class="form-label">Prénom et Nom *</label><input class="form-input" id="f-nom" placeholder="Ex: Aminatou Sidikou" required oninput="localStorage.setItem('enroll_nom',this.value)" value=""></div>
-      <div class="form-group"><label class="form-label">Téléphone WhatsApp *</label><input class="form-input" id="f-tel" type="tel" placeholder="+227 XX XX XX XX" required oninput="localStorage.setItem('enroll_tel',this.value)" value=""></div>
+      ${c.prix>0?`<div class="pour-qui" role="radiogroup" aria-label="Pour qui est cette formation ?">
+        <button type="button" role="radio" aria-checked="${!modeCadeau}" class="pq-opt ${!modeCadeau?'on':''}" onclick="saveEnrollData();basculerCadeau(false)">🙋 Pour moi</button>
+        <button type="button" role="radio" aria-checked="${modeCadeau}" class="pq-opt ${modeCadeau?'on':''}" onclick="saveEnrollData();basculerCadeau(true)">🎁 J'offre à un proche</button>
+      </div>`:''}
+      ${modeCadeau?`<div class="cadeau-info">🎁 <b>Vous payez, votre proche reçoit la formation.</b> Ses identifiants et son certificat seront à son nom, envoyés sur son WhatsApp.</div>
+      <div class="cadeau-bloc">
+        <div class="cadeau-titre">Votre proche (celui qui suivra la formation)</div>
+        <div class="form-group"><label class="form-label">Prénom et Nom du proche *</label><input class="form-input" id="f-ben-nom" placeholder="Ex: Moussa Abdou" value="${_esc(sessionStorage.getItem('enroll_ben_nom')||'')}" oninput="sessionStorage.setItem('enroll_ben_nom',this.value)"></div>
+        <div class="form-group"><label class="form-label">WhatsApp du proche *</label><input class="form-input" id="f-ben-tel" type="tel" placeholder="+227 XX XX XX XX" value="${_esc(sessionStorage.getItem('enroll_ben_tel')||'')}" oninput="sessionStorage.setItem('enroll_ben_tel',this.value)"></div>
+        <div class="form-group"><label class="form-label">Petit mot pour votre proche (optionnel)</label><input class="form-input" id="f-ben-mot" placeholder="Ex: Joyeuses fêtes, bonne formation !" value="${_esc(sessionStorage.getItem('enroll_ben_mot')||'')}" oninput="sessionStorage.setItem('enroll_ben_mot',this.value)"></div>
+      </div>
+      <div class="cadeau-titre" style="margin-top:4px">Vous (qui payez)</div>`:''}
+      <div class="form-group"><label class="form-label">${modeCadeau?'Votre prénom et nom *':'Prénom et Nom *'}</label><input class="form-input" id="f-nom" placeholder="Ex: Aminatou Sidikou" required oninput="localStorage.setItem('enroll_nom',this.value)" value=""></div>
+      <div class="form-group"><label class="form-label">${modeCadeau?'Votre téléphone WhatsApp *':'Téléphone WhatsApp *'}</label><input class="form-input" id="f-tel" type="tel" placeholder="+227 XX XX XX XX" required oninput="localStorage.setItem('enroll_tel',this.value)" value=""></div>
       <div class="form-group"><label class="form-label">Email (optionnel)</label><input class="form-input" id="f-email" type="email" placeholder="votre@email.com" oninput="localStorage.setItem('enroll_email',this.value)" value=""></div>
       <div class="form-group"><label class="form-label">Région au Niger</label>
         <select class="form-input" id="f-region">
@@ -1424,10 +1484,11 @@ function renderEnrollStep(){
       <div class="form-group"><label class="form-label">Pourquoi cette formation ? (optionnel)</label>
         <textarea class="form-input" id="f-motif" rows="2" placeholder="Ex: Je veux améliorer mon exploitation maraîchère..."></textarea>
       </div>
-      <button class="btn-confirm" onclick="saveEnrollData();goStep2()">Continuer vers le paiement →</button>`;
+      <button class="btn-confirm" onclick="saveEnrollData();goStep2()">Continuer vers le paiement →</button>
+      <button type="button" class="lien-proche" onclick="envoyerLienProche(currentCourse.id)">📤 Ou envoyez le lien de cette formation à un proche, pour qu'il s'inscrive et paie lui-même</button>`;
   } else if(enrollStep===2){
     body.innerHTML=stepsHtml+`
-      <div style="font-size:14px;font-weight:700;color:var(--dark);margin-bottom:16px;">Montant à payer : <span style="color:var(--g);font-size:20px;">${prixEffectif(c).toLocaleString('fr-FR')} FCFA</span></div>
+      <div style="font-size:14px;font-weight:700;color:var(--dark);margin-bottom:16px;">Montant à payer : <span style="color:var(--g);font-size:20px;">${prixEffectif(c).toLocaleString('fr-FR')} FCFA</span>${prixReduit(c)?` <span style="font-size:12px;color:var(--tl);font-weight:600">au lieu de <s>${c.prix.toLocaleString('fr-FR')} FCFA</s> · ${_esc(etiquetteReduc(c))}</span>`:''}${modeCadeau?`<div style="font-size:12.5px;color:#8a6d00;font-weight:600;margin-top:6px">🎁 Formation offerte à ${_esc(beneficiaire().nom)}</div>`:''}</div>
       <div style="background:rgba(22,80,63,.06);border:1px solid rgba(22,80,63,.15);border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;gap:10px">
         <div style="font-size:20px">📞</div>
         <div>
@@ -1456,25 +1517,27 @@ function renderEnrollStep(){
         <button class="btn-confirm" onclick="goStep3()">Confirmer mon inscription →</button>
       </div>`;
   } else {
-    const nomAppren = document.getElementById('f-nom')?.value.trim() || '';
+    const nomAppren = _dernierPayeur.nom || document.getElementById('f-nom')?.value.trim() || '';
     const prenomAppren = nomAppren.split(' ')[0] || nomAppren;
+    const ben = _dernierBenef;
     // Message WhatsApp personnalisé à envoyer à EPPRIDAD (côté admin)
     const waAdminMsg = `🎓 NOUVELLE INSCRIPTION EN LIGNE\n\n`+
       `Formation : ${c.emoji} ${c.titre}\n`+
+      (ben ? `🎁 FORMATION OFFERTE\nBénéficiaire (identifiants à son nom) : ${ben.nom} — ${ben.tel}\n${ben.mot?'Mot : '+ben.mot+'\n':''}Offerte par : ${nomAppren} — ${_dernierPayeur.tel}\n` :
       `Apprenant : ${nomAppren}\n`+
-      `Téléphone : ${document.getElementById('f-tel')?.value||''}\n`+
+      `Téléphone : ${_dernierPayeur.tel||''}\n`)+
       `Email : ${document.getElementById('f-email')?.value||'Non renseigné'}\n`+
       `Région : ${document.getElementById('f-region')?.value||''}\n`+
-      `Paiement : ${selectedPay?.toUpperCase()} — ${prixEffectif(c).toLocaleString('fr-FR')} FCFA\n`+
+      `Paiement : ${selectedPay?.toUpperCase()} — ${prixEffectif(c).toLocaleString('fr-FR')} FCFA${prixReduit(c)?' ('+etiquetteReduc(c)+', prix normal '+c.prix.toLocaleString('fr-FR')+' FCFA)':''}\n`+
       `Motif : ${document.getElementById('f-motif')?.value||'Non précisé'}\n\n`+
       `✅ Action requise : vérifier le paiement et activer l'accès dans le panel admin.`;
 
     body.innerHTML=stepsHtml+`
       <div class="confirm-box">
         <div class="confirm-icon">🎉</div>
-        <div class="confirm-title">Félicitations ${prenomAppren} !</div>
+        <div class="confirm-title">${ben?'Merci '+_esc(prenomAppren)+' pour ce beau cadeau ! 🎁':'Félicitations '+_esc(prenomAppren)+' !'}</div>
         <div style="background:linear-gradient(135deg,rgba(22,80,63,.08),rgba(201,168,76,.08));border:1.5px solid rgba(22,80,63,.2);border-radius:14px;padding:18px;margin-bottom:18px;text-align:left;">
-          <div style="font-size:13px;font-weight:800;color:var(--g);margin-bottom:10px;">📚 Votre formation : ${c.emoji} ${c.titre}</div>
+          <div style="font-size:13px;font-weight:800;color:var(--g);margin-bottom:10px;">📚 ${ben?'Formation offerte':'Votre formation'} : ${c.emoji} ${c.titre}</div>
           <div style="font-size:12.5px;color:var(--txt);line-height:1.9;">
             <div>⏱ Durée : <strong>${c.duree}</strong></div>
             <div>🎯 Niveau : <strong>${c.niveau}</strong></div>
@@ -1483,7 +1546,7 @@ function renderEnrollStep(){
         </div>
 
         <div style="font-size:13px;color:var(--tl);line-height:1.8;margin-bottom:16px;">
-          Votre inscription a bien été enregistrée. Après vérification de votre paiement sous <strong>24h</strong>, vous recevrez par WhatsApp vos <strong>identifiants de connexion</strong> pour accéder à votre espace apprenant.
+          ${ben?`La formation offerte à <strong>${_esc(ben.nom)}</strong> est enregistrée. Après vérification de votre paiement sous <strong>24h</strong>, ses <strong>identifiants de connexion</strong> lui seront envoyés sur son WhatsApp (${_esc(ben.tel)}). Son certificat sera à son nom.`:`Votre inscription a bien été enregistrée. Après vérification de votre paiement sous <strong>24h</strong>, vous recevrez par WhatsApp vos <strong>identifiants de connexion</strong> pour accéder à votre espace apprenant.`}
         </div>
 
         <div style="background:var(--gp);border:1px solid rgba(26,93,26,.2);border-radius:12px;padding:14px;margin-bottom:16px;text-align:left;">
@@ -1526,10 +1589,18 @@ function saveEnrollData(){
   if(region) localStorage.setItem('enroll_region',region);
 }
 
+var _dernierPayeur={nom:'',tel:''}, _dernierBenef=null;
+function beneficiaire(){
+  var g=function(id,k){ var e=document.getElementById(id); var v=e?e.value.trim():''; if(!v){ try{ v=(sessionStorage.getItem(k)||'').trim(); }catch(_){} } return v; };
+  return {nom:g('f-ben-nom','enroll_ben_nom'), tel:g('f-ben-tel','enroll_ben_tel'), mot:g('f-ben-mot','enroll_ben_mot')};
+}
 function goStep2(){
   const nom=document.getElementById('f-nom')?.value.trim();
   const tel=document.getElementById('f-tel')?.value.trim();
   if(!nom||!tel){alert('Veuillez remplir votre nom et téléphone.');return;}
+  if(modeCadeau){ var b=beneficiaire(); if(!b.nom||!b.tel){ alert('Veuillez indiquer le nom et le WhatsApp de votre proche.'); return; } }
+  _dernierPayeur={nom:nom,tel:tel};
+  _dernierBenef=modeCadeau?beneficiaire():null;
   enrollStep=2;renderEnrollStep();
 }
 
@@ -1539,7 +1610,7 @@ function selectPay(method,el){
   el.classList.add('selected');
   const instr=document.getElementById('pay-instr');
   const montant = prixEffectif(currentCourse).toLocaleString('fr-FR') || '—';
-  const waLink = `https://wa.me/${window.CFG ? window.CFG.WA_NUM : '22799851532'}?text=${encodeURIComponent('Bonjour EPPRIDAD, je viens d\'effectuer un dépôt pour la formation : '+( currentCourse?.titre||'')+'. Montant : '+montant+' FCFA. Veuillez trouver ma preuve de paiement ci-jointe.')}`;
+  const waLink = `https://wa.me/${window.CFG ? window.CFG.WA_NUM : '22799851532'}?text=${encodeURIComponent('Bonjour EPPRIDAD, je viens d\'effectuer un dépôt pour la formation : '+( currentCourse?.titre||'')+'. Montant : '+montant+' FCFA.'+(_dernierBenef?' Formation offerte à '+_dernierBenef.nom+' ('+_dernierBenef.tel+').':'')+' Veuillez trouver ma preuve de paiement ci-jointe.')}`;
   const proofNote = `<div style="margin-top:12px;background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.25);border-radius:9px;padding:12px 14px;">
     <div style="font-size:12.5px;font-weight:700;color:#1a7a40;margin-bottom:6px">📤 Envoyer la preuve de paiement</div>
     <div style="font-size:12px;color:#2a5c44;margin-bottom:8px">Après le dépôt, deux options :</div>
@@ -1597,32 +1668,38 @@ function goStep3(){
     const email = localStorage.getItem('enroll_email')||document.getElementById('f-email')?.value||'';
     const region = localStorage.getItem('enroll_region')||document.getElementById('f-region')?.value||'';
     const ref = 'ENL-'+Date.now().toString(36).toUpperCase();
+    const ben = _dernierBenef;
+    const apNom = ben ? ben.nom : nom, apTel = ben ? ben.tel : tel;
+    const notePromo = prixReduit(currentCourse) ? ` · ${etiquetteReduc(currentCourse)} (prix normal ${currentCourse.prix.toLocaleString('fr-FR')} FCFA)` : '';
+    const noteCadeau = ben ? ` · 🎁 OFFERTE par ${nom} (${tel})${ben.mot?' · Mot : '+ben.mot:''}` : '';
     sb.insert('inscriptions',{
-      prenom: nom.split(' ')[0]||nom,
-      nom: nom.split(' ').slice(1).join(' ')||nom,
-      telephone: tel,
+      prenom: apNom.split(' ')[0]||apNom,
+      nom: apNom.split(' ').slice(1).join(' ')||apNom,
+      telephone: apTel,
       email: email||null,
       filiere: currentCourse?.titre||'Formation en ligne',
       niveau: currentCourse?.filiere||'En ligne',
       ville: region,
       type_inscription: 'enligne',
       statut: 'en_attente',
-      note_admin: `Prix: ${prixEffectif(currentCourse).toLocaleString('fr-FR')} FCFA · Paiement via ${selectedPay} · ID formation: ${currentCourse?.id||''}`,
+      note_admin: `Prix: ${prixEffectif(currentCourse).toLocaleString('fr-FR')} FCFA${notePromo} · Paiement via ${selectedPay} · ID formation: ${currentCourse?.id||''}${noteCadeau}`,
       lu: false,
       reference: ref
     }).catch(()=>{});
     // Nettoyer le localStorage après inscription
     ['enroll_nom','enroll_tel','enroll_email','enroll_region'].forEach(k=>localStorage.removeItem(k));
+    try{ ['enroll_ben_nom','enroll_ben_tel','enroll_ben_mot','eppr_offrir'].forEach(k=>sessionStorage.removeItem(k)); }catch(_){}
 
     // ── Notification automatique WhatsApp à EPPRIDAD ──
     const waMsg = encodeURIComponent(
       '🎓 NOUVELLE INSCRIPTION EPPRIDAD\n' +
       '─────────────────────────────\n' +
       'Formation : ' + (currentCourse?.titre||'—') + '\n' +
-      'Prix      : ' + prixEffectif(currentCourse).toLocaleString('fr-FR') + ' FCFA\n' +
+      'Prix      : ' + prixEffectif(currentCourse).toLocaleString('fr-FR') + ' FCFA' + notePromo + '\n' +
+      (ben ? '🎁 OFFERTE  : bénéficiaire ' + ben.nom + ' — ' + ben.tel + '\n' : '') +
       'Paiement  : ' + (selectedPay||'—') + '\n' +
       '─────────────────────────────\n' +
-      'Nom       : ' + nom + '\n' +
+      'Nom       : ' + nom + (ben?' (payeur)':'') + '\n' +
       'Tél       : ' + tel + '\n' +
       'Email     : ' + (email||'Non renseigné') + '\n' +
       'Région    : ' + (region||'—') + '\n' +
@@ -1640,11 +1717,12 @@ function goStep3(){
       const emailBody = 
         'NOUVELLE INSCRIPTION FORMATION EN LIGNE\n\n' +
         'Formation  : ' + (currentCourse?.titre||'—') + '\n' +
-        'Prix       : ' + prixEffectif(currentCourse).toLocaleString('fr-FR') + ' FCFA\n' +
+        'Prix       : ' + prixEffectif(currentCourse).toLocaleString('fr-FR') + ' FCFA' + notePromo + '\n' +
+        (ben ? 'FORMATION OFFERTE — bénéficiaire : ' + ben.nom + ' — ' + ben.tel + (ben.mot?' — mot : '+ben.mot:'') + '\n' : '') +
         'Paiement   : ' + (selectedPay||'—') + '\n' +
         'Référence  : ' + ref + '\n\n' +
         'APPRENANT\n' +
-        'Nom complet: ' + nom + '\n' +
+        'Nom complet: ' + nom + (ben?' (payeur)':'') + '\n' +
         'Téléphone  : ' + tel + '\n' +
         'Email      : ' + (email||'Non renseigné') + '\n' +
         'Région     : ' + (region||'—') + '\n\n' +
