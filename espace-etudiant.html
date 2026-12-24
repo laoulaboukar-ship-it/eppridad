@@ -72,6 +72,10 @@ a{text-decoration:none;color:inherit}
 #page-auth::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% -10%,rgba(22,80,63,.22),transparent),radial-gradient(ellipse 60% 40% at 90% 100%,rgba(201,168,76,.06),transparent),var(--v0);pointer-events:none}
 #page-auth::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
 .auth-back{position:absolute;top:20px;left:20px;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--w2);transition:all var(--tr);z-index:1}
+.auth-liens{position:absolute;top:16px;left:16px;right:16px;display:flex;gap:10px;flex-wrap:wrap;z-index:5}
+@media(max-width:900px){#page-auth.active{flex-direction:column}.auth-liens{position:relative;top:auto;left:auto;right:auto;width:100%;max-width:420px;margin:0 auto 14px;justify-content:space-between}}
+.auth-liens .auth-back{position:static}
+.auth-liens .auth-fel{background:linear-gradient(135deg,#d4af37,#f0d060);color:#0a150a;border:none;font-weight:800}
 .auth-back:hover{background:rgba(255,255,255,.1);border-color:var(--or)}
 
 .auth-card{width:100%;max-width:420px;background:rgba(255,255,255,.04);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:36px 36px 32px;position:relative;z-index:1;animation:fadeUp .5s ease both}
@@ -551,7 +555,7 @@ select.inp option{background:#1a3a2a;color:#fff}
 
 <!-- PAGE AUTH -->
 <div id="page-auth">
-  <a href="index.html" class="auth-back">← Retour au site EPPRIDAD</a> <a href="formations-en-ligne.html" class="auth-back" style="margin-left:14px">🎓 Voir les formations en ligne</a>
+  <div class="auth-liens"><a href="index.html" class="auth-back">← Retour au site</a><a href="formations-en-ligne.html" class="auth-back auth-fel">🎓 Formations en ligne</a></div>
   <div class="auth-card">
     <div class="cx-espace"><span>Espace <b>Formations en ligne</b></span><a href="espace.html">Changer d'espace</a></div>
     <div class="auth-logo-wrap">
