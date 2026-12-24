@@ -1588,6 +1588,8 @@ function goStep3(){
   if(!selectedPay){alert('Veuillez choisir un moyen de paiement.');return;}
   enrollStep=3;renderEnrollStep();
   if(window.mesure) mesure('inscription_formation',{formation:currentCourse?.titre||'',value:prixEffectif(currentCourse),currency:'XOF',paiement:selectedPay});
+  // Page de confirmation chargée en arrière-plan : sert de point de mesure aux campagnes Google Ads
+  try{ var fr=document.createElement('iframe'); fr.src='inscription-confirmee.html?f='+encodeURIComponent((currentCourse&&currentCourse.id)||''); fr.title='confirmation'; fr.setAttribute('aria-hidden','true'); fr.tabIndex=-1; fr.style.cssText='position:absolute;width:1px;height:1px;border:0;left:-9999px;top:0'; document.body.appendChild(fr); }catch(_){}
   // Sauvegarder dans la table 'inscriptions' (lue par l'admin)
   if(typeof sb!=='undefined'){
     const nom = localStorage.getItem('enroll_nom')||document.getElementById('f-nom')?.value||'';
