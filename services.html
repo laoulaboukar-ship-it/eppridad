@@ -187,16 +187,114 @@
 
 <!-- AXE 3 ACCOMPAGNEMENT -->
 <section id="accompagnement" style="background:var(--white)">
-  <div class="reveal"><div class="section-tag">Axe 3 — Pour les porteurs de projets</div><h2 class="section-title">Accompagnement <span class="gold">Technique</span></h2><p class="section-desc">EPPRIDAD met son expertise au service des porteurs de projets agricoles. De l'idée à la réalisation, nos techniciens qualifiés vous accompagnent à chaque étape.</p></div>
-  <div style="display:flex;flex-direction:column;gap:16px;margin-top:40px">
-    <div class="accomp-card reveal reveal-delay-1"><div class="accomp-icon">🌱</div><div><h3>Création de Ferme Agricole de Zéro</h3><p>Nous vous accompagnons de zéro : étude de faisabilité, choix du site, plan d'aménagement complet, sélection des productions adaptées, mise en place des premières cultures ou du premier troupeau. Un accompagnement intégral pour démarrer avec confiance.</p></div></div>
-    <div class="accomp-card reveal reveal-delay-2"><div class="accomp-icon">🏡</div><div><h3>Aménagement de Jardins &amp; Exploitations</h3><p>Conception et réalisation de jardins maraîchers familiaux ou professionnels. Aménagement de parcelles, installation de systèmes d'irrigation adaptés, préparation du sol et accompagnement lors des premières cultures jusqu'à la première récolte.</p></div></div>
-    <div class="accomp-card reveal reveal-delay-3"><div class="accomp-icon">🔍</div><div><h3>Audit &amp; Amélioration de Fermes Existantes</h3><p>Diagnostic technique complet de votre exploitation existante : identification des problèmes de production, sols, irrigation, alimentation animale. Recommandations pratiques et plan d'amélioration avec suivi de mise en œuvre par nos techniciens.</p></div></div>
-    <div class="accomp-card reveal reveal-delay-4"><div class="accomp-icon">👨‍🌾</div><div><h3>Conseil Technique Terrain Ponctuel</h3><p>Expertise ponctuelle sur une problématique précise : attaques de ravageurs, problème de sol, choix variétal, calcul d'irrigation, santé animale urgente. Nos techniciens se déplacent sur votre site pour un diagnostic rapide et des solutions immédiates.</p></div></div>
-    <div class="accomp-card reveal reveal-delay-1"><div class="accomp-icon">🤝</div><div><h3>Accompagnement Personnalisé Long Terme</h3><p>Un technicien dédié vous accompagne régulièrement jusqu'à votre autonomie complète. Visites régulières programmées, conseils continus, rapports de suivi détaillés et ajustements permanents selon l'évolution de votre exploitation.</p></div></div>
+  <style>
+    .ao-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+    .ao-card{position:relative;display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--border,#e3e8e3);border-radius:18px;padding:24px 20px 20px;box-shadow:0 6px 24px rgba(10,21,10,.06);transition:transform .2s,box-shadow .2s}
+    .ao-card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(10,21,10,.12)}
+    .ao-vedette{background:linear-gradient(165deg,#0a150a,#123312);border-color:rgba(212,175,55,.6);color:#fff}
+    .ao-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#f0d060,#d4af37);color:#14200f;font-size:11px;font-weight:800;border-radius:20px;padding:4px 12px;white-space:nowrap}
+    .ao-ic{font-size:30px;margin-bottom:10px}
+    .ao-card h3{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.2;color:var(--dark);margin:0 0 10px}
+    .ao-vedette h3{color:#fff}
+    .ao-tarif{margin-bottom:12px}
+    .ao-prix{display:block;font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--green);line-height:1}
+    .ao-prix small{font-family:'Outfit',sans-serif;font-size:14px;font-weight:600}
+    .ao-prix-devis{font-size:28px}
+    .ao-vedette .ao-prix{color:var(--gold-light)}
+    .ao-sous{display:block;font-size:12px;font-weight:600;color:#8a6d00;margin-top:5px}
+    .ao-vedette .ao-sous{color:var(--gold-light)}
+    .ao-card p{font-size:13.5px;line-height:1.6;color:#4a5a4a;margin:0 0 12px}
+    .ao-vedette p{color:rgba(255,255,255,.78)}
+    .ao-card ul{list-style:none;padding:0;margin:0 0 18px;flex:1}
+    .ao-card li{position:relative;padding-left:22px;font-size:13px;line-height:1.5;color:#2a3a2a;margin-bottom:7px}
+    .ao-card li::before{content:'✓';position:absolute;left:0;top:0;color:var(--green);font-weight:800}
+    .ao-vedette li{color:rgba(255,255,255,.9)}
+    .ao-vedette li::before{color:var(--gold-light)}
+    .ao-actions{display:flex;flex-direction:column;gap:8px}
+    .ao-btn{border:0;border-radius:11px;padding:12px 14px;background:linear-gradient(135deg,#1a5d1a,#2e7d2e);color:#fff;font:800 13.5px 'Outfit',sans-serif;cursor:pointer}
+    .ao-vedette .ao-btn{background:linear-gradient(135deg,#f0d060,#d4af37);color:#14200f}
+    .ao-wa{text-align:center;border-radius:11px;padding:10px 14px;border:1.5px solid rgba(37,211,102,.5);color:#128c4a;font-size:13px;font-weight:700;text-decoration:none}
+    .ao-vedette .ao-wa{color:#7be3a4;border-color:rgba(123,227,164,.5)}
+    .ao-domaines{margin-top:44px}
+    .ao-domaines h3{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--dark);margin:0 0 6px}
+    .ao-dom-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
+    .ao-dom{background:var(--off-white,#f6f8f4);border:1px solid var(--border,#e3e8e3);border-radius:14px;padding:16px 14px}
+    .ao-dom b{display:block;font-size:14px;color:var(--dark);margin:6px 0 5px}
+    .ao-dom span{font-size:12.5px;line-height:1.5;color:#5a6a5a}
+    .ao-etapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px;counter-reset:et}
+    .ao-et{background:var(--gold-pale);border-radius:12px;padding:14px;font-size:13px;line-height:1.5;color:#3a3a1a}
+    .ao-et b{display:block;color:var(--green);margin-bottom:3px}
+    @media (max-width:1100px){.ao-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ao-dom-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ao-etapes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:640px){.ao-grid,.ao-dom-grid,.ao-etapes{grid-template-columns:minmax(0,1fr)}.ao-card{padding:24px 18px 18px}}
+  </style>
+  <div class="reveal"><div class="section-tag">Axe 3 — Pour les porteurs de projets</div><h2 class="section-title">Accompagnement <span class="gold">Technique</span></h2><p class="section-desc">De l’idée à l’activité en marche : l’EPPRIDAD met ses docteurs, ingénieurs et techniciens au service de votre projet agricole. Choisissez l’offre qui correspond à votre étape.</p></div>
+  <div class="ao-grid">
+    <article class="ao-card reveal" id="offre-visite">
+      <div class="ao-ic">📍</div>
+      <h3>Visite de site</h3>
+      <div class="ao-tarif"><span class="ao-prix">10 000 <small>FCFA</small></span><span class="ao-sous">+ déplacement à la charge du demandeur</span></div>
+      <p>Un technicien EPPRIDAD se rend sur votre terrain ou votre exploitation pour un diagnostic sur place.</p>
+      <ul><li>Observation du terrain, du sol et de l’accès à l’eau</li><li>Potentiel du site et productions adaptées</li><li>Problèmes constatés et solutions possibles</li><li>Conseils pratiques donnés sur place</li></ul>
+      <div class="ao-actions">
+        <button type="button" class="ao-btn" data-offre="Visite de site">Demander une visite →</button>
+        <a class="ao-wa" href="https://wa.me/22799851532?text=Bonjour%20EPPRIDAD%2C%20je%20souhaite%20une%20visite%20de%20site%20%2810%20000%20FCFA%2C%20d%C3%A9placement%20%C3%A0%20ma%20charge%29.%20Mon%20projet%20se%20trouve%20%C3%A0%20%3A%20" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </article>
+    <article class="ao-card reveal" id="offre-plan">
+      <div class="ao-ic">📊</div>
+      <h3>Plan d’affaires professionnel</h3>
+      <div class="ao-tarif"><span class="ao-prix">50 000 <small>FCFA</small></span></div>
+      <p>Votre projet agricole mis en forme dans un plan d’affaires complet, prêt à présenter à une banque, un programme ou un investisseur.</p>
+      <ul><li>Présentation du projet et du promoteur</li><li>Étude du marché et des clients</li><li>Plan technique et besoins en équipements</li><li>Budget, compte d’exploitation et plan de financement</li></ul>
+      <div class="ao-actions">
+        <button type="button" class="ao-btn" data-offre="Plan d’affaires professionnel">Commander mon plan d’affaires →</button>
+        <a class="ao-wa" href="https://wa.me/22799851532?text=Bonjour%20EPPRIDAD%2C%20je%20souhaite%20faire%20r%C3%A9aliser%20mon%20plan%20d%E2%80%99affaires%20professionnel%20%2850%20000%20FCFA%29.%20Mon%20projet%20%3A%20" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </article>
+    <article class="ao-card ao-vedette reveal" id="offre-financement">
+      <span class="ao-badge">Le plus complet à prix fixe</span><div class="ao-ic">🚀</div>
+      <h3>Gestion du projet et recherche de financement</h3>
+      <div class="ao-tarif"><span class="ao-prix">100 000 <small>FCFA</small></span></div>
+      <p>Nous portons votre dossier avec vous : candidatures aux appels à projets et recherche des financements adaptés à votre activité.</p>
+      <ul><li>Veille des appels à projets et des offres de financement</li><li>Montage et dépôt des dossiers de candidature</li><li>Recherche de financements adaptés au projet</li><li>Suivi des démarches avec vous</li></ul>
+      <div class="ao-actions">
+        <button type="button" class="ao-btn" data-offre="Gestion du projet et recherche de financement">Lancer mon projet →</button>
+        <a class="ao-wa" href="https://wa.me/22799851532?text=Bonjour%20EPPRIDAD%2C%20je%20souhaite%20l%E2%80%99offre%20%C2%AB%20Gestion%20du%20projet%20et%20recherche%20de%20financement%20%C2%BB%20%28100%20000%20FCFA%29.%20Mon%20projet%20%3A%20" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </article>
+    <article class="ao-card reveal" id="offre-mesure">
+      <div class="ao-ic">🤝</div>
+      <h3>Accompagnement sur mesure, de bout en bout</h3>
+      <div class="ao-tarif"><span class="ao-prix ao-prix-devis">Sur devis</span><span class="ao-sous">selon la taille et la durée du projet</span></div>
+      <p>Un accompagnement complet, de l’idée jusqu’à l’activité en marche, avec un technicien EPPRIDAD à vos côtés.</p>
+      <ul><li>Visite et diagnostic du site</li><li>Plan d’affaires et recherche de financement</li><li>Mise en place de la structure et des installations</li><li>Suivi technique jusqu’à votre autonomie</li></ul>
+      <div class="ao-actions">
+        <button type="button" class="ao-btn" data-offre="Accompagnement sur mesure, de bout en bout">Demander un devis →</button>
+        <a class="ao-wa" href="https://wa.me/22799851532?text=Bonjour%20EPPRIDAD%2C%20je%20souhaite%20un%20accompagnement%20sur%20mesure%20de%20bout%20en%20bout%20pour%20mon%20projet%20%3A%20" target="_blank" rel="noopener">💬 WhatsApp</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="ao-etapes reveal">
+    <div class="ao-et"><b>1. Vous nous contactez</b>Par le formulaire ci-dessous ou sur WhatsApp, avec quelques mots sur votre projet.</div>
+    <div class="ao-et"><b>2. Nous échangeons</b>Un membre de l’équipe vous rappelle sous 48 h pour préciser vos besoins.</div>
+    <div class="ao-et"><b>3. Nous fixons l’intervention</b>Offre choisie, date, lieu et conditions de paiement confirmés ensemble.</div>
+    <div class="ao-et"><b>4. Nous vous accompagnons</b>Visite, plan d’affaires, dossiers ou suivi, selon l’offre retenue.</div>
+  </div>
+
+  <div class="ao-domaines reveal">
+    <h3>Nos domaines d’intervention</h3>
+    <p class="section-desc" style="margin:0">Ces offres s’appliquent à tous les types de projets agricoles et d’élevage.</p>
+    <div class="ao-dom-grid">
+      <div class="ao-dom">🌱<b>Création de ferme de zéro</b><span>Étude de faisabilité, choix du site, plan d’aménagement, premières productions.</span></div>
+      <div class="ao-dom">🏡<b>Jardins et exploitations</b><span>Parcelles maraîchères, irrigation adaptée, préparation du sol, première récolte.</span></div>
+      <div class="ao-dom">🔍<b>Audit de ferme existante</b><span>Diagnostic de production, sols, irrigation, alimentation animale et plan d’amélioration.</span></div>
+      <div class="ao-dom">👨‍🌾<b>Conseil terrain ponctuel</b><span>Ravageurs, problème de sol, choix variétal, calcul d’irrigation, santé animale.</span></div>
+      <div class="ao-dom">🐄<b>Élevage et transformation</b><span>Aviculture, embouche, pisciculture, unités de transformation des produits agricoles.</span></div>
+    </div>
   </div>
   <div style="margin-top:40px;background:linear-gradient(160deg,#0a150a,#0f2a0f);border-radius:14px;padding:32px;border:1px solid rgba(212,175,55,.2)" id="devis-accompagnement">
-  <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:white;margin-bottom:6px">🌱 Demande d'accompagnement / Devis gratuit</h3>
+  <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;color:white;margin-bottom:6px">🌱 Demande d'accompagnement technique</h3>
   <p style="color:rgba(255,255,255,.55);font-size:13px;margin-bottom:22px">Décrivez votre projet — nous vous répondrons sous 48h avec une proposition adaptée.</p>
   <form id="form-accompagnement">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
@@ -210,12 +308,12 @@
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
       <div class="form-group"><label>Service souhaité *</label>
         <select name="service" required>
-          <option value="">Choisir un service...</option>
-          <option>🌱 Création de ferme agricole de zéro</option>
-          <option>🏡 Aménagement de jardin / exploitation</option>
-          <option>🔍 Audit et amélioration de ferme existante</option>
-          <option>👨‍🌾 Conseil technique terrain ponctuel</option>
-          <option>🤝 Accompagnement personnalisé long terme</option>
+          <option value="">Choisir une offre...</option>
+          <option value="Visite de site">📍 Visite de site — 10 000 FCFA + déplacement</option>
+          <option value="Plan d’affaires professionnel">📊 Plan d’affaires professionnel — 50 000 FCFA</option>
+          <option value="Gestion du projet et recherche de financement">🚀 Gestion du projet et recherche de financement — 100 000 FCFA</option>
+          <option value="Accompagnement sur mesure, de bout en bout">🤝 Accompagnement sur mesure, de bout en bout — sur devis</option>
+          <option value="Je ne sais pas encore">❓ Je ne sais pas encore, conseillez-moi</option>
         </select>
       </div>
       <div class="form-group"><label>Localité / Ville</label><input type="text" name="localite" placeholder="Où se trouve votre projet ?"></div>
@@ -236,11 +334,7 @@
     <div class="form-group" style="margin-bottom:16px"><label>Description du projet *</label>
       <textarea name="projet" placeholder="Décrivez votre projet agricole : type de production envisagée, situation actuelle, besoins spécifiques, budget approximatif..." style="min-height:100px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:6px;padding:10px 14px;color:white;font-family:'Outfit',sans-serif;font-size:14px;width:100%;resize:vertical;outline:none" required></textarea>
     </div>
-    <div style="background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.2);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:12.5px;color:rgba(212,175,55,.8);display:flex;align-items:flex-start;gap:8px">
-      <span style="font-size:16px;flex-shrink:0">🤖</span>
-      <span>Notre IA analysera votre projet et vous générera instantanément un <strong>devis technique gratuit</strong> avec estimations budgétaires en FCFA, étapes de réalisation et recommandations adaptées au Niger. Un expert EPPRIDAD pourra approfondir ce devis sur option payante.</span>
-    </div>
-    <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">🤖 Générer mon devis IA gratuit</button>
+    <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">📤 Envoyer ma demande</button>
   </form>
 </div>
 </section>
@@ -305,7 +399,16 @@
       });
     }
   </script>
-<script src="js/devis-ia.js"></script>
+<script>
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.ao-btn'); if(!b) return;
+  var sel=document.querySelector('#form-accompagnement select[name="service"]');
+  if(sel){ for(var k=0;k<sel.options.length;k++){ if(sel.options[k].value===b.getAttribute('data-offre')){ sel.selectedIndex=k; break; } } }
+  var f=document.getElementById('devis-accompagnement'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(function(){ var n=document.querySelector('#form-accompagnement input[name="prenom"]'); if(n) n.focus({preventScroll:true}); },600);
+  if(window.mesure) try{ window.mesure('choix_offre_accompagnement',{offre:b.getAttribute('data-offre')}); }catch(_){}
+});
+</script>
 <script src="js/chatbot.js"></script>
 <script src="js/bandeau-infos.js" defer></script>
 <script src="js/formations-courtes-statut.js" defer></script>
