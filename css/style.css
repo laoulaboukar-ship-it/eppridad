@@ -622,3 +622,33 @@ footer {
   .page-hero { padding: 100px 5% 60px; }
   .form-row { grid-template-columns: 1fr !important; }
 }
+
+/* ═══ FORMATIONS EN LIGNE : accès toujours visible ═══ */
+.nav-menu > li > a.nav-fel{background:linear-gradient(135deg,#d4af37,#f0d060);color:#0a150a;font-weight:700;border-radius:20px;padding:7px 14px;box-shadow:0 0 0 0 rgba(212,175,55,.55);animation:felPulse 2.8s ease-out infinite;}
+.nav-menu > li > a.nav-fel:hover,.nav-menu > li > a.nav-fel.active{color:#0a150a;background:linear-gradient(135deg,#f0d060,#d4af37);transform:translateY(-1px);}
+@keyframes felPulse{0%{box-shadow:0 0 0 0 rgba(212,175,55,.5)}70%{box-shadow:0 0 0 10px rgba(212,175,55,0)}100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}}
+.nav-fel-m{display:none;}
+@media (max-width:1180px) and (min-width:769px){
+  .nav-menu > li > a{padding:6px 8px;font-size:12.5px;}
+  .nav-menu > li > a.nav-fel{padding:7px 11px;}
+}
+@media (max-width:768px){
+  .nav-fel-m{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#d4af37,#f0d060);color:#0a150a;font-family:'Outfit',sans-serif;font-weight:800;font-size:12.5px;padding:8px 13px;border-radius:20px;text-decoration:none;white-space:nowrap;margin-right:8px;box-shadow:0 4px 14px rgba(212,175,55,.3);animation:felPulse 2.8s ease-out infinite;}
+  .nav-menu.open > li > a.nav-fel{color:#d4af37 !important;font-weight:800 !important;background:rgba(212,175,55,.08) !important;}
+}
+@media (max-width:400px){ .nav-fel-m span{display:none;} .nav-fel-m::after{content:'Formations';} }
+@media (max-width:340px){ .nav-brand-sub{display:none;} }
+@media (prefers-reduced-motion:reduce){ .nav-menu > li > a.nav-fel,.nav-fel-m{animation:none;} }
+/* Pages Admission / Inscription : l'entrée « S'inscrire » du menu double le bouton doré ; masquée sur écran moyen */
+@media (min-width:769px) and (max-width:1366px){ .nav-menu > li.li-insc{display:none;} }
+/* Téléphone : les mises en page à deux colonnes (styles en ligne) passent sur une colonne — évite que la page dépasse l'écran */
+@media (max-width:768px){
+  [style*="grid-template-columns:1fr 1fr;gap:60px"],
+  [style*="grid-template-columns:1fr 1.4fr;gap:52px"]{grid-template-columns:minmax(0,1fr) !important;gap:32px !important;}
+  .fd-grid{grid-template-columns:minmax(0,1fr) !important;}
+  [style*="grid-template-columns:repeat(4,1fr);gap:14px;margin:36px 0"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+  .cal-table-wrap,.cal-table{max-width:100%;}
+  .coming-grid{grid-template-columns:repeat(2,1fr) !important;}
+  [style*="border-top:1px solid rgba(255,255,255,.1);display:grid;grid-template-columns:1fr 1fr"]{grid-template-columns:minmax(0,1fr) !important;}
+  [style*="grid-template-columns:1fr 1fr"] > a{min-width:0;overflow-wrap:anywhere;}
+}

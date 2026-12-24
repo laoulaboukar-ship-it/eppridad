@@ -397,7 +397,7 @@
 .audit-desc{font-size:12px;color:rgba(255,255,255,.5);line-height:1.55;}
 
 /* ══ MODAL INSCRIPTION ══ */
-.modal-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;}
+.modal-overlay{display:none;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;}
 .modal-overlay.open{display:flex;}
 .modal-box{background:#fff;border-radius:var(--rl);width:100%;max-width:580px;max-height:92vh;overflow-y:auto;box-shadow:0 30px 80px rgba(0,0,0,.4);}
 .modal-header{background:linear-gradient(135deg,var(--dark),#0f2a0f);padding:22px 26px;display:flex;align-items:center;justify-content:space-between;border-radius:var(--rl) var(--rl) 0 0;position:sticky;top:0;z-index:1;}
@@ -441,6 +441,63 @@ select.form-input:focus{background:#fff;}
 .confirm-icon{font-size:60px;margin-bottom:16px;}
 .confirm-title{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--g);margin-bottom:10px;}
 
+
+/* ══ RECHERCHE + FICHE FORMATION ══ */
+.cat-search{position:relative;max-width:620px;margin:0 auto 18px;}
+.cat-search input{width:100%;box-sizing:border-box;background:rgba(255,255,255,.06);border:1.5px solid rgba(212,175,55,.3);border-radius:40px;padding:14px 20px 14px 48px;color:#fff;font-size:15px;font-family:inherit;outline:none;transition:border-color .2s,background .2s;}
+.cat-search input::placeholder{color:rgba(255,255,255,.4);}
+.cat-search input:focus{border-color:var(--gold);background:rgba(255,255,255,.09);}
+.cat-search-ico{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-size:16px;opacity:.8;}
+.eppr-card[data-id]{cursor:pointer;}
+.eppr-card[data-id]:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+.eppr-voir-prog{color:var(--gold)!important;font-weight:700!important;}
+.fiche-overlay{display:none;position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.78);backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:18px;}
+.fiche-overlay.open{display:flex;animation:fmIn .22s ease;}
+@keyframes fmIn{from{opacity:0}to{opacity:1}}
+.fiche-box{position:relative;box-sizing:border-box;width:100%;max-width:640px;max-height:92vh;overflow-y:auto;background:linear-gradient(160deg,#0a1f0a,#050e05 70%);border:1px solid rgba(212,175,55,.35);border-radius:22px;padding:30px 30px 26px;box-shadow:0 30px 90px rgba(0,0,0,.6);color:#fff;}
+.fm-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font-size:16px;cursor:pointer;}
+.fm-close:hover{background:rgba(255,255,255,.14);}
+.fm-head{display:flex;gap:16px;align-items:flex-start;padding-right:40px;margin-bottom:16px;}
+.fm-emoji{font-size:40px;line-height:1;flex-shrink:0;}
+.fm-filiere{font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:rgba(212,175,55,.85);margin-bottom:6px;}
+.fm-head h3{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,4vw,30px);line-height:1.15;margin:0 0 10px;color:#fff;}
+.fm-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.fm-tags span{font-size:11.5px;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.8);}
+.fm-tags .fm-cert{color:var(--gold);border-color:rgba(212,175,55,.35);background:rgba(212,175,55,.08);}
+.fm-desc{font-size:14.5px;line-height:1.7;color:rgba(255,255,255,.75);margin:0 0 18px;}
+.fm-label{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.fm-mods{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;}
+.fm-mods li{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:11px 14px;font-size:14px;line-height:1.45;color:rgba(255,255,255,.9);}
+.fm-mods li span{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gol));color:#0a150a;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;}
+.fm-process{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;font-size:12px;color:rgba(255,255,255,.65);margin-bottom:20px;}
+.fm-process i{color:rgba(212,175,55,.6);font-style:normal;}
+.fm-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);padding-top:18px;}
+.fm-prix{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--gold);}
+.fm-prix small{font-family:inherit;font-size:14px;color:rgba(255,255,255,.55);}
+.fm-prix s{font-size:16px;color:rgba(255,255,255,.4);margin-right:6px;}
+.fm-prix em{font-style:normal;font-family:'Outfit',sans-serif;font-size:12px;background:rgba(212,175,55,.15);color:var(--gold);padding:3px 8px;border-radius:12px;vertical-align:middle;}
+.fm-btn{background:linear-gradient(135deg,var(--gold),var(--gol));color:#0a150a;border:none;border-radius:14px;padding:15px 24px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s;}
+.fm-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(212,175,55,.35);}
+.fm-bientot{color:rgba(255,255,255,.5);font-style:italic;}
+.fm-lien{display:block;text-align:center;margin-top:16px;font-size:13px;color:rgba(255,255,255,.6);}
+.fm-lien:hover{color:var(--gold);}
+@media(max-width:600px){
+  .fiche-overlay{padding:0;align-items:flex-end;}
+  .fiche-box{max-height:94vh;border-radius:22px 22px 0 0;padding:24px 18px 22px;}
+  .fm-btn{width:100%;}
+  .fm-foot{flex-direction:column;align-items:stretch;text-align:center;}
+}
+/* Héros plus compact sur téléphone : le catalogue arrive vite */
+@media(max-width:768px){
+  .fl-hero{padding-top:92px;}
+  .fl-hero .cert-visual{display:none;}
+  .fl-hero p{margin-bottom:18px;}
+  .fl-stats{margin-bottom:18px;}
+  .catalog-section{padding-top:44px;}
+  .catalog-heading{margin-bottom:26px;}
+}
+@media(prefers-reduced-motion:reduce){.fiche-overlay.open{animation:none;}}
+
 /* ══ RESPONSIVE ══ */
 @media(max-width:900px){
   .fl-hero-inner,.academic-grid,.process-detail,.pricing-grid{grid-template-columns:1fr;}
@@ -460,7 +517,7 @@ select.form-input:focus{background:#fff;}
 </style>
   <!-- EmailJS — chargé en tête pour être disponible partout -->
   <script src="js/config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 <script src="js/supabase.js"></script>
   <script>
     // Initialiser EmailJS + charger les formations dès le chargement (1 seul listener)
@@ -480,7 +537,7 @@ select.form-input:focus{background:#fff;}
 <body>
 <nav>
   <a href="index.html" class="nav-brand">
-    <div class="nav-brand-icon"><img src="images/logo.png" alt="Logo EPPRIDAD" style="width:100%;height:100%;object-fit:contain;border-radius:0;padding:2px"></div>
+    <div class="nav-brand-icon"><img src="images/logo-nav.png" alt="Logo EPPRIDAD" style="width:100%;height:100%;object-fit:contain;border-radius:0;padding:2px"></div>
     <div><div class="nav-brand-name">EPPRIDAD</div><div class="nav-brand-sub">Niamey, Niger · Fondée en 2024</div></div>
   </a>
     <ul class="nav-menu">
@@ -492,13 +549,15 @@ select.form-input:focus{background:#fff;}
       <div class="dropdown"><a href="index.html#diplomes">Les diplômes : CAP, BEP, Bac Pro, TDR</a><a href="filieres.html#agrosylvopastorale">Agrosylvopastorale (CAP)</a><a href="filieres.html#agriculture">Agriculture &amp; Productions Végétales</a><a href="filieres.html#elevage">Élevage &amp; Santé Animale</a><a href="filieres.html#environnement">Environnement &amp; Eaux-Forêts</a><a href="filieres.html#genie">Génie Rural</a><a href="filieres.html#socioeconomie">Socio-Économie Rurale</a><a href="filieres.html#agroalimentaire">Transformation Agroalimentaire</a></div>
     </li>
     <li><a href="admission.html">Admission</a></li>
+    <li><a href="formations-en-ligne.html" class="nav-fel">🎓 Formations en ligne</a></li>
     <li><a href="services.html">Nos formations <span class="arrow">▾</span></a>
-      <div class="dropdown"><a href="formations-courtes.html">Formations courtes</a><a href="formations-en-ligne.html">Académie numérique (cours en ligne)</a><a href="services.html#accompagnement">Accompagnement technique</a></div>
+      <div class="dropdown"><a href="formations-courtes.html">Formations courtes</a><a href="services.html#accompagnement">Accompagnement technique</a></div>
     </li>
 
     <li><a href="espace.html" style="color:var(--gold,#d4af37);font-weight:700;">Espace Étudiant 🎓</a></li>
   </ul>
   <div class="nav-right">
+    <a href="formations-en-ligne.html" class="nav-fel-m" aria-label="Formations en ligne">🎓 <span>Formations en ligne</span></a>
     <button class="lang-btn">EN</button>
         <a href="inscription.html#enligne" class="nav-cta">S'inscrire</a>
     <div class="hamburger"><span></span><span></span><span></span></div>
@@ -548,35 +607,6 @@ select.form-input:focus{background:#fff;}
   </div>
 </div>
 
-<!-- ══ MODE D'EMPLOI EN VIDÉO (chargée au clic) ══ -->
-<div class="vt-encart-zone">
-  <section class="vt-encart" aria-labelledby="vt-titre">
-    <div class="vt-video">
-      <div class="vt-lecteur vt-vertical" data-yt="tcqn_diGHD8" data-titre="Formations en ligne EPPRIDAD : le mode d'emploi">
-        <button type="button" class="vt-play" aria-label="Lire la vidéo : Formations en ligne EPPRIDAD : le mode d'emploi (4 minutes)">
-          <img src="https://i.ytimg.com/vi/tcqn_diGHD8/hqdefault.jpg" alt="Aperçu de la vidéo : comment se déroule une formation en ligne EPPRIDAD" width="480" height="360" loading="lazy" decoding="async">
-          <span class="vt-rond" aria-hidden="true"></span>
-          <span class="vt-duree" aria-hidden="true"><b>Tutoriel</b>4 min</span>
-        </button>
-      </div>
-      <div class="vt-secours"><a href="https://youtu.be/tcqn_diGHD8" target="_blank" rel="noopener noreferrer">Regarder sur YouTube ↗</a></div>
-    </div>
-    <div class="vt-texte">
-      <div class="vt-tag">✦ Nouveau ici ?</div>
-      <h2 id="vt-titre">Regardez d'abord <span>le mode d'emploi (4 min)</span></h2>
-      <p>De la connexion à votre certificat de formation EPPRIDAD, voyez comment se passe une formation en ligne. Ensuite, commencez par notre formation gratuite « Découvrir les métiers de l'agriculture moderne ».</p>
-      <ul class="vt-etapes">
-        <li><span>1</span>Se connecter</li>
-        <li><span>2</span>Lire un module</li>
-        <li><span>3</span>Fiches et guide PDF</li>
-        <li><span>4</span>Exercice et quiz</li>
-        <li><span>5</span>Le certificat</li>
-      </ul>
-      <a class="vt-btn" href="#catalogue" data-vt-inscrire="15">Commencer la formation gratuite <b>→</b></a>
-    </div>
-  </section>
-</div>
-
 <!-- ══ CATALOGUE — EN PREMIER ══ -->
 <div class="catalog-section" id="catalogue">
   <div class="catalog-inner">
@@ -599,6 +629,10 @@ select.form-input:focus{background:#fff;}
       <a href="espace-etudiant.html">Accéder à mon espace →</a>
     </div>
 
+    <div class="cat-search">
+      <span class="cat-search-ico" aria-hidden="true">🔍</span>
+      <input type="search" id="cat-search" placeholder="Rechercher : poulet, tomate, compost, plan d'affaires…" aria-label="Rechercher une formation" autocomplete="off">
+    </div>
     <div class="cat-filters">
       <button class="cat-filter active" onclick="filterCourses('tous',this)">🌍 Toutes</button>
       <button class="cat-filter" onclick="filterCourses('agriculture',this)">🌾 Agriculture</button>
@@ -640,6 +674,35 @@ window.addEventListener('load', function () {
 </script>
 <!-- /SEO-PHASE2 -->
   </div>
+</div>
+
+<!-- ══ MODE D'EMPLOI EN VIDÉO (chargée au clic) ══ -->
+<div class="vt-encart-zone">
+  <section class="vt-encart" aria-labelledby="vt-titre">
+    <div class="vt-video">
+      <div class="vt-lecteur vt-vertical" data-yt="tcqn_diGHD8" data-titre="Formations en ligne EPPRIDAD : le mode d'emploi">
+        <button type="button" class="vt-play" aria-label="Lire la vidéo : Formations en ligne EPPRIDAD : le mode d'emploi (4 minutes)">
+          <img src="https://i.ytimg.com/vi/tcqn_diGHD8/hqdefault.jpg" alt="Aperçu de la vidéo : comment se déroule une formation en ligne EPPRIDAD" width="480" height="360" loading="lazy" decoding="async">
+          <span class="vt-rond" aria-hidden="true"></span>
+          <span class="vt-duree" aria-hidden="true"><b>Tutoriel</b>4 min</span>
+        </button>
+      </div>
+      <div class="vt-secours"><a href="https://youtu.be/tcqn_diGHD8" target="_blank" rel="noopener noreferrer">Regarder sur YouTube ↗</a></div>
+    </div>
+    <div class="vt-texte">
+      <div class="vt-tag">✦ Nouveau ici ?</div>
+      <h2 id="vt-titre">Regardez d'abord <span>le mode d'emploi (4 min)</span></h2>
+      <p>De la connexion à votre certificat de formation EPPRIDAD, voyez comment se passe une formation en ligne. Ensuite, commencez par notre formation gratuite « Découvrir les métiers de l'agriculture moderne ».</p>
+      <ul class="vt-etapes">
+        <li><span>1</span>Se connecter</li>
+        <li><span>2</span>Lire un module</li>
+        <li><span>3</span>Fiches et guide PDF</li>
+        <li><span>4</span>Exercice et quiz</li>
+        <li><span>5</span>Le certificat</li>
+      </ul>
+      <a class="vt-btn" href="#catalogue" data-vt-inscrire="15">Commencer la formation gratuite <b>→</b></a>
+    </div>
+  </section>
 </div>
 
 <!-- ══ PROCESSUS D'APPRENTISSAGE ══ -->
@@ -777,7 +840,7 @@ window.addEventListener('load', function () {
 <!-- ══ CRÉDIBILITÉ ACADÉMIQUE ══ -->
 <div class="academic-section">
   <div class="section-inner">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;">
+    <div class="academic-grid" style="align-items:start;">
       <div>
         <div class="fl-tag" style="margin-bottom:14px;">Crédibilité & Vérification</div>
         <h2 style="font-family:'Cormorant Garamond',serif;font-size:34px;color:#fff;margin-bottom:8px;">Un certificat <span class="gold">ancré dans la réalité</span></h2>
@@ -827,6 +890,14 @@ window.addEventListener('load', function () {
         </div>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- ══ FICHE FORMATION ══ -->
+<div class="fiche-overlay" id="fiche-modal" role="dialog" aria-modal="true" aria-labelledby="fiche-titre">
+  <div class="fiche-box">
+    <button class="fm-close" onclick="closeFiche()" aria-label="Fermer">✕</button>
+    <div id="fiche-body"></div>
   </div>
 </div>
 
@@ -993,8 +1064,33 @@ function filterCourses(f,btn){
   currentFilter=f;
   document.querySelectorAll('.cat-filter').forEach(b=>b.classList.remove('active'));
   if(btn)btn.classList.add('active');
-  chargerFormationsSupabase();
+  afficherCatalogue();
 }
+
+// Affiche le catalogue avec le filtre et la recherche en cours (instantané, sans appel réseau)
+var _rechercheCatalogue='';
+function _normCat(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+function afficherCatalogue(){
+  var q=_normCat(_rechercheCatalogue).trim();
+  var list = (currentFilter==='tous' || q) ? COURSES : COURSES.filter(function(c){ return c.filiere===currentFilter; });
+  if(q){
+    var mots=q.split(/\s+/);
+    list=list.filter(function(c){
+      var d=getFormationData(c.id)||c;
+      var txt=_normCat([d.titre,d.desc,(d.modules||[]).join(' '),FILIERE_LABELS[d.filiere]||''].join(' '));
+      return mots.every(function(m){ return (SYN_CAT[m]||[m]).some(function(v){ return txt.indexOf(v)>=0; }) || txt.indexOf(m)>=0; });
+    });
+  }
+  renderCourses(list);
+}
+// Mots courants -> termes des formations (recherche plus tolérante)
+var SYN_CAT={poulet:['avicole','volaille','poule','poulet'],poulets:['avicole','volaille','poule'],poule:['avicole','poule'],poules:['avicole','poule'],volaille:['avicole','volaille'],
+ poisson:['piscicult','poisson','aquacult'],poissons:['piscicult','poisson','aquacult'],miel:['apicult','miel'],abeille:['apicult','abeille'],abeilles:['apicult','abeille'],
+ mouton:['ruminant','mouton','elevage'],moutons:['ruminant','mouton'],chevre:['ruminant','chevre'],chevres:['ruminant','chevre'],vache:['elevage','bovin'],
+ arbre:['reboisement','agroforest','arbre'],arbres:['reboisement','agroforest','arbre'],legume:['maraich','legume','potager','jardin'],legumes:['maraich','legume','potager','jardin'],
+ eau:['irrigation','goutte','eau'],arrosage:['irrigation','goutte'],argent:['business','rentab','plan d'],entreprise:['business','entrepr','plan d'],projet:['plan d','business','projet'],
+ enfant:['enfant','jeune','jardin'],enfants:['enfant','jeune','jardin'],jus:['jus','sirop','compote'],fromage:['fromage','lait'],lait:['fromage','lait'],huile:['huile','sesame','karite','arachide']};
+var _supaPromesse=null;
 
 function toggleModules(id){
   const el=document.getElementById('modules-'+id);
@@ -1008,6 +1104,15 @@ function toggleModules(id){
 var _supaFormations = [];
 
 async function chargerFormationsSupabase(){
+  // 1) Affichage immédiat des formations connues, sans attendre le réseau
+  afficherCatalogue();
+  // 2) Lecture de la base une seule fois, puis réaffichage enrichi
+  if(!_supaPromesse) _supaPromesse = _lireFormationsBase();
+  await _supaPromesse;
+  afficherCatalogue();
+  _ouvrirFicheDepuisAdresse();
+}
+async function _lireFormationsBase(){
   try{
     var SUPA_URL = window.CFG ? window.CFG.SUPABASE_URL : 'https://iethhoddmztmjdhhmgsb.supabase.co';
     const SUPA_KEY = window.CFG ? window.CFG.SUPABASE_ANON_KEY : 'sb_publishable_PnJERdL-4gumDe-wHQNLfg_HborRshv';
@@ -1071,12 +1176,6 @@ async function chargerFormationsSupabase(){
       }
     }
   }catch(_){}
-
-  // Appliquer le filtre actif
-  var rawList = currentFilter==='tous'
-    ? COURSES
-    : COURSES.filter(function(c){ return c.filiere===currentFilter; });
-  renderCourses(rawList);
 }
 
 function getFormationData(courseId){
@@ -1146,6 +1245,7 @@ function renderCourses(list){
 
   grid.innerHTML = sorted.map(function(rawC){
     var c = getFormationData(rawC.id) || rawC;
+    var idArg = _idArg(c.id);
     var cardClass = 'eppr-card' + (c.badge==='PREMIUM' ? ' card-premium' : '') + (!c.dispo ? ' card-coming' : '');
     var barClass = c.badge==='PREMIUM' ? 'bar-gold' : c.badge==='GRATUIT' ? 'bar-teal' : !c.dispo ? 'bar-dim' : 'bar-green';
     var badgeHtml = c.badge==='PREMIUM' ? '<span class="eppr-badge badge-premium">\u2B50 PREMIUM</span>' :
@@ -1164,12 +1264,12 @@ function renderCourses(list){
       prixHtml='<div class="eppr-price">'+c.prix.toLocaleString('fr-FR')+' <span>FCFA</span></div>';
     }
     var btnHtml = c.dispo
-      ? '<button class="eppr-btn'+(c.badge==='PREMIUM'?' eppr-btn-premium':'')+'" onclick="openEnroll('+c.id+')">S\'inscrire \u2192</button>'
+      ? '<button class="eppr-btn'+(c.badge==='PREMIUM'?' eppr-btn-premium':'')+'" onclick="event.stopPropagation();openEnroll('+idArg+')">S\'inscrire \u2192</button>'
       : '<span style="font-size:12px;color:rgba(255,255,255,.25);font-style:italic;">Bient\u00F4t disponible</span>';
     var modulesHtml = c.modules.map(function(m,i){
       return '<div class="eppr-module-item"><div class="eppr-module-num">'+(i+1)+'</div><div class="eppr-module-txt">'+m+'</div></div>';
     }).join('');
-    return '<div class="'+cardClass+'">'+
+    return '<div class="'+cardClass+'" data-id="'+c.id+'" tabindex="0" role="button" aria-label="Voir le programme : '+String(c.titre).replace(/"/g,'&quot;')+'">'+
       '<div class="eppr-card-topbar '+barClass+'"></div>'+
       '<div class="eppr-card-body">'+
         '<div class="eppr-card-meta">'+
@@ -1185,26 +1285,89 @@ function renderCourses(list){
         '</div>'+
       '</div>'+
       '<div class="eppr-card-footer">'+prixHtml+btnHtml+'</div>'+
-      '<button class="eppr-accordion-btn" id="detail-btn-'+c.id+'" onclick="toggleCardDetail('+c.id+')">'+
-        '<span id="detail-arrow-'+c.id+'">&#9660;</span> Voir les '+c.modules.length+' modules inclus'+
+      '<button class="eppr-accordion-btn eppr-voir-prog" onclick="event.stopPropagation();openFiche('+idArg+')">'+
+        '\uD83D\uDCCB Voir le programme ('+c.modules.length+' modules) \u2192'+
       '</button>'+
-      '<div class="card-detail-panel" id="detail-'+c.id+'">'+
-        '<div class="eppr-detail-inner">'+
-          '<p class="eppr-detail-desc">'+c.desc+'</p>'+
-          '<div class="eppr-modules-label">Modules du programme</div>'+
-          modulesHtml+
-          '<div class="eppr-mini-process">'+
-            '<div class="eppr-mini-step">\uD83D\uDCD6<br>Cours</div><div class="eppr-mini-sep">\u203A</div>'+
-            '<div class="eppr-mini-step">\u270F\uFE0F<br>Exercice</div><div class="eppr-mini-sep">\u203A</div>'+
-            '<div class="eppr-mini-step">\u2753<br>Quiz</div><div class="eppr-mini-sep">\u203A</div>'+
-            '<div class="eppr-mini-step">\uD83D\uDCC4<br>PDF</div><div class="eppr-mini-sep">\u203A</div>'+
-            '<div class="eppr-mini-step">\uD83C\uDFC5<br>Certificat</div>'+
-          '</div>'+
-        '</div>'+
-      '</div>'+
     '</div>';
   }).join('');
 }
+
+
+// ══ FICHE FORMATION : programme visible avant l'inscription ══
+function _idArg(id){ return typeof id==='number' ? id : "'"+String(id).replace(/'/g,'')+"'"; }
+function _trouverId(v){ var n=Number(v); return (String(n)===String(v) && COURSES.some(function(c){return c.id===n;})) ? n : v; }
+var _slugsFiches=null;
+function _lienFiche(c){
+  if(c.slug) return 'formations/'+c.slug+'.html';
+  if(!_slugsFiches){
+    _slugsFiches={};
+    document.querySelectorAll('.fo-liste a[href^="formations/"]').forEach(function(a){
+      _slugsFiches[_normCat(a.textContent).replace(/[^a-z0-9]+/g,' ').trim()]=a.getAttribute('href');
+    });
+  }
+  var k=_normCat(c.titre).replace(/[^a-z0-9]+/g,' ').trim();
+  for(var key in _slugsFiches){ if(key.indexOf(k)>=0 || k.indexOf(key)>=0) return _slugsFiches[key]; }
+  return '';
+}
+function _esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];}); }
+function openFiche(id){
+  var c=getFormationData(id); if(!c) return;
+  var idArg=_idArg(c.id);
+  var prix = c.prix===0 ? '<div class="fm-prix">Gratuit</div>'
+    : (c.promo ? '<div class="fm-prix"><s>'+c.prix.toLocaleString('fr-FR')+' FCFA</s> '+prixEffectif(c).toLocaleString('fr-FR')+' <small>FCFA</small> <em>'+_esc(c.promo)+'</em></div>'
+               : '<div class="fm-prix">'+c.prix.toLocaleString('fr-FR')+' <small>FCFA</small></div>');
+  var mods=(c.modules||[]).map(function(m,i){ return '<li><span>'+(i+1)+'</span>'+_esc(m)+'</li>'; }).join('') || '<li><span>…</span>Programme détaillé dans votre espace après inscription</li>';
+  var lien=_lienFiche(c);
+  document.getElementById('fiche-body').innerHTML=
+    '<div class="fm-head"><div class="fm-emoji">'+_esc(c.emoji||'📚')+'</div><div>'+
+      '<div class="fm-filiere">'+_esc(FILIERE_LABELS[c.filiere]||c.filiere)+'</div>'+
+      '<h3 id="fiche-titre">'+_esc(c.titre)+'</h3>'+
+      '<div class="fm-tags"><span>⏱ '+_esc(c.duree)+'</span><span>'+_esc(c.niveau)+'</span><span>'+(c.modules||[]).length+' modules</span><span class="fm-cert">🏅 Certificat EPPRIDAD</span></div>'+
+    '</div></div>'+
+    (c.desc?'<p class="fm-desc">'+_esc(c.desc)+'</p>':'')+
+    '<div class="fm-label">Ce que vous allez apprendre</div><ol class="fm-mods">'+mods+'</ol>'+
+    '<div class="fm-process"><span>📖 Cours</span><i>›</i><span>✏️ Exercices</span><i>›</i><span>❓ Quiz</span><i>›</i><span>📄 PDF</span><i>›</i><span>🏅 Certificat</span></div>'+
+    '<div class="fm-foot">'+prix+
+      (c.dispo?'<button class="fm-btn" onclick="closeFiche();openEnroll('+idArg+')">'+(c.prix===0?'Commencer gratuitement':'S\'inscrire à cette formation')+' →</button>':'<span class="fm-bientot">Bientôt disponible</span>')+
+    '</div>'+
+    (lien?'<a class="fm-lien" href="'+lien+'">Voir la fiche complète de la formation</a>':'');
+  var m=document.getElementById('fiche-modal'); m.classList.add('open'); document.body.style.overflow='hidden';
+  m.querySelector('.fm-close').focus({preventScroll:true});
+  try{ history.replaceState(null,'','#formation-'+c.id); }catch(_){}
+}
+function closeFiche(){
+  var m=document.getElementById('fiche-modal'); if(!m.classList.contains('open')) return;
+  m.classList.remove('open'); document.body.style.overflow='';
+  if(/^#formation-/.test(location.hash)){ try{ history.replaceState(null,'',location.pathname+location.search+'#catalogue'); }catch(_){} }
+}
+var _ficheAdresseFaite=false;
+function _ouvrirFicheDepuisAdresse(){
+  if(_ficheAdresseFaite) return;
+  var m=/^#formation-([\w]+)$/.exec(location.hash); if(!m) return;
+  _ficheAdresseFaite=true;
+  var cat=document.getElementById('catalogue'); if(cat) cat.scrollIntoView();
+  openFiche(_trouverId(m[1]));
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var grid=document.getElementById('courses-grid');
+  if(grid){
+    grid.addEventListener('click',function(e){
+      if(e.target.closest('button,a')) return;
+      var card=e.target.closest('.eppr-card[data-id]'); if(card) openFiche(_trouverId(card.getAttribute('data-id')));
+    });
+    grid.addEventListener('keydown',function(e){
+      if(e.key!=='Enter' && e.key!==' ') return;
+      var card=e.target.closest('.eppr-card[data-id]'); if(card && e.target===card){ e.preventDefault(); openFiche(_trouverId(card.getAttribute('data-id'))); }
+    });
+  }
+  var s=document.getElementById('cat-search'), tmr;
+  if(s) s.addEventListener('input',function(){ clearTimeout(tmr); tmr=setTimeout(function(){ _rechercheCatalogue=s.value; afficherCatalogue(); },150); });
+  var fm=document.getElementById('fiche-modal');
+  if(fm) fm.addEventListener('click',function(e){ if(e.target===fm) closeFiche(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeFiche(); });
+  // Une fiche ouverte dès l'arrivée : affichage immédiat avec les données connues
+  if(/^#formation-/.test(location.hash)) setTimeout(_ouvrirFicheDepuisAdresse,50);
+});
 
 // Modal inscription
 var currentCourse=null;

@@ -197,6 +197,13 @@ a{text-decoration:none;color:inherit}
 .topbar-sub{font-size:11px;color:var(--w3)}
 .topbar-acts{display:flex;align-items:center;gap:8px}
 .tb-btn{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);color:var(--w2);font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:var(--font-body)}
+.tb-fel,.tb-site{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:18px;font-size:13px;font-weight:800;text-decoration:none;white-space:nowrap;transition:transform .15s,background .15s}
+.tb-fel{background:linear-gradient(135deg,#d4af37,#f0d060);color:#0a150a;box-shadow:0 3px 12px rgba(212,175,55,.3)}
+.tb-site{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff}
+.tb-fel:hover,.tb-site:hover{transform:translateY(-1px)}
+.sb-foot .sb-btn-site+.sb-btn-site{margin-top:8px}
+@media(max-width:420px){.tb-site span{display:none}.tb-site{padding:0 11px;font-size:16px}.tb-fel{padding:0 11px}.topbar-sub{display:none}}
+@media(max-width:340px){.tb-fel span{display:none}.tb-fel{font-size:16px}}
 .tb-btn:hover{background:rgba(255,255,255,.12);color:var(--w);border-color:rgba(255,255,255,.15)}
 
 /* CONTENT */
@@ -544,7 +551,7 @@ select.inp option{background:#1a3a2a;color:#fff}
 
 <!-- PAGE AUTH -->
 <div id="page-auth">
-  <a href="https://www.eppridad.com" class="auth-back">← Retour au site EPPRIDAD</a>
+  <a href="index.html" class="auth-back">← Retour au site EPPRIDAD</a> <a href="formations-en-ligne.html" class="auth-back" style="margin-left:14px">🎓 Voir les formations en ligne</a>
   <div class="auth-card">
     <div class="cx-espace"><span>Espace <b>Formations en ligne</b></span><a href="espace.html">Changer d'espace</a></div>
     <div class="auth-logo-wrap">
@@ -641,7 +648,8 @@ new MutationObserver(maj).observe(err,{childList:true,characterData:true,subtree
     </div>
     <nav class="sb-nav" id="sb-nav"></nav>
     <div class="sb-foot">
-      <a href="https://www.eppridad.com" class="sb-btn-site" target="_blank">🌐 Site EPPRIDAD</a>
+      <a href="formations-en-ligne.html" class="sb-btn-site" style="background:linear-gradient(135deg,#d4af37,#f0d060);color:#0a150a;border:none">🎓 Catalogue des formations en ligne</a>
+      <a href="index.html" class="sb-btn-site">🏠 Retour au site EPPRIDAD</a>
       <button class="sb-btn-logout" onclick="doLogout()">🚪 Déconnexion</button>
     </div>
   </aside>
@@ -655,7 +663,8 @@ new MutationObserver(maj).observe(err,{childList:true,characterData:true,subtree
         <div class="topbar-sub" id="tb-sub">EPPRIDAD · Année <span id="tb-annee">2026-2027</span></div>
       </div>
       <div class="topbar-acts">
-        <a href="https://www.eppridad.com" class="tb-btn" title="Site EPPRIDAD" target="_blank">🌐</a>
+        <a href="formations-en-ligne.html" class="tb-fel" title="Catalogue des formations en ligne">🎓 <span>Formations</span></a>
+        <a href="index.html" class="tb-site" title="Retour au site EPPRIDAD">🏠 <span>Site</span></a>
         <button class="tb-btn" onclick="doLogout()" title="Déconnexion">🚪</button>
       </div>
     </header>

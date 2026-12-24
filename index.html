@@ -36,11 +36,49 @@
   <link rel="shortcut icon" href="favicon.ico">
 <link rel="stylesheet" href="css/bandeau-infos.css">
 <link rel="stylesheet" href="css/video-tutoriel.css">
+<style>
+/* Boutons du héros */
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:44px;align-items:stretch}
+.hero-btns .hb{display:inline-flex;align-items:center;gap:8px;font-family:Outfit,sans-serif;font-weight:700;font-size:15px;padding:14px 24px;border-radius:50px;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.hero-btns .hb-fel{flex-direction:column;align-items:flex-start;gap:2px;background:linear-gradient(135deg,#d4af37,#f0d060);color:#0a1a0a;font-size:17px;font-weight:800;padding:13px 30px 12px;border-radius:18px;box-shadow:0 6px 26px rgba(212,175,55,.45);animation:felPulse 2.8s ease-out infinite}
+.hero-btns .hb-fel small{font-size:11.5px;font-weight:700;opacity:.72;letter-spacing:.3px}
+.hero-btns .hb-fel:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(212,175,55,.55)}
+.hero-btns .hb-2{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.hero-btns .hb-2:hover{background:rgba(255,255,255,.18)}
+@media(max-width:600px){.hero-btns .hb-fel{width:100%;box-sizing:border-box;align-items:center;text-align:center}.hero-btns .hb-2{flex:1;justify-content:center;padding:13px 14px}}
+/* Bandeau formations en ligne */
+.fel-accueil{background:linear-gradient(160deg,#050e05 0%,#0a1f0a 55%,#102d0c 100%);padding:70px 5% 64px;position:relative;overflow:hidden;border-top:1px solid rgba(212,175,55,.25)}
+.fel-accueil:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 85% 10%,rgba(212,175,55,.10),transparent 60%);pointer-events:none}
+.fa-wrap{max-width:1140px;margin:0 auto;position:relative}
+.fa-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.fa-tag{display:inline-block;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.35);color:#d4af37;font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:20px;margin-bottom:12px}
+.fel-accueil h2{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4.2vw,48px);color:#fff;line-height:1.08;margin:0 0 10px}
+.fel-accueil h2 span{color:#d4af37}
+.fa-head p{color:rgba(255,255,255,.72);font-size:15.5px;line-height:1.7;max-width:620px;margin:0}
+.fa-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#d4af37,#f0d060);color:#0a150a;font-weight:800;font-size:15px;padding:14px 26px;border-radius:14px;text-decoration:none;white-space:nowrap;box-shadow:0 6px 22px rgba(212,175,55,.35);transition:transform .2s}
+.fa-cta:hover{transform:translateY(-2px)}
+.fa-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fa-card{position:relative;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:20px 20px 18px;text-decoration:none;color:#fff;transition:transform .2s,border-color .2s,background .2s}
+.fa-card:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.5);background:rgba(212,175,55,.07)}
+.fa-emoji{font-size:30px;line-height:1}
+.fa-titre{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;line-height:1.15}
+.fa-meta{font-size:12.5px;color:rgba(255,255,255,.6)}
+.fa-voir{margin-top:auto;padding-top:8px;font-size:13px;font-weight:800;color:#d4af37}
+.fa-free{position:absolute;top:14px;right:14px;background:#2e7d52;color:#d7ffe6;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px}
+.fa-bas{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:28px}
+.fa-cta-large{font-size:16.5px;padding:17px 30px}
+.fa-deja{color:rgba(255,255,255,.75);font-weight:700;font-size:14px;text-decoration:none}
+.fa-deja:hover{color:#d4af37}
+@media(max-width:900px){.fa-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.fel-accueil{padding:48px 5% 46px}.fa-head .fa-cta{display:none}.fa-grid{grid-template-columns:1fr 1fr;gap:10px}.fa-card{padding:16px 14px}.fa-titre{font-size:18px}.fa-cta-large{width:100%;box-sizing:border-box;white-space:normal;text-align:center}}
+@keyframes felPulse{0%{box-shadow:0 0 0 0 rgba(212,175,55,.5)}70%{box-shadow:0 0 0 12px rgba(212,175,55,0)}100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}}
+@media(prefers-reduced-motion:reduce){.hero-btns .hb-fel{animation:none}}
+</style>
 </head>
 <body>
 <nav>
   <a href="index.html" class="nav-brand">
-    <div class="nav-brand-icon"><img src="images/logo.png" alt="Logo EPPRIDAD" style="width:100%;height:100%;object-fit:contain;border-radius:0;padding:2px"></div>
+    <div class="nav-brand-icon"><img src="images/logo-nav.png" alt="Logo EPPRIDAD" style="width:100%;height:100%;object-fit:contain;border-radius:0;padding:2px"></div>
     <div><div class="nav-brand-name">EPPRIDAD</div><div class="nav-brand-sub">Niamey, Niger · Fondée en 2024</div></div>
   </a>
     <ul class="nav-menu">
@@ -52,13 +90,15 @@
       <div class="dropdown"><a href="index.html#diplomes">Les diplômes : CAP, BEP, Bac Pro, TDR</a><a href="filieres.html#agrosylvopastorale">Agrosylvopastorale (CAP)</a><a href="filieres.html#agriculture">Agriculture &amp; Productions Végétales</a><a href="filieres.html#elevage">Élevage &amp; Santé Animale</a><a href="filieres.html#environnement">Environnement &amp; Eaux-Forêts</a><a href="filieres.html#genie">Génie Rural</a><a href="filieres.html#socioeconomie">Socio-Économie Rurale</a><a href="filieres.html#agroalimentaire">Transformation Agroalimentaire</a></div>
     </li>
     <li><a href="admission.html">Admission</a></li>
+    <li><a href="formations-en-ligne.html" class="nav-fel">🎓 Formations en ligne</a></li>
     <li><a href="services.html">Nos formations <span class="arrow">▾</span></a>
-      <div class="dropdown"><a href="formations-courtes.html">Formations courtes</a><a href="formations-en-ligne.html">Académie numérique (cours en ligne)</a><a href="services.html#accompagnement">Accompagnement technique</a></div>
+      <div class="dropdown"><a href="formations-courtes.html">Formations courtes</a><a href="services.html#accompagnement">Accompagnement technique</a></div>
     </li>
 
     <li><a href="espace.html" style="color:var(--gold,#d4af37);font-weight:700;">Espace Étudiant 🎓</a></li>
   </ul>
   <div class="nav-right">
+    <a href="formations-en-ligne.html" class="nav-fel-m" aria-label="Formations en ligne">🎓 <span>Formations en ligne</span></a>
     <button class="lang-btn">EN</button>
         <div class="nav-cta-wrap" style="position:relative;display:inline-block">
       <a href="inscription.html" class="nav-cta">✍️ S'inscrire</a>
@@ -114,11 +154,11 @@
       Apprendre. Pratiquer. Entreprendre.
     </p>
 
-    <!-- Boutons -->
-    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px;align-items:center">
-      <a href="filieres.html" style="display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#d4af37,#b8941f);color:#0a1a0a;font-weight:800;font-size:15px;padding:14px 28px;border-radius:50px;text-decoration:none;font-family:Outfit,sans-serif;box-shadow:0 4px 20px rgba(212,175,55,.35);transition:all .2s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">🎓 Découvrir nos filières</a>
-      <a href="admission.html" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);color:#fff;font-weight:700;font-size:15px;padding:14px 28px;border-radius:50px;text-decoration:none;font-family:Outfit,sans-serif;border:1px solid rgba(255,255,255,.25);transition:all .2s" onmouseover="this.style.background='rgba(255,255,255,.18)'" onmouseout="this.style.background='rgba(255,255,255,.1)'">✍️ S’inscrire à la rentrée</a>
-      <a href="formations-en-ligne.html" style="display:inline-flex;align-items:center;color:rgba(255,255,255,.78);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:14px 4px">ou suivez nos formations en ligne →</a>
+    <!-- Boutons : les formations en ligne en premier -->
+    <div class="hero-btns">
+      <a href="formations-en-ligne.html" class="hb hb-fel">📱 Formations en ligne <small>33 formations · certificat</small></a>
+      <a href="filieres.html" class="hb hb-2">🎓 Nos filières</a>
+      <a href="admission.html" class="hb hb-2">✍️ Rentrée</a>
     </div>
 
     <!-- L’école en chiffres (chiffres de l’école uniquement ; ceux de la formation en ligne sont dans sa rubrique) -->
@@ -174,6 +214,33 @@
 <link rel="stylesheet" href="css/index_0.css">
 <link rel="stylesheet" href="css/accueil-ecole.css">
 
+
+
+<!-- ═══════ FORMATIONS EN LIGNE : accès direct dès l'accueil ═══════ -->
+<section class="fel-accueil" id="formations-en-ligne-accueil" aria-labelledby="fa-titre">
+  <div class="fa-wrap">
+    <div class="fa-head">
+      <div>
+        <div class="fa-tag">📱 Académie numérique EPPRIDAD</div>
+        <h2 id="fa-titre">33 formations en ligne, <span>sur votre téléphone</span></h2>
+        <p>Cours, exercices, quiz et certificat EPPRIDAD vérifiable par QR code. Où que vous soyez, à votre rythme. Une formation est gratuite pour commencer.</p>
+      </div>
+      <a href="formations-en-ligne.html" class="fa-cta">Voir les 33 formations →</a>
+    </div>
+    <div class="fa-grid">
+        <a class="fa-card" href="formations-en-ligne.html#formation-19"><span class="fa-emoji">🚀</span><span class="fa-titre">Créer son business agricole rentable</span><span class="fa-meta">⏱ 10h · 5 modules</span><span class="fa-voir">Voir le programme →</span></a>
+        <a class="fa-card" href="formations-en-ligne.html#formation-14"><span class="fa-emoji">🌱</span><span class="fa-titre">Ferme intégrée 400 m²</span><span class="fa-meta">⏱ 25h · 10 modules</span><span class="fa-voir">Voir le programme →</span></a>
+        <a class="fa-card" href="formations-en-ligne.html#formation-3"><span class="fa-emoji">🐔</span><span class="fa-titre">Élevage avicole rentable</span><span class="fa-meta">⏱ 12h · 5 modules</span><span class="fa-voir">Voir le programme →</span></a>
+        <a class="fa-card" href="formations-en-ligne.html#formation-2"><span class="fa-emoji">🥬</span><span class="fa-titre">Maraîchage en saison sèche</span><span class="fa-meta">⏱ 8h · 5 modules</span><span class="fa-voir">Voir le programme →</span></a>
+        <a class="fa-card" href="formations-en-ligne.html#formation-13"><span class="fa-emoji">🐟</span><span class="fa-titre">Pisciculture au Sahel</span><span class="fa-meta">⏱ 10h · 5 modules</span><span class="fa-voir">Voir le programme →</span></a>
+        <a class="fa-card" href="formations-en-ligne.html#formation-15"><span class="fa-free">Gratuit</span><span class="fa-emoji">🎓</span><span class="fa-titre">Découvrir les métiers de l’agriculture</span><span class="fa-meta">⏱ 5h · 5 modules</span><span class="fa-voir">Voir le programme →</span></a>
+    </div>
+    <div class="fa-bas">
+      <a href="formations-en-ligne.html" class="fa-cta fa-cta-large">🎓 Accéder au catalogue des formations en ligne</a>
+      <a href="espace-etudiant.html" class="fa-deja">Déjà inscrit ? Mon espace étudiant →</a>
+    </div>
+  </div>
+</section>
 
 <!-- ═══════ DIPLÔMES ET PARCOURS ═══════ -->
 <section class="ae-diplomes" id="diplomes" aria-labelledby="ae-dipl-titre">
