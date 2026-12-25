@@ -1202,6 +1202,17 @@ async function soumettreExercice(moduleId){
     const db = getDBv30();
     const module = _cours.modules[_cours.moduleIdx];
 
+    // 0. Pas de doublon : si la même réponse attend déjà une correction, on ne la renvoie pas
+    //    (une apprenante avait envoyé 34 fois la même réponse en octobre 2026).
+    try{
+      const { data:deja } = await db.from('soumissions_exercices').select('id,reponse_texte,statut').eq('matricule',_s.matricule).eq('module_id',moduleId);
+      if((deja||[]).some(x=>(x.statut==='en_attente'||x.statut==='en_correction') && (x.reponse_texte||'').trim()===rep)){
+        toast('✅ Cette réponse est déjà envoyée : elle attend la correction de l\'équipe EPPRIDAD.', 5000);
+        if(btn){ btn.disabled=false; btn.textContent='📤 Soumettre l\'exercice'; btn.style.opacity='1'; }
+        return;
+      }
+    }catch(_){}
+
     // 1. Enregistrer la soumission
     await db.from('soumissions_exercices').insert({
       matricule       : _s.matricule,
