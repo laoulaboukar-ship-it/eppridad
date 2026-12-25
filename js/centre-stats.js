@@ -298,7 +298,7 @@
       '<button class="cs-per" onclick="loadAdmAccueil(true)">🔄 Actualiser</button></div>' +
 
       '<div class="ca-acts">' +
-        action('🔑', aActiver.length, 'Inscriptions en ligne à activer', 'Vérifier le paiement puis activer', "ouvrirDemandes('enligne','')", '#c9a84c') +
+        action('🔑', aActiver.length, 'Inscriptions en ligne à activer', 'Paiement à vérifier · annulées seules après ' + DELAI_EXPIRATION + ' jours sans paiement', "ouvrirDemandes('enligne','')", '#c9a84c') +
         action('📝', exo.length, 'Exercices à corriger', 'Les apprenants attendent votre retour', "goto('page-adm-exercices')", '#64b5f6') +
         action('📥', autresNouv.length, 'Nouvelles demandes (diplômantes, courtes)', 'À rappeler', "ouvrirDemandes('','nouveau')", '#ef9a9a') +
         action('🤝', accNouv.length, 'Demandes d’accompagnement', 'Visite, plan d’affaires, financement', "ouvrirDemandes('accompagnement','')", '#81c784') +
@@ -343,6 +343,29 @@
     '.ca-rapides{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ca-rapides button{text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:11px 12px;font:600 12.5px inherit;font-family:inherit;color:var(--w2);cursor:pointer}.ca-rapides button:hover{border-color:var(--or);color:var(--w)}' +
     '@media (max-width:900px){.ca-acts{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:520px){.ca-rapides{grid-template-columns:1fr}}';
 
+  // Inscriptions en ligne jamais payées : annulées automatiquement après DELAI_EXPIRATION jours
+  // (statut « Annulé », avec la mention dans la note). La personne peut se réinscrire quand elle veut.
+  var DELAI_EXPIRATION = 7;
+  async function expirerInscriptions(d) {
+    var limite = Date.now() - DELAI_EXPIRATION * 86400000;
+    var vieilles = d.insc.filter(function (i) { return estEnLigne(i) && (i.statut === 'nouveau' || i.statut === 'en_attente') && new Date(i.created_at).getTime() < limite; });
+    var faites = 0;
+    for (var k = 0; k < vieilles.length; k++) {
+      var i = vieilles[k];
+      var note = ((i.note_admin || '') + ' · Expirée automatiquement le ' + new Date().toLocaleDateString('fr-FR') + ' : paiement non reçu sous ' + DELAI_EXPIRATION + ' jours').replace(/^ · /, '');
+      try {
+        var r = await adminTable('inscriptions').update({ statut: 'annule', note_admin: note }).eq('id', i.id);
+        if (r && r.error) throw r.error;
+        i.statut = 'annule'; i.note_admin = note; faites++;
+      } catch (_) {
+        try { var r2 = await adminTable('inscriptions').update({ statut: 'annule' }).eq('id', i.id); if (!(r2 && r2.error)) { i.statut = 'annule'; faites++; } } catch (__) {}
+      }
+    }
+    if (faites && typeof toast === 'function') toast('🧹 ' + faites + ' inscription' + (faites > 1 ? 's' : '') + ' en ligne non payée' + (faites > 1 ? 's' : '') + ' depuis plus de ' + DELAI_EXPIRATION + ' jours : annulée' + (faites > 1 ? 's' : '') + ' automatiquement.', 6000);
+    return faites;
+  }
+  window.expirerInscriptionsEnLigne = async function () { if (!_cache) _cache = await charger(); return expirerInscriptions(_cache); };
+
   window.loadAdmAccueil = async function (forcer) {
     if (typeof setTitle === 'function') setTitle('Centre de contrôle', 'Administration EPPRIDAD');
     if (typeof showPage === 'function') showPage('page-dashboard');
@@ -351,7 +374,7 @@
     if (!document.getElementById('ca-css')) { var s2 = document.createElement('style'); s2.id = 'ca-css'; s2.textContent = CSS_ACC; document.head.appendChild(s2); }
     if (_cache && !forcer) { rendreAccueil(); return; }
     el.innerHTML = '<div style="text-align:center;padding:50px;color:var(--w3)">⏳ Chargement du centre de contrôle…</div>';
-    try { _cache = await charger(); rendreAccueil(); }
+    try { _cache = await charger(); await expirerInscriptions(_cache); rendreAccueil(); }
     catch (err) { el.innerHTML = '<div style="padding:30px;color:#ffab91">Le tableau de bord n’a pas pu être chargé : ' + e(err && err.message) + ' <a href="#" onclick="loadAdmAccueil(true);return false" style="color:var(--or)">Réessayer</a></div>'; }
   };
 })();
