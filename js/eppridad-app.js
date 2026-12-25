@@ -322,6 +322,7 @@ var NAV_ENL = [
 ];
 var NAV_ADM = [
   {id:'dashboard',              ico:'📊', label:'Vue d\'ensemble'},
+  {id:'page-adm-stats',         ico:'📈', label:'Statistiques'},
   {id:'page-adm-inscriptions',  ico:'📥', label:'Demandes & Inscriptions', badge:'inscBadge'},
   {id:'page-adm-enligne',       ico:'🌐', label:'Apprenants en ligne',      badge:'enligneBadge'},
   {id:'page-adm-comptes',       ico:'🎓', label:'Étudiants diplômants'},
@@ -395,6 +396,7 @@ function goto(id){
     'page-adm-galerie'       : () => loadAdmGalerie(),
     'page-adm-rapport'       : () => loadAdmRapport(),
     'page-adm-certificats'   : () => loadAdmCertificats(),
+    'page-adm-stats'         : () => { if(typeof loadAdmStats==='function') loadAdmStats(); },
   };
   // Afficher la bonne page
   const pageId = id.startsWith('page-') ? id : `page-${id}`;
