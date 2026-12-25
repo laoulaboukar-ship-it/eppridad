@@ -30,10 +30,15 @@
       lire(db.from('formations_enligne').select('id,titre,emoji,prix_fcfa')),
       lire(db.from('soumissions_exercices').select('id,statut,date_soumission').limit(2000)),
       lire(db.from('modules_cours').select('id,formation_id').limit(5000)),
-      lire(adminTable('devis_accompagnement').select('id,service,statut,created_at').order('created_at', { ascending: false }).limit(1000)),
       (typeof adminApi === 'function' ? adminApi('lister_comptes', {}).then(function (r) { return (r && r.data) || []; }).catch(function () { return []; }) : Promise.resolve([]))
     ]);
-    return { insc: res[0], acces: res[1], certs: res[2], quiz: res[3], prog: res[4], formations: res[5], soums: res[6], modules: res[7], devis: res[8], comptes: res[9], le: new Date() };
+    var compteTest = function (m) { return /MAMANI/i.test(m || ''); };   // compte apprenant de test, exclu des chiffres
+    res[1] = res[1].filter(function (a) { return !compteTest(a.matricule); });
+    res[2] = res[2].filter(function (c) { return !compteTest(c.matricule); });
+    res[3] = res[3].filter(function (q) { return !compteTest(q.matricule); });
+    res[4] = res[4].filter(function (r) { return !compteTest(r.matricule); });
+    var devis = res[0].filter(function (i) { return i.type_inscription === 'accompagnement'; }).map(function (i) { return { id: i.id, service: i.filiere, statut: i.statut, created_at: i.created_at }; });
+    return { devis: devis, insc: res[0], acces: res[1], certs: res[2], quiz: res[3], prog: res[4], formations: res[5], soums: res[6], modules: res[7], comptes: res[8], le: new Date() };
   }
 
   function carte(ico, lbl, val, sub, coul) {
@@ -122,7 +127,7 @@
       if (fini) termines++; else if (dem) enCours++; else { jamais++; aRelancer.push(a); }
     });
     var cMap = {}; d.comptes.forEach(function (c) { cMap[c.matricule] = c; });
-    var relance = aRelancer.filter(function (a) { return !/MAMANI/i.test(a.matricule || ''); })
+    var relance = aRelancer
       .sort(function (a, b) { return new Date(a.created_at || 0) - new Date(b.created_at || 0); });
     var exoAttente = d.soums.filter(function (x) { return x.statut === 'en_attente'; });
     var exoPlusVieux = exoAttente.reduce(function (m, x) { var t = new Date(x.date_soumission || 0); return (!m || t < m) ? t : m; }, null);
@@ -225,5 +230,128 @@
     el.innerHTML = '<div style="text-align:center;padding:50px;color:var(--w3)">⏳ Calcul des statistiques…</div>';
     try { _cache = await charger(); rendre(); }
     catch (err) { el.innerHTML = '<div style="padding:30px;color:#ffab91">Les statistiques n’ont pas pu être chargées : ' + e(err && err.message) + '</div>'; }
+  };
+
+  // ════════════════════════════════════════════════════════════
+  //  ACCUEIL DU CENTRE DE CONTRÔLE : les actions du jour et les chiffres justes
+  // ════════════════════════════════════════════════════════════
+  window.ouvrirDemandes = function (type, statut) {
+    goto('page-adm-inscriptions');
+    var essai = 0;
+    (function poser() {
+      var t = document.getElementById('insc-filter-type'), st = document.getElementById('insc-filter-statut');
+      if (!t || !st) { if (essai++ < 20) setTimeout(poser, 150); return; }
+      t.value = type || ''; st.value = statut || '';
+      if (typeof loadInscriptions === 'function') loadInscriptions();
+    })();
+  };
+  window.ouvrirRelances = function () {
+    _periode = 0; goto('page-adm-stats');
+    setTimeout(function () { var b = [].slice.call(document.querySelectorAll('#page-adm-stats .cs-box-t')).filter(function (x) { return /relancer/.test(x.textContent); })[0]; if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 900);
+  };
+
+  function badge(id, n) { var b = document.getElementById(id); if (b) { b.textContent = n; b.style.display = n > 0 ? '' : 'none'; } }
+
+  function rendreAccueil() {
+    var el = document.getElementById('page-dashboard'); if (!el || !_cache) return;
+    var d = _cache, now = new Date();
+    var debutMois = new Date(now.getFullYear(), now.getMonth(), 1);
+    var il30 = new Date(Date.now() - 30 * 86400000);
+    var enl = d.insc.filter(estEnLigne);
+    var aActiver = enl.filter(function (i) { return i.statut === 'nouveau' || i.statut === 'en_attente'; });
+    var autresNouv = d.insc.filter(function (i) { return !estEnLigne(i) && i.type_inscription !== 'accompagnement' && i.statut === 'nouveau'; });
+    var accNouv = d.insc.filter(function (i) { return i.type_inscription === 'accompagnement' && (i.statut === 'nouveau' || i.statut === 'en_cours'); });
+    var exo = d.soums.filter(function (x) { return x.statut === 'en_attente'; });
+    var fMod = {}; d.modules.forEach(function (m) { fMod[m.id] = m.formation_id; });
+    var commence = {};
+    d.prog.forEach(function (r) { commence[r.matricule + '|' + r.formation_id] = 1; });
+    d.quiz.forEach(function (q) { var f = fMod[q.module_id]; if (f != null) commence[q.matricule + '|' + f] = 1; });
+    var certSet = {}; d.certs.forEach(function (c) { if (c.valide !== false) certSet[c.matricule + '|' + c.formation_id] = 1; });
+    var relance = d.acces.filter(function (a) { var k = a.matricule + '|' + a.formation_id; return a.actif !== false && !commence[k] && !certSet[k]; });
+    var vus = {}, doublons = 0;
+    enl.forEach(function (i) { var k = (i.telephone || '').replace(/\D/g, '').slice(-8) + '|' + (i.filiere || ''); if (k.length > 9) vus[k] = (vus[k] || 0) + 1; });
+    Object.keys(vus).forEach(function (k) { if (vus[k] > 1) doublons++; });
+
+    var revMois = enl.filter(function (i) { return i.statut === 'traite' && new Date(i.created_at) >= debutMois; }).reduce(function (s, i) { return s + (prixInscription(i) || 0); }, 0);
+    var insc30 = enl.filter(function (i) { return new Date(i.created_at) >= il30; }).length;
+    var certMois = d.certs.filter(function (c) { return c.valide !== false && new Date(c.date_emission) >= debutMois; }).length;
+    var actifs30 = {};
+    d.prog.forEach(function (r) { if (new Date(r.date_completion || r.created_at) >= il30) actifs30[r.matricule] = 1; });
+    d.quiz.forEach(function (q) { if (new Date(q.created_at) >= il30) actifs30[q.matricule] = 1; });
+
+    badge('inscBadge', aActiver.length + autresNouv.length + accNouv.length);
+    badge('exercBadge', exo.length);
+    badge('enligneBadge', aActiver.length);
+
+    function action(ico, n, titre, aide, onclick, coul) {
+      var vide = !n;
+      return '<button class="ca-act' + (vide ? ' ca-ok' : '') + '" onclick="' + onclick + '" style="--c:' + coul + '"><span class="ca-ico">' + ico + '</span><span class="ca-n">' + (vide ? '✓' : n) + '</span><span class="ca-t">' + titre + '</span><span class="ca-a">' + (vide ? 'Rien à faire' : aide) + '</span></button>';
+    }
+    var h = now.getHours();
+    var salut = h < 12 ? 'Bonjour' : (h < 18 ? 'Bon après-midi' : 'Bonsoir');
+    var dern = d.insc.slice(0, 8);
+    var typeL = { enligne: '💻 En ligne', diplomante: '🎓 Diplômante', courte: '📜 Courte', accompagnement: '🤝 Accompagnement', presentiel: '🏫 Présentiel' };
+    var statL = { nouveau: '🔴 Nouveau', en_attente: '🟠 En attente de paiement', en_cours: '🟡 En cours', traite: '🟢 Traité', annule: '⚫ Annulé' };
+
+    el.innerHTML =
+      '<div class="ca-head"><div><div class="ca-title">' + salut + ' 👋</div><div class="ca-sub">' + now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · voici ce qui demande votre attention</div></div>' +
+      '<button class="cs-per" onclick="loadAdmAccueil(true)">🔄 Actualiser</button></div>' +
+
+      '<div class="ca-acts">' +
+        action('🔑', aActiver.length, 'Inscriptions en ligne à activer', 'Vérifier le paiement puis activer', "ouvrirDemandes('enligne','')", '#c9a84c') +
+        action('📝', exo.length, 'Exercices à corriger', 'Les apprenants attendent votre retour', "goto('page-adm-exercices')", '#64b5f6') +
+        action('📥', autresNouv.length, 'Nouvelles demandes (diplômantes, courtes)', 'À rappeler', "ouvrirDemandes('','nouveau')", '#ef9a9a') +
+        action('🤝', accNouv.length, 'Demandes d’accompagnement', 'Visite, plan d’affaires, financement', "ouvrirDemandes('accompagnement','')", '#81c784') +
+        action('💤', relance.length, 'Apprenants à relancer', 'Accès actif, formation pas commencée', 'ouvrirRelances()', '#ffb74d') +
+        action('⚠️', doublons, 'Doublons possibles', 'Même téléphone, même formation', "ouvrirDemandes('enligne','')", '#ce93d8') +
+      '</div>' +
+
+      '<div class="cs-sec">📈 En bref</div>' +
+      '<div class="cs-kpis">' +
+        carte('💰', 'Revenus validés ce mois', n(revMois) + ' F', 'inscriptions en ligne activées', 'var(--or)') +
+        carte('📥', 'Inscriptions en ligne (30 j)', n(insc30), '', '#64b5f6') +
+        carte('🟢', 'Apprenants actifs (30 j)', n(Object.keys(actifs30).length), 'ont travaillé un module', '#81c784') +
+        carte('🏅', 'Certificats ce mois', n(certMois), '', '#ffd54f') +
+      '</div>' +
+      '<div style="text-align:right;margin:-4px 0 6px"><a href="#" onclick="goto(\'page-adm-stats\');return false" style="color:var(--or);font-size:13px;font-weight:700;text-decoration:none">Toutes les statistiques →</a></div>' +
+
+      '<div class="cs-grid2">' +
+        '<div class="cs-box"><div class="cs-box-t">Dernières demandes</div>' +
+          (dern.length ? dern.map(function (i) {
+            return '<div class="ca-dem" onclick="ouvrirDemandes(\'' + e(i.type_inscription || '') + '\',\'\')"><div><b>' + e((i.prenom || '') + ' ' + (i.nom || '')) + '</b><br><small>' + e(typeL[i.type_inscription] || i.type_inscription || '') + ' · ' + e(i.filiere || '') + '</small></div><div class="ca-dem-r"><small>' + e(statL[i.statut] || i.statut || '') + '</small><br><small>' + (i.created_at ? new Date(i.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '') + '</small></div></div>';
+          }).join('') : '<div class="cs-vide">Aucune demande.</div>') +
+          '<div style="margin-top:10px"><a href="#" onclick="goto(\'page-adm-inscriptions\');return false" style="color:var(--or);font-size:13px;font-weight:700;text-decoration:none">Toutes les demandes →</a></div></div>' +
+        '<div class="cs-box"><div class="cs-box-t">Actions rapides</div><div class="ca-rapides">' +
+          '<button onclick="ouvrirNouvelApprenant()">➕ Nouvel apprenant en ligne</button>' +
+          '<button onclick="goto(\'page-adm-certificats\')">🏅 Certificats</button>' +
+          '<button onclick="goto(\'page-adm-galerie\')">🖼️ Ajouter une photo ou une vidéo</button>' +
+          '<button onclick="goto(\'page-adm-docs\')">📚 Ajouter un document</button>' +
+          '<button onclick="ouvrirOutil(\'infos.html#admin\')">📢 Publier une actualité ↗</button>' +
+          '<button onclick="goto(\'page-adm-rapport\')">📋 Rapport de la semaine</button>' +
+          '<button onclick="window.open(\'formations-en-ligne.html\',\'_blank\',\'noopener\')">🎓 Voir le catalogue ↗</button>' +
+          '<button onclick="window.open(\'https://analytics.google.com/analytics/web/#/p566564495/realtime/overview\',\'_blank\',\'noopener\')">🟢 Visiteurs en ce moment ↗</button>' +
+        '</div></div>' +
+      '</div>';
+  }
+
+  var CSS_ACC = '.ca-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:18px}.ca-title{font-family:"Playfair Display",serif;font-size:26px;font-weight:700;color:var(--w)}.ca-sub{font-size:13px;color:var(--w3);margin-top:3px}' +
+    '.ca-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}' +
+    '.ca-act{position:relative;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-left:4px solid var(--c);border-radius:14px;padding:16px 16px 14px 18px;cursor:pointer;font-family:inherit;color:var(--w);display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i n" "t t" "a a";gap:2px 10px;transition:transform .15s,background .15s}' +
+    '.ca-act:hover{transform:translateY(-2px);background:rgba(255,255,255,.08)}.ca-ico{grid-area:i;font-size:22px}.ca-n{grid-area:n;font-size:26px;font-weight:800;color:var(--c);line-height:1}.ca-t{grid-area:t;font-size:13.5px;font-weight:700;margin-top:6px}.ca-a{grid-area:a;font-size:11.5px;color:var(--w3)}' +
+    '.ca-ok{opacity:.55;border-left-color:rgba(129,199,132,.6)}.ca-ok .ca-n{color:#81c784}' +
+    '.ca-dem{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer;font-size:13px;color:var(--w2)}.ca-dem small{color:var(--w3);font-size:11.5px}.ca-dem-r{text-align:right;flex-shrink:0}' +
+    '.ca-rapides{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ca-rapides button{text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:11px 12px;font:600 12.5px inherit;font-family:inherit;color:var(--w2);cursor:pointer}.ca-rapides button:hover{border-color:var(--or);color:var(--w)}' +
+    '@media (max-width:900px){.ca-acts{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:520px){.ca-rapides{grid-template-columns:1fr}}';
+
+  window.loadAdmAccueil = async function (forcer) {
+    if (typeof setTitle === 'function') setTitle('Centre de contrôle', 'Administration EPPRIDAD');
+    if (typeof showPage === 'function') showPage('page-dashboard');
+    var el = document.getElementById('page-dashboard'); if (!el) return;
+    if (!document.getElementById('cs-css')) { var s1 = document.createElement('style'); s1.id = 'cs-css'; s1.textContent = CSS; document.head.appendChild(s1); }
+    if (!document.getElementById('ca-css')) { var s2 = document.createElement('style'); s2.id = 'ca-css'; s2.textContent = CSS_ACC; document.head.appendChild(s2); }
+    if (_cache && !forcer) { rendreAccueil(); return; }
+    el.innerHTML = '<div style="text-align:center;padding:50px;color:var(--w3)">⏳ Chargement du centre de contrôle…</div>';
+    try { _cache = await charger(); rendreAccueil(); }
+    catch (err) { el.innerHTML = '<div style="padding:30px;color:#ffab91">Le tableau de bord n’a pas pu être chargé : ' + e(err && err.message) + ' <a href="#" onclick="loadAdmAccueil(true);return false" style="color:var(--or)">Réessayer</a></div>'; }
   };
 })();

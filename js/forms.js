@@ -138,6 +138,15 @@ document.addEventListener('DOMContentLoaded', () => {
         superficie:d.superficie||null, delai:d.delai||null,
         projet:d.projet||d.message||'Non précisé', statut:'nouveau', lu:false },
       'Demande d\'Accompagnement Technique', d);
+    // Copie dans les demandes du centre de contrôle (type « accompagnement »), lisible par la Direction.
+    try{
+      if (typeof sb !== 'undefined' && sb.insert) await sb.insert('inscriptions', {
+        prenom:d.prenom||'', nom:d.nom||'', telephone:d.telephone||'', email:d.email||null,
+        filiere:d.service||'Accompagnement technique', type_inscription:'accompagnement', statut:'nouveau', lu:false,
+        reference:'ACC-'+Date.now().toString(36).toUpperCase(), ville:d.localite||null,
+        message:[d.projet?('Projet : '+d.projet):'', d.superficie?('Superficie : '+d.superficie):'', d.delai?('Délai : '+d.delai):''].filter(Boolean).join(' · ')||null
+      });
+    }catch(_){}
     fAcc.reset();
   });
 

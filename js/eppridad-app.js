@@ -321,22 +321,25 @@ var NAV_ENL = [
   {id:'docs',ico:'📚',label:'Documents'},
 ];
 var NAV_ADM = [
-  {id:'dashboard',              ico:'📊', label:'Vue d\'ensemble'},
-  {id:'page-adm-stats',         ico:'📈', label:'Statistiques'},
-  {id:'page-adm-inscriptions',  ico:'📥', label:'Demandes & Inscriptions', badge:'inscBadge'},
-  {id:'page-adm-enligne',       ico:'🌐', label:'Apprenants en ligne',      badge:'enligneBadge'},
-  {id:'page-adm-comptes',       ico:'🎓', label:'Étudiants diplômants'},
+  {sec:'Pilotage'},
+  {id:'dashboard',              ico:'🏠', label:'Accueil',                  court:'Accueil', mobile:1},
+  {id:'page-adm-stats',         ico:'📈', label:'Statistiques & revenus',   court:'Stats',   mobile:5},
   {id:'page-adm-rapport',       ico:'📋', label:'Rapport hebdomadaire'},
+  {sec:'Gestion'},
+  {id:'page-adm-inscriptions',  ico:'📥', label:'Demandes & inscriptions',  court:'Demandes', badge:'inscBadge', mobile:2},
+  {id:'page-adm-enligne',       ico:'🌐', label:'Apprenants en ligne',      court:'En ligne', badge:'enligneBadge', mobile:3},
+  {id:'page-adm-exercices',     ico:'📝', label:'Exercices à corriger',     court:'Exercices', badge:'exercBadge', mobile:4},
   {id:'page-adm-certificats',   ico:'🏅', label:'Certificats'},
-  {id:'page-adm-exercices',     ico:'📝', label:'Exercices soumis',         badge:'exercBadge'},
-  {id:'page-adm-finances',      ico:'💰', label:'Finances'},
-  {id:'page-adm-formations',    ico:'💻', label:'Gestion formations'},
+  {id:'page-adm-comptes',       ico:'🎓', label:'Étudiants diplômants'},
+  {sec:'Contenu du site'},
+  {id:'page-adm-formations',    ico:'💻', label:'Catalogue des formations'},
   {id:'page-adm-docs',          ico:'📚', label:'Bibliothèque'},
-  {id:'page-adm-galerie',       ico:'🖼️', label:'Galerie & Vidéos'},
+  {id:'page-adm-galerie',       ico:'🖼️', label:'Galerie & vidéos'},
+  {id:'ext-infos',              ico:'📢', label:'Actualités du site ↗', href:'infos.html#admin'},
   // Outils de la Direction : ils s'ouvrent dans un NOUVEL onglet (chacun demande sa propre connexion) ; ce centre de contrôle reste ouvert.
+  {sec:'Outils (nouvel onglet)'},
   {id:'ext-suivi-courtes',      ico:'📜', label:'Suivi formations courtes ↗', href:'suivi-courtes.html'},
   {id:'ext-admin-eleves',       ico:'🎓', label:'Espace élèves (administration) ↗', href:'admin-eleves.html'},
-  {id:'ext-infos',              ico:'📢', label:'Publier une actualité (Infos) ↗', href:'infos.html#admin'},
 ];
 
 function buildSidebar(){
@@ -347,7 +350,7 @@ function buildSidebar(){
   document.getElementById('sb-av').textContent = prenom[0].toUpperCase();
   document.getElementById('sb-name').textContent = _s.nom||_s.matricule;
   document.getElementById('sb-role').textContent = {admin:'Administrateur',enligne:'Apprenant en ligne',etudiant:'Étudiant diplômant'}[_s.role]||_s.role;
-  sbEl.innerHTML = nav.map(n=> n.href ? `
+  sbEl.innerHTML = nav.map(n=> n.sec ? `<div class="sb-sec">${n.sec}</div>` : n.href ? `
     <div class="sb-item" id="nav-${n.id}" onclick="ouvrirOutil('${safeStr(n.href)}')">
       <span class="sb-item-ico">${n.ico}</span>
       <span>${n.label}</span>
@@ -359,7 +362,8 @@ function buildSidebar(){
     </div>`).join('');
   // Mobile nav
   const mn = document.getElementById('mobile-nav');
-  mn.innerHTML = `<div class="mnav-items">${nav.slice(0,5).map(n=>`
+  const navMob = nav.some(n=>n.mobile) ? nav.filter(n=>n.mobile).sort((a,b)=>a.mobile-b.mobile) : nav.filter(n=>!n.sec&&!n.href).slice(0,5);
+  mn.innerHTML = `<div class="mnav-items">${navMob.map(n=>`
     <button class="mnav-item" id="mnav-${n.id}" onclick="goto('${n.id}')">
       <span class="mnav-icon">${n.ico}</span>
       <span class="mnav-label">${n.court||n.label.split(' ')[0]}</span>
@@ -391,7 +395,7 @@ function goto(id){
     'page-adm-comptes'       : () => loadAdmComptes(),
     'page-adm-formations'    : () => loadAdmFormations(),
     'page-adm-exercices'     : () => loadAdmExercices(),
-    'page-adm-finances'      : () => loadAdmFinances(),
+    'page-adm-finances'      : () => goto('page-adm-stats'),   // ancienne page vide : les revenus sont dans Statistiques
     'page-adm-docs'          : () => loadAdmDocs(),
     'page-adm-galerie'       : () => loadAdmGalerie(),
     'page-adm-rapport'       : () => loadAdmRapport(),
@@ -716,6 +720,8 @@ function buildWelcomeEtud(){
 }
 
 async function loadAdmDashboard(){
+  // Nouvel accueil (js/centre-stats.js) : actions du jour et chiffres justes, sans l'ancien tableau de bord.
+  if(typeof loadAdmAccueil==='function') return loadAdmAccueil();
   setTitle('Centre de contrôle','Administration EPPRIDAD');
   showPage('page-dashboard');
   const el = document.getElementById('page-dashboard');
@@ -1852,10 +1858,10 @@ async function loadAdmInscriptions(){
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
       <select id="insc-filter-type" onchange="loadInscriptions&&loadInscriptions()" style="background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:8px;padding:7px 12px;font-size:13px;color:var(--w);font-family:inherit;outline:none">
-        <option value="">Tous les types</option><option value="diplomante">🎓 Diplômante</option><option value="courte">📜 Courte</option><option value="enligne">💻 En ligne</option>
+        <option value="">Tous les types</option><option value="diplomante">🎓 Diplômante</option><option value="courte">📜 Courte</option><option value="enligne">💻 En ligne</option><option value="accompagnement">🤝 Accompagnement</option>
       </select>
       <select id="insc-filter-statut" onchange="loadInscriptions&&loadInscriptions()" style="background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:8px;padding:7px 12px;font-size:13px;color:var(--w);font-family:inherit;outline:none">
-        <option value="">Tous statuts</option><option value="nouveau">🔴 Nouveau</option><option value="en_cours">🟡 En cours</option><option value="traite">🟢 Traité</option><option value="annule">⚫ Annulé</option>
+        <option value="">Tous statuts</option><option value="nouveau">🔴 Nouveau</option><option value="en_attente">⏳ En attente de paiement</option><option value="en_cours">🟡 En cours</option><option value="traite">🟢 Traité</option><option value="annule">⚫ Annulé</option>
       </select>
       <div id="inscStatsBar" style="display:flex;gap:8px;flex-wrap:wrap"></div>
     </div>
@@ -2016,25 +2022,19 @@ async function impersonateStudent(matricule){
 }
 
 async function loadAdmFormations(){
-  setTitle('Formations en ligne','Administration'); showPage('page-adm-formations');
+  setTitle('Catalogue des formations','Contenu du site'); showPage('page-adm-formations');
   const el = document.getElementById('page-adm-formations');
   el.innerHTML=`
-    <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--w);margin-bottom:4px">🎓 Formations & Accès apprenants</div>
-    <div style="font-size:13px;color:var(--w3);margin-bottom:20px">Gérez les accès et prévisualisez les formations comme un apprenant</div>
+    <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--w);margin-bottom:4px">💻 Catalogue des formations</div>
+    <div style="font-size:13px;color:var(--w3);margin-bottom:20px">Publiez, dépubliez, prévisualisez comme un apprenant et gérez les modules et PDF. Les accès des apprenants se gèrent dans « Apprenants en ligne ».</div>
     <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap">
       <button onclick="loadAdmFormations()" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:8px 14px;font-size:13px;font-weight:700;color:var(--w2);cursor:pointer;font-family:inherit">🔄 Actualiser</button>
     </div>
 
-    <div style="font-size:13px;font-weight:800;color:var(--or);text-transform:uppercase;letter-spacing:.8px;margin-bottom:12px">👥 Accès apprenants actifs</div>
-    <div id="acesList" style="color:var(--w3);text-align:center;padding:16px">Chargement…</div>
-
-    <div style="font-size:13px;font-weight:800;color:var(--or);text-transform:uppercase;letter-spacing:.8px;margin-top:28px;margin-bottom:16px">📚 Catalogue des formations</div>
+    <div style="font-size:13px;font-weight:800;color:var(--or);text-transform:uppercase;letter-spacing:.8px;margin-bottom:16px">📚 Les formations</div>
     <div id="formationsCatalogList">
       <div style="text-align:center;padding:24px;color:var(--w3)">Chargement…</div>
     </div>`;
-
-  // Charger accès
-  if(typeof loadAcesList==='function') await loadAcesList();
 
   // Charger catalogue avec bouton Prévisualiser
   try{
@@ -2201,8 +2201,8 @@ async function loadAdmExercices(){
     const {data:modules} = await db2.from('modules_cours').select('id,titre,ordre,pdf_url,video_url');
     // L'énoncé de chaque exercice, pour l'afficher directement dans la fenêtre de correction
     // (évite d'avoir à aller rouvrir le module pour voir la question posée à l'apprenant).
-    const {data:exercices} = await db2.from('exercices_modules').select('module_id,titre,situation,contenu_html').order('ordre');
     const comptes = await adminApi('lister_comptes', {}).then(r=>r.data).catch(()=>[]);
+    const exercices = [];
 
     const fMap={}; (formations||[]).forEach(f=>fMap[f.id]=f);
     const mMap={}; (modules||[]).forEach(m=>mMap[m.id]=m);
@@ -2210,6 +2210,10 @@ async function loadAdmExercices(){
     const cMap={}; (comptes||[]).forEach(c=>cMap[c.matricule]=c);
 
     window._exoData = {soums:soums||[], fMap, mMap, eMap, cMap, STATUTS, REPONSES_RAPIDES};
+    // Les énoncés (longs) arrivent en arrière-plan : la liste s'affiche sans les attendre.
+    db2.from('exercices_modules').select('module_id,titre,situation,contenu_html').order('ordre').then(r=>{
+      ((r&&r.data)||[]).forEach(x=>{ if(!eMap[x.module_id]) eMap[x.module_id]=x; });
+    }).catch(()=>{});
 
     // Stats
     const stats = {};
@@ -2560,17 +2564,7 @@ async function envoyerViaWhatsApp(matricule, nomComplet){
   window.open(`https://wa.me/${normaliserTel(telApprenant)}?text=${msg}`, '_blank');
 }
 
-async function loadAdmFinances(){
-  setTitle('Finances','Administration'); showPage('page-adm-finances');
-  document.getElementById('page-adm-finances').innerHTML=`
-    <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--w);margin-bottom:4px">💰 Finances</div>
-    <div style="font-size:13px;color:var(--w3);margin-bottom:24px">Suivi des paiements et revenus EPPRIDAD</div>
-    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:32px;text-align:center">
-      <div style="font-size:48px;margin-bottom:16px">🚧</div>
-      <div style="font-size:18px;font-weight:700;color:var(--w);margin-bottom:8px">Module en développement</div>
-      <div style="font-size:14px;color:var(--w3)">Les statistiques financières détaillées arrivent prochainement.</div>
-    </div>`;
-}
+async function loadAdmFinances(){ goto('page-adm-stats'); }
 
 function fermerModalExo(){
   const m = document.getElementById('exo-modal');
@@ -2580,11 +2574,92 @@ function fermerModalExo(){
 
 
 async function loadAdmDocs(){
-  setTitle('Bibliothèque','Administration'); showPage('page-adm-docs');
-  document.getElementById('page-adm-docs').innerHTML=`
-    <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--w);margin-bottom:16px">📚 Bibliothèque</div>
-    <div id="adminLibList" style="color:var(--w3);text-align:center;padding:20px">Chargement…</div>`;
-  if(typeof loadAdminLibrary_admin==='function') await loadAdminLibrary_admin();
+  setTitle('Bibliothèque','Contenu du site'); showPage('page-adm-docs');
+  const el = document.getElementById('page-adm-docs');
+  const champ = 'background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:10px 12px;font-size:13px;color:var(--w);font-family:inherit;outline:none;width:100%;box-sizing:border-box';
+  el.innerHTML = `
+    <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--w);margin-bottom:4px">📚 Bibliothèque</div>
+    <div style="font-size:13px;color:var(--w3);margin-bottom:18px">Documents mis à disposition dans l'espace des élèves et des apprenants (cours, fiches techniques, guides).</div>
+    <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px;margin-bottom:22px">
+      <div style="font-weight:700;color:var(--or);margin-bottom:12px">➕ Ajouter un document</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <input id="bibTitre" placeholder="Titre du document *" style="${champ}">
+        <select id="bibPublic" style="${champ}">
+          <option value="etudiant">🎓 Élèves diplômants</option>
+          <option value="enligne">💻 Apprenants en ligne</option>
+          <option value="gratuit">🌍 Tout le monde (public)</option>
+        </select>
+        <input id="bibFiliere" placeholder="Filière ou formation (optionnel)" style="${champ}">
+        <input id="bibDesc" placeholder="Description courte (optionnel)" style="${champ}">
+        <input id="bibFichier" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png" style="${champ}">
+        <input id="bibUrl" placeholder="…ou collez un lien (Google Drive, YouTube, site)" style="${champ}">
+      </div>
+      <button onclick="ajouterDocBibliotheque()" style="margin-top:12px;background:linear-gradient(135deg,var(--v3),var(--v4));color:var(--or);border:1px solid rgba(201,168,76,.3);border-radius:10px;padding:11px 18px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit">📤 Publier le document</button>
+      <div id="bibMsg" style="font-size:13px;margin-top:10px;display:none"></div>
+    </div>
+    <div id="bibListe" style="color:var(--w3)">Chargement…</div>`;
+  await rafraichirBibliotheque();
+}
+
+async function rafraichirBibliotheque(){
+  const liste = document.getElementById('bibListe'); if(!liste) return;
+  const pub = {gratuit:'🌍 Public', etudiant:'🎓 Élèves', enligne:'💻 En ligne', premium:'⭐ Communauté'};
+  try{
+    const { data, error } = await getDBv30().from('cours_documents').select('*').order('created_at',{ascending:false}).limit(300);
+    if(error) throw error;
+    const docs = data||[];
+    liste.innerHTML = docs.length ? `<div style="font-size:12px;color:var(--w3);margin-bottom:8px">${docs.length} document${docs.length>1?'s':''}</div>` + docs.map(d=>`
+      <div style="display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:12px 14px;margin-bottom:8px">
+        <div style="font-size:24px">📄</div>
+        <div style="flex:1;min-width:0">
+          <div style="font-weight:700;color:var(--w);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escH(d.titre||'Sans titre')}</div>
+          <div style="font-size:11.5px;color:var(--w3)">${pub[d.categorie]||escH(d.categorie||'—')}${d.filiere?' · '+escH(d.filiere):''} · ⬇ ${d.telechargements||0} · ${d.publie===false?'⏸ Masqué':'✅ Visible'}</div>
+        </div>
+        ${d.fichier_url?`<a href="${escH(d.fichier_url)}" target="_blank" rel="noopener" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:7px 10px;color:var(--w2);font-size:12px;text-decoration:none">👁 Ouvrir</a>`:''}
+        <button onclick="basculerDocBibliotheque('${safeStr(d.id)}',${d.publie===false?'true':'false'})" style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:7px 10px;color:var(--w2);font-size:12px;cursor:pointer;font-family:inherit">${d.publie===false?'▶ Afficher':'⏸ Masquer'}</button>
+        <button onclick="supprimerDocBibliotheque('${safeStr(d.id)}')" style="background:rgba(229,57,53,.12);border:1px solid rgba(229,57,53,.25);border-radius:8px;padding:7px 10px;color:#ef9a9a;font-size:12px;cursor:pointer;font-family:inherit">🗑</button>
+      </div>`).join('') : '<div style="padding:16px;color:var(--w3)">Aucun document pour le moment. Ajoutez le premier avec le formulaire ci-dessus.</div>';
+  }catch(e){ liste.innerHTML = `<div style="color:#ef9a9a">Erreur : ${escH(e.message)}</div>`; }
+}
+
+async function ajouterDocBibliotheque(){
+  const msg = document.getElementById('bibMsg');
+  const dire = (t,c)=>{ msg.textContent=t; msg.style.color=c||'var(--w2)'; msg.style.display='block'; };
+  const titre = document.getElementById('bibTitre').value.trim();
+  const fichier = document.getElementById('bibFichier').files[0];
+  let url = document.getElementById('bibUrl').value.trim();
+  if(!titre) return dire('❌ Le titre est requis.','#ef9a9a');
+  if(!fichier && !url) return dire('❌ Choisissez un fichier ou collez un lien.','#ef9a9a');
+  try{
+    let type = 'lien';
+    if(fichier){
+      if(fichier.size > 25*1024*1024) return dire('❌ Fichier trop lourd (25 Mo au maximum).','#ef9a9a');
+      dire('⏳ Envoi du fichier…');
+      const ext = (fichier.name.split('.').pop()||'pdf').toLowerCase();
+      url = await sbUpload('media', 'bibliotheque/'+Date.now()+'_'+Math.random().toString(36).slice(2,7)+'.'+ext, fichier);
+      type = ext;
+    }
+    dire('⏳ Enregistrement…');
+    const { error } = await adminContenu('cours_documents').insert({
+      titre, description: document.getElementById('bibDesc').value.trim()||null, fichier_url:url, type_fichier:type,
+      categorie: document.getElementById('bibPublic').value, filiere: document.getElementById('bibFiliere').value.trim()||null,
+      niveau:null, publie:true, telechargements:0, uploaded_by:'Administration EPPRIDAD'
+    });
+    if(error) throw error;
+    ['bibTitre','bibDesc','bibFiliere','bibUrl'].forEach(id=>{ document.getElementById(id).value=''; });
+    document.getElementById('bibFichier').value='';
+    dire('✅ Document publié.','#81c784');
+    await rafraichirBibliotheque();
+  }catch(e){ dire('❌ '+e.message,'#ef9a9a'); }
+}
+async function basculerDocBibliotheque(id, publier){
+  try{ const { error } = await adminContenu('cours_documents').update({publie:!!publier}).eq('id',id); if(error) throw error; await rafraichirBibliotheque(); }
+  catch(e){ toast('❌ '+e.message, 5000); }
+}
+async function supprimerDocBibliotheque(id){
+  if(!confirm('Supprimer définitivement ce document de la bibliothèque ?')) return;
+  try{ const { error } = await adminContenu('cours_documents').delete().eq('id',id); if(error) throw error; await rafraichirBibliotheque(); }
+  catch(e){ toast('❌ '+e.message, 5000); }
 }
 
 async function buildAdmFormations(){
@@ -4192,7 +4267,6 @@ async function loadAdmEnLigne(){
       {ico:'✅',lbl:'Accès actifs',val:actifs.length,c:'#81c784'},
       {ico:'⛔',lbl:'Expirés',val:expires.length,c:'#ef9a9a'},
       {ico:'🏅',lbl:'Certificats',val:nbCerts,c:'#ffd54f'},
-      {ico:'💵',lbl:'CA noté',val:caTotal.toLocaleString('fr-FR')+' FCFA',c:'#ce93d8'},
     ].map(k=>`<div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px;text-align:center">
       <div style="font-size:22px;margin-bottom:4px">${k.ico}</div>
       <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:${k.c}">${k.val}</div>
@@ -4883,13 +4957,15 @@ function renderInscriptionCard(i){
       const safeHtml = s => escH(s);
 
       // Tables de correspondance — locales à la carte (chaque appel de renderInscriptionCard en a besoin)
-      const typeLabels = { diplomante:'🎓 Diplômante', courte:'📜 Courte', enligne:'💻 En ligne', presentiel:'🏫 Présentiel' };
-      const typeBg     = { diplomante:'#1e6b54', courte:'#7d5a00', enligne:'#1565c0', presentiel:'#5a2d82' };
-      const statBg     = { nouveau:'#c62828', en_cours:'#e65100', traite:'#2e7d32', annule:'#757575' };
-      const statLbl    = { nouveau:'Nouveau', en_cours:'En cours', traite:'Traité', annule:'Annulé' };
+      const typeLabels = { diplomante:'🎓 Diplômante', courte:'📜 Courte', enligne:'💻 En ligne', presentiel:'🏫 Présentiel', accompagnement:'🤝 Accompagnement' };
+      const typeBg     = { diplomante:'#1e6b54', courte:'#7d5a00', enligne:'#1565c0', presentiel:'#5a2d82', accompagnement:'#2e7d32' };
+      const statBg     = { nouveau:'#c62828', en_cours:'#e65100', en_attente:'#ef6c00', traite:'#2e7d32', annule:'#757575' };
+      const statLbl    = { nouveau:'Nouveau', en_cours:'En cours', en_attente:'En attente de paiement', traite:'Traité', annule:'Annulé' };
 
       const tel = normaliserTel(i.telephone);
-      const whatsappMsg = i.type_inscription==='enligne'
+      const whatsappMsg = i.type_inscription==='accompagnement'
+        ? `Bonjour ${safeHtml(i.prenom)||''}, l'EPPRIDAD a bien reçu votre demande d'accompagnement technique (${safeHtml(i.filiere)||'offre à préciser'}). Nous vous appelons pour fixer les détails : date, lieu et conditions.\n📞 +227 99 85 15 32`
+        : i.type_inscription==='enligne'
         ? `Bonjour ${safeHtml(i.prenom)||''}, votre demande d'accès EPPRIDAD a bien été reçue.\n\nNous allons activer votre espace d'apprentissage dans les 24h.\n\nEn attendant, n'hésitez pas à nous contacter : +227 99 85 15 32 🎓`
         : `Bonjour ${safeHtml(i.prenom)||''}, nous avons bien reçu votre dossier d'inscription EPPRIDAD (Réf: ${safeHtml(i.reference)||'—'}).\n\nNotre équipe vous contactera dans les 48h pour la suite de votre admission.\n📞 +227 99 85 15 32`;
 
