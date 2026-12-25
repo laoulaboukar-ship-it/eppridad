@@ -26,12 +26,14 @@
       lire(db.from('acces_formations').select('*').limit(5000)),
       lire(db.from('certificats').select('matricule,formation_id,date_emission,valide').limit(5000)),
       lire(db.from('resultats_quiz').select('matricule,module_id,reussi,created_at').limit(10000)),
+      lire(db.from('progression_apprenant').select('matricule,formation_id,module_id,complete,date_completion,created_at').limit(20000)),
       lire(db.from('formations_enligne').select('id,titre,emoji,prix_fcfa')),
+      lire(db.from('soumissions_exercices').select('id,statut,date_soumission').limit(2000)),
       lire(db.from('modules_cours').select('id,formation_id').limit(5000)),
       lire(adminTable('devis_accompagnement').select('id,service,statut,created_at').order('created_at', { ascending: false }).limit(1000)),
       (typeof adminApi === 'function' ? adminApi('lister_comptes', {}).then(function (r) { return (r && r.data) || []; }).catch(function () { return []; }) : Promise.resolve([]))
     ]);
-    return { insc: res[0], acces: res[1], certs: res[2], quiz: res[3], formations: res[4], modules: res[5], devis: res[6], comptes: res[7], le: new Date() };
+    return { insc: res[0], acces: res[1], certs: res[2], quiz: res[3], prog: res[4], formations: res[5], soums: res[6], modules: res[7], devis: res[8], comptes: res[9], le: new Date() };
   }
 
   function carte(ico, lbl, val, sub, coul) {
@@ -91,27 +93,39 @@
     var nbMod = {}; d.modules.forEach(function (m) { nbMod[m.formation_id] = (nbMod[m.formation_id] || 0) + 1; });
     var modForm = {}; d.modules.forEach(function (m) { modForm[m.id] = m.formation_id; });
     var accesActifs = d.acces.filter(function (a) { return a.actif !== false; });
-    var valides = {}; // matricule|formation -> Set(modules réussis)
+    var valides = {}; // matricule|formation -> modules validés (progression terminée ou quiz réussi)
+    var commence = {}; // matricule|formation -> a ouvert au moins un module
     var actifsP = {};
+    d.prog.forEach(function (r) {
+      var key = r.matricule + '|' + r.formation_id; commence[key] = 1;
+      if (dansP(r.date_completion || r.created_at)) actifsP[r.matricule] = 1;
+      if (r.complete) (valides[key] = valides[key] || {})[r.module_id] = 1;
+    });
     d.quiz.forEach(function (q) {
       if (dansP(q.created_at)) actifsP[q.matricule] = 1;
       if (q.reussi === false) return;
       var f = modForm[q.module_id]; if (f == null) return;
-      var key = q.matricule + '|' + f; (valides[key] = valides[key] || {})[q.module_id] = 1;
+      var key = q.matricule + '|' + f; commence[key] = 1; (valides[key] = valides[key] || {})[q.module_id] = 1;
     });
     var certSet = {}; d.certs.forEach(function (c) { if (c.valide !== false) certSet[c.matricule + '|' + c.formation_id] = 1; });
     var certsP = d.certs.filter(function (c) { return c.valide !== false && dansP(c.date_emission); }).length;
-    var parForm = {}, jamais = 0, enCours = 0, termines = 0;
+    var parForm = {}, jamais = 0, enCours = 0, termines = 0, aRelancer = [];
     accesActifs.forEach(function (a) {
       var key = a.matricule + '|' + a.formation_id;
       var nv = valides[key] ? Object.keys(valides[key]).length : 0;
       var tot = nbMod[a.formation_id] || 0;
       var fini = !!certSet[key];
       var pf = parForm[a.formation_id] = parForm[a.formation_id] || { acces: 0, demarre: 0, certif: 0, pct: 0 };
-      pf.acces++; if (nv > 0) pf.demarre++; if (fini) pf.certif++;
-      pf.pct += tot ? Math.min(1, nv / tot) : 0;
-      if (fini) termines++; else if (nv > 0) enCours++; else jamais++;
+      var dem = nv > 0 || !!commence[key] || fini;
+      pf.acces++; if (dem) pf.demarre++; if (fini) pf.certif++;
+      pf.pct += fini ? 1 : (tot ? Math.min(1, nv / tot) : 0);
+      if (fini) termines++; else if (dem) enCours++; else { jamais++; aRelancer.push(a); }
     });
+    var cMap = {}; d.comptes.forEach(function (c) { cMap[c.matricule] = c; });
+    var relance = aRelancer.filter(function (a) { return !/MAMANI/i.test(a.matricule || ''); })
+      .sort(function (a, b) { return new Date(a.created_at || 0) - new Date(b.created_at || 0); });
+    var exoAttente = d.soums.filter(function (x) { return x.statut === 'en_attente'; });
+    var exoPlusVieux = exoAttente.reduce(function (m, x) { var t = new Date(x.date_soumission || 0); return (!m || t < m) ? t : m; }, null);
     var lignesF = Object.keys(parForm).map(function (id) {
       var p = parForm[id], f = fMap[id] || {};
       return { t: (f.emoji ? f.emoji + ' ' : '') + (f.titre || ('Formation ' + id)), a: p.acces, dem: p.demarre, c: p.certif, moy: p.acces ? Math.round(p.pct / p.acces * 100) : 0 };
@@ -154,15 +168,25 @@
       '<div class="cs-sec">🎓 Suivi des formations</div>' +
       '<div class="cs-kpis">' +
         carte('🔑', 'Accès actifs', n(accesActifs.length), n(d.comptes.filter(function (c) { return c.role === 'enligne' && c.statut === 'actif'; }).length) + ' apprenants en ligne', '#64b5f6') +
-        carte('🟢', 'Apprenants actifs', n(Object.keys(actifsP).length), 'ont passé un quiz (' + lblP + ')', '#81c784') +
-        carte('📘', 'En cours', n(enCours), 'au moins un module validé', '#ffd54f') +
-        carte('💤', 'Pas encore commencé', n(jamais), 'aucun module validé : à relancer', '#ffb74d') +
+        carte('🟢', 'Apprenants actifs', n(Object.keys(actifsP).length), 'ont travaillé un module (' + lblP + ')', '#81c784') +
+        carte('📘', 'En cours', n(enCours), 'formation commencée, pas encore certifiée', '#ffd54f') +
+        carte('💤', 'Pas encore commencé', n(jamais), 'aucun module ouvert : à relancer', '#ffb74d') +
         carte('🏅', 'Certificats délivrés', n(certsP), n(termines) + ' au total · ' + tauxCertif + ' % des accès', 'var(--or)') +
       '</div>' +
+      (exoAttente.length ? '<div class="cs-note">📝 <b>' + exoAttente.length + ' exercice' + (exoAttente.length > 1 ? 's' : '') + ' en attente de correction</b>' + (exoPlusVieux ? ', le plus ancien depuis le ' + exoPlusVieux.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }) : '') + '. <a href="#" onclick="goto(\'page-adm-exercices\');return false" style="color:var(--or);font-weight:700">Corriger →</a></div>' : '') +
       '<div class="cs-box"><div class="cs-box-t">Progression par formation</div>' +
         (lignesF.length ? '<div class="cs-table-w"><table class="cs-table"><thead><tr><th>Formation</th><th>Accès</th><th>Ont commencé</th><th>Progression moyenne</th><th>Certifiés</th></tr></thead><tbody>' +
           lignesF.map(function (l) { return '<tr><td>' + e(l.t) + '</td><td>' + l.a + '</td><td>' + l.dem + '</td><td><div class="cs-mini"><div style="width:' + l.moy + '%"></div></div>' + l.moy + ' %</td><td>' + l.c + '</td></tr>'; }).join('') +
           '</tbody></table></div>' : '<div class="cs-vide">Aucun accès actif.</div>') + '</div>' +
+
+      '<div class="cs-box"><div class="cs-box-t">Apprenants à relancer <span>(accès actif, aucun module ouvert · ' + relance.length + ')</span></div>' +
+        (relance.length ? '<div class="cs-table-w"><table class="cs-table"><thead><tr><th>Apprenant</th><th>Formation</th><th>Accès depuis</th><th></th></tr></thead><tbody>' +
+          relance.slice(0, 60).map(function (a) {
+            var c = cMap[a.matricule] || {}, f = fMap[a.formation_id] || {};
+            var nom = c.nom_complet || a.matricule;
+            var msg = 'Bonjour ' + nom.split(' ')[0] + ', c’est l’EPPRIDAD. Votre formation « ' + (f.titre || '') + ' » vous attend dans votre espace : https://www.eppridad.com/espace-etudiant.html (matricule ' + a.matricule + '). Commencez par le module 1, il ne prend que quelques minutes. Besoin d’aide ? Répondez à ce message.';
+            return '<tr><td>' + e(nom) + '<br><small style="color:var(--w3)">' + e(a.matricule) + '</small></td><td>' + e((f.emoji ? f.emoji + ' ' : '') + (f.titre || '')) + '</td><td>' + (a.created_at ? new Date(a.created_at).toLocaleDateString('fr-FR') : '—') + '</td><td><button class="cs-per" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.dataset.m).then(function(){alert(\'Message de relance copié : collez-le dans WhatsApp.\')})" data-m="' + e(msg) + '">📋 Message</button></td></tr>';
+          }).join('') + '</tbody></table></div>' + (relance.length > 60 ? '<div class="cs-vide" style="margin-top:8px">… et ' + (relance.length - 60) + ' autres.</div>' : '') : '<div class="cs-vide">Tout le monde a commencé sa formation. 👏</div>') + '</div>' +
 
       '<div class="cs-sec">📊 Visites du site (Google Analytics)</div>' +
       '<div class="cs-box cs-ga"><p>Visiteurs, pays, pages vues, clics WhatsApp, fiches ouvertes, offre des Fêtes vue, origine des visites (Google, Facebook, TikTok, WhatsApp) : ces chiffres sont dans Google Analytics, avec le compte eppridad@gmail.com.</p>' +
