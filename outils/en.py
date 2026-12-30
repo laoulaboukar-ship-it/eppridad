@@ -13,7 +13,7 @@ WA = 'https://whatsapp.com/channel/0029VbE1NXLFi8xbQOucTt2X'
 
 ORG = {"@context": "https://schema.org", "@type": "EducationalOrganization", "@id": SITE + "/#ecole", "name": "EPPRIDAD",
        "alternateName": "École Polytechnique Privée pour le Développement Agricole Durable", "url": SITE + "/en/",
-       "logo": SITE + "/logo.png", "email": "eppridad@gmail.com", "telephone": "+227 99 85 15 32", "foundingDate": "2024",
+       "logo": SITE + "/logo.png", "email": "contact@eppridad.com", "telephone": "+227 99 85 15 32", "foundingDate": "2024",
        "address": {"@type": "PostalAddress", "streetAddress": "Rue des Chinois, Gaweye, Harobanda (Commune 5)", "addressLocality": "Niamey", "addressCountry": "NE"},
        "sameAs": [FB, TT, WA]}
 
@@ -95,7 +95,7 @@ def page(fichier, fr, titre, desc, h1, sous, corps, extra_ld=None):
 </main>
 <footer class="en-foot"><div class="en-foot-in">
   <div><b style="color:#d4af37;font-size:18px">EPPRIDAD</b><br>École Polytechnique Privée pour le Développement Agricole Durable<br>Rue des Chinois, Gaweye, Harobanda (Commune V), Niamey, Niger</div>
-  <div>📞 +227 99 85 15 32 (phone and WhatsApp)<br>✉️ <a href="mailto:eppridad@gmail.com">eppridad@gmail.com</a><br><a href="{FB}" target="_blank" rel="noopener">Facebook</a> · <a href="{TT}" target="_blank" rel="noopener">TikTok</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp channel</a></div>
+  <div>📞 +227 99 85 15 32 (phone and WhatsApp)<br>✉️ <a href="mailto:contact@eppridad.com">contact@eppridad.com</a><br><a href="{FB}" target="_blank" rel="noopener">Facebook</a> · <a href="{TT}" target="_blank" rel="noopener">TikTok</a> · <a href="{WA}" target="_blank" rel="noopener">WhatsApp channel</a></div>
   <div>{' · '.join(f'<a href="{f}">{t}</a>' for f, t in NAV)}<br><a href="../{fr}" hreflang="fr">Version française</a></div>
 </div></footer>
 </body>
@@ -214,18 +214,18 @@ PAGES.append(('partnerships.html', 'partenariats.html',
   <div class="section-tag">Contact</div>
   <h2 class="section-title">Let us discuss <span class="gold">your project</span></h2>
   <p class="en-p">Tell us about your organisation and your area of work: the school's management will reply and suggest a meeting. Institutional documents are provided on request when a joint project is being considered.</p>
-  <div class="en-btns" style="justify-content:center"><a class="btn btn-gold" href="mailto:eppridad@gmail.com?subject=Partnership%20with%20EPPRIDAD">✉️ Write to the management</a><a class="btn btn-outline-green" href="https://wa.me/22799851532" target="_blank" rel="noopener">💬 WhatsApp +227 99 85 15 32</a></div>
+  <div class="en-btns" style="justify-content:center"><a class="btn btn-gold" href="mailto:contact@eppridad.com?subject=Partnership%20with%20EPPRIDAD">✉️ Write to the management</a><a class="btn btn-outline-green" href="https://wa.me/22799851532" target="_blank" rel="noopener">💬 WhatsApp +227 99 85 15 32</a></div>
 </div></section>'''))
 
 PAGES.append(('contact.html', 'contact.html',
   'Contact EPPRIDAD — agricultural school in Gaweye, Niamey (Niger)',
-  'Call or message EPPRIDAD on WhatsApp at +227 99 85 15 32, write to eppridad@gmail.com or visit us at Rue des Chinois, Gaweye, Niamey, Niger.',
+  'Call or message EPPRIDAD on WhatsApp at +227 99 85 15 32, write to contact@eppridad.com or visit us at Rue des Chinois, Gaweye, Niamey, Niger.',
   '<span class="gold">Contact</span> us',
   'Phone, WhatsApp, email and address of the school.',
   f'''<section style="background:var(--white)"><div class="en-wrap">
   <div class="en-grid">
     <div class="en-card"><div class="ic">📞</div><h3>Phone and WhatsApp</h3><p><a href="https://wa.me/22799851532" target="_blank" rel="noopener">+227 99 85 15 32</a><br>Monday to Saturday.</p></div>
-    <div class="en-card"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:eppridad@gmail.com">eppridad@gmail.com</a></p></div>
+    <div class="en-card"><div class="ic">✉️</div><h3>Email</h3><p><a href="mailto:contact@eppridad.com">contact@eppridad.com</a><br><a href="mailto:eppridad@gmail.com">eppridad@gmail.com</a></p></div>
     <div class="en-card"><div class="ic">📍</div><h3>Address</h3><p>Rue des Chinois, Gaweye, Harobanda (Commune V), Niamey, Niger.</p></div>
   </div>
   <div class="en-note">Follow the school's activities on <a href="{FB}" target="_blank" rel="noopener">Facebook</a>, <a href="{TT}" target="_blank" rel="noopener">TikTok</a> and its <a href="{WA}" target="_blank" rel="noopener">WhatsApp channel</a>. Foundations and institutions: see our <a href="partnerships.html">partnerships page</a>.</div>
