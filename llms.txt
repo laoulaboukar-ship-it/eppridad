@@ -27,7 +27,7 @@
 - [Partenariats](https://www.eppridad.com/partenariats.html): domaines de collaboration pour fondations, ONG, institutions et entreprises
 - [Articles](https://www.eppridad.com/articles.html): articles sur l'agriculture, l'élevage et l'entrepreneuriat rural au Sahel
 - [Contact](https://www.eppridad.com/contact.html)
-- [English version](https://www.eppridad.com/en/): institutional pages in English
+- [English version](https://www.eppridad.com/en/index.html): institutional pages in English
 
 ## Formations en ligne (Académie numérique)
 - [Agriculture hors sol low-cost](https://www.eppridad.com/formations/agriculture-hors-sol-low-cost.html): Formation en ligne certifiante EPPRIDAD : Produire salades et aromates sans terrain, sur une cour, une terrasse ou un toit… 10 h, 5 modules, 30 000 FCFA.

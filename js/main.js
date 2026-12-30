@@ -191,10 +191,18 @@ function applyLang(lang) {
   });
 }
 
+// Le bouton EN ouvre la vraie version anglaise des pages institutionnelles (dossier /en/),
+// lisible par Google, au lieu de traduire quelques mots du menu.
 if (langBtn) {
-  langBtn.textContent = currentLang === 'fr' ? 'EN' : 'FR';
+  try { localStorage.setItem('eppridad_lang', 'fr'); } catch (_) {}
+  langBtn.textContent = 'EN';
+  langBtn.setAttribute('title', 'English version');
   langBtn.addEventListener('click', () => {
-    applyLang(currentLang === 'fr' ? 'en' : 'fr');
+    const page = (location.pathname.split('/').pop() || 'index.html');
+    const pre = /\/(formations|articles)\//.test(location.pathname) ? '../' : '';
+    const EN = { 'index.html':'index.html', '':'index.html', 'ecole.html':'school.html', 'filieres.html':'programs.html',
+                 'partenariats.html':'partnerships.html', 'contact.html':'contact.html', 'admission.html':'programs.html' };
+    location.href = pre + 'en/' + (EN[page] || 'index.html');
   });
 }
 
