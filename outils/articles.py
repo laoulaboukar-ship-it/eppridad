@@ -104,7 +104,14 @@ def carte(a, prefixe, balise='h2'):
 
 def page_article(a, tous, tete, pied):
     url = f'{SITE}/articles/{a["slug"]}.html'
-    image = SITE + '/' + a['image'] if a.get('image') else SITE + '/images/og-ecole.jpg'
+    if a.get('image'):
+        image = SITE + '/' + a['image']
+    elif a.get('og_image'):
+        image = SITE + '/' + a['og_image']
+    elif os.path.exists(os.path.join(RACINE, 'images', 'articles', a['slug'] + '.jpg')):
+        image = f"{SITE}/images/articles/{a['slug']}.jpg"
+    else:
+        image = SITE + '/images/og-ecole.jpg'
     t = remplacer_meta(tete, a['titre'] + ' | EPPRIDAD', a['description'], url, image)
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": a['titre'], "description": a['description'],
           "datePublished": a['date'], "dateModified": a.get('maj', a['date']), "inLanguage": "fr", "mainEntityOfPage": url,

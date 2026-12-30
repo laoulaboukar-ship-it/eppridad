@@ -7,10 +7,47 @@
   "emoji": "🌳",
   "corps": "<p>On imagine souvent le Sahel comme une terre qui recule devant le désert. Pourtant, l’un des plus grands mouvements de reverdissement de la planète est venu des champs du Niger, et ce sont des paysans, pas des projets coûteux, qui l’ont porté. Son nom : la <strong>régénération naturelle assistée</strong>, ou RNA.</p>\n<h2>Une idée simple : protéger ce qui repousse</h2>\n<p>Dans un champ défriché, des souches et des racines d’arbres restent vivantes sous terre. Chaque année, elles émettent des rejets que l’on coupait autrefois lors de la préparation du sol. La RNA consiste à faire l’inverse : lors du défrichement, on laisse sur chaque souche un à trois rejets choisis, que l’on protège et que l’on taille pour en faire de vrais arbres.</p>\n<p>Pas de pépinière, pas de plants à acheter, pas d’arrosage : l’arbre est déjà là, enraciné et adapté au climat local. Il suffit de le laisser grandir et de l’entretenir.</p>\n<h2>Un résultat visible depuis l’espace</h2>\n<p>Selon le World Resources Institute (WRI), depuis le milieu des années 1980, les agriculteurs des régions densément peuplées du sud du Niger ont augmenté la densité des arbres dans leurs exploitations sur une superficie de <strong>cinq millions d’hectares</strong>. Le phénomène s’observe surtout dans les régions de Maradi et de Zinder, et dans une partie de celle de Tahoua.</p>\n<p>Les retombées sont considérables : d’après les travaux de Chris Reij et ses collègues, cités par le service géologique des États-Unis (USGS), les terres ainsi améliorées produisent plus de <strong>500 000 tonnes de céréales supplémentaires par an</strong>.</p>\n<h2>Pourquoi les arbres font produire plus</h2>\n<ul>\n<li><strong>Ils protègent les cultures du vent</strong> et limitent l’ensablement des jeunes plants.</li>\n<li><strong>Ils enrichissent le sol</strong> : feuilles tombées, matière organique, et pour certaines espèces fixation de l’azote.</li>\n<li><strong>Ils retiennent l’eau</strong> et réduisent l’érosion lors des fortes pluies.</li>\n<li><strong>Ils diversifient les revenus</strong> : bois de chauffe, fourrage pour les animaux, fruits, feuilles et produits médicinaux.</li>\n</ul>\n<h2>Une pratique qui continue de s’étendre</h2>\n<p>La RNA n’appartient pas au passé. Dans la région de Tahoua, le Projet de gestion intégrée des paysages, conduit par le ministère de l’Environnement avec l’appui de la Banque mondiale dans le cadre du programme Sahel RESILAND, a déjà restauré environ 18 000 hectares de terres dégradées et mis en œuvre la RNA sur 10 500 hectares, selon la Banque mondiale (2025).</p>\n<p>Le WRI considère d’ailleurs cette approche comme l’une des plus prometteuses pour reverdir le Sahel, car elle repose sur les agriculteurs eux-mêmes et sur des règles de gestion qu’ils maîtrisent.</p>\n<h2>Ce qu’il faut pour réussir</h2>\n<p>La technique est simple, mais elle demande de l’organisation : choisir les bons rejets, les tailler au bon moment, s’entendre au village pour que les arbres protégés ne soient pas coupés ou broutés, et décider comment partager les produits. Là où ces règles existent et sont respectées, les arbres reviennent et les rendements suivent.</p>\n<blockquote>Le reverdissement du sud du Niger montre qu’une technique paysanne, bien comprise et partagée, peut transformer des millions d’hectares. C’est une leçon d’agriculture durable venue du Sahel lui-même.</blockquote>",
   "sources": [
-    {"titre": "World Resources Institute — Mise à échelle du reverdissement : six étapes vers le succès", "url": "https://africa.wri.org/sites/default/files/15_REP_Regreening_Report_FR.pdf"},
-    {"titre": "USGS EROS — Landscape Restoration and Re-greening", "url": "https://www.usgs.gov/centers/eros/science/landscape-restoration-and-re-greening"},
-    {"titre": "IRD Éditions — La régénération naturelle assistée (RNA) : une opportunité pour reverdir le Sahel", "url": "https://books.openedition.org/irdeditions/2122?lang=en"},
-    {"titre": "Banque mondiale — Restoring Land and Livelihoods in Niger’s Tahoua Region (2025)", "url": "https://www.worldbank.org/en/programs/sahel-resiland/brief/restoring-land-and-livelihoods-in-niger-s-tahoua-region"},
-    {"titre": "UNCCD — Large-scale regreening in Niger: lessons for policy and practice (Toudou, Tougiani, Reij)", "url": "https://www.unccd.int/sites/default/files/library/101_looseleaf_1-9-Toudou.pdf"}
-  ]
+    {
+      "titre": "World Resources Institute — Mise à échelle du reverdissement : six étapes vers le succès",
+      "url": "https://africa.wri.org/sites/default/files/15_REP_Regreening_Report_FR.pdf"
+    },
+    {
+      "titre": "USGS EROS — Landscape Restoration and Re-greening",
+      "url": "https://www.usgs.gov/centers/eros/science/landscape-restoration-and-re-greening"
+    },
+    {
+      "titre": "IRD Éditions — La régénération naturelle assistée (RNA) : une opportunité pour reverdir le Sahel",
+      "url": "https://books.openedition.org/irdeditions/2122?lang=en"
+    },
+    {
+      "titre": "Banque mondiale — Restoring Land and Livelihoods in Niger’s Tahoua Region (2025)",
+      "url": "https://www.worldbank.org/en/programs/sahel-resiland/brief/restoring-land-and-livelihoods-in-niger-s-tahoua-region"
+    },
+    {
+      "titre": "UNCCD — Large-scale regreening in Niger: lessons for policy and practice (Toudou, Tougiani, Reij)",
+      "url": "https://www.unccd.int/sites/default/files/library/101_looseleaf_1-9-Toudou.pdf"
+    }
+  ],
+  "social": {
+    "categorie_visuel": "Environnement",
+    "icone": "arbre",
+    "accroche": "Comment des paysans du Niger ont fait revenir les arbres sur 5 millions d’hectares ?",
+    "chiffres": [
+      [
+        "5 M ha",
+        "reverdis par les agriculteurs du sud du Niger depuis les années 1980",
+        "Source : World Resources Institute"
+      ],
+      [
+        "+500 000 t",
+        "de céréales en plus chaque année sur les terres améliorées",
+        "Source : USGS, travaux de C. Reij"
+      ],
+      [
+        "0 F",
+        "de plants à acheter : on protège et on taille les rejets des souches",
+        "La technique RNA"
+      ]
+    ]
+  }
 }

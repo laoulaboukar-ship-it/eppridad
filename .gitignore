@@ -17,3 +17,4 @@ node_modules/
 
 # Le fichier SQL n'a plus besoin d'être dans GitHub après setup
 # (optionnel - tu peux le garder comme référence)
+outils/visuels/sortie/
