@@ -16,9 +16,9 @@
   var FAITS = [
     { ico: '🏫', court: '28 élèves formés en 2025-2026', titre: '28 élèves formés en 2025-2026',
       texte: 'Notre première promotion a suivi sa formation complète, en salle et sur le terrain.' },
-    { ico: '🎒', court: '56 élèves inscrits en présentiel pour 2026-2027', titre: '56 élèves inscrits en présentiel pour 2026-2027',
+    { ico: '🎒', court: '60 élèves inscrits en présentiel pour 2026-2027', titre: '60 élèves inscrits en présentiel pour 2026-2027',
       texte: 'La nouvelle année scolaire a démarré dans nos filières diplômantes, à Niamey.' },
-    { ico: '🌾', court: '3 sites de pratique en service à Niamey', titre: '3 sites de pratique en service à Niamey',
+    { ico: '🌾', court: '4 sites de pratique en service à Niamey', titre: '4 sites de pratique en service à Niamey',
       texte: 'Une formation 100 % pratique : chaque notion vue en cours est appliquée sur le terrain.' },
     { ico: '📸', court: 'Nos formations pratiques en images sur notre chaîne WhatsApp', titre: 'Nos formations en images',
       texte: 'Chaque formation pratique du week-end est partagée en photos, en direct, sur notre chaîne WhatsApp. Venez voir nos participants à l\u2019œuvre.',

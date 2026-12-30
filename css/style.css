@@ -652,3 +652,8 @@ footer {
   [style*="border-top:1px solid rgba(255,255,255,.1);display:grid;grid-template-columns:1fr 1fr"]{grid-template-columns:minmax(0,1fr) !important;}
   [style*="grid-template-columns:1fr 1fr"] > a{min-width:0;overflow-wrap:anywhere;}
 }
+
+/* Réseaux sociaux du pied de page */
+.footer-social{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.footer-social a{font-size:12px;font-weight:700;color:var(--gold-light,#e8c766);border:1px solid rgba(212,175,55,.35);border-radius:20px;padding:5px 12px;text-decoration:none;transition:background .2s}
+.footer-social a:hover{background:rgba(212,175,55,.12)}

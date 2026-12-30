@@ -7,10 +7,10 @@
   
   const defaultTicker=[
     '2025-2026 : 28 élèves formés',
-    '2026-2027 : 56 élèves inscrits en présentiel',
-    'Formation en ligne : 60 apprenants inscrits · 11 certifiés',
+    '2026-2027 : 60 élèves inscrits en présentiel',
+    'Académie numérique : 33 formations en ligne certifiantes',
     'Inscriptions 2026–2027 ouvertes — Rejoignez EPPRIDAD !',
-    '3 sites de pratique en service à Niamey — Formation 100% pratique',
+    '4 sites de pratique en service à Niamey — Formation 100% pratique',
   ];
 
   let _carIdx=0,_carPosts=[],_carAuto;

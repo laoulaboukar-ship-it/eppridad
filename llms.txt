@@ -1,0 +1,65 @@
+# EPPRIDAD — École Polytechnique Privée pour le Développement Agricole Durable
+
+> École professionnelle d'agriculture et de développement rural basée à Niamey (Niger). Elle prépare aux diplômes du CAP, du BEP et du Bac Pro, forme ses élèves sur des sites de pratique réels, et propose des formations courtes certifiantes, une Académie numérique de 33 formations agricoles en ligne en français et un accompagnement technique des porteurs de projets agricoles.
+
+## Informations clés
+- Nom : EPPRIDAD (École Polytechnique Privée pour le Développement Agricole Durable)
+- Accroche : « L'école des métiers de l'agriculture et du développement rural » — Apprendre. Pratiquer. Entreprendre.
+- Siège : Rue des Chinois, Gaweye, Harobanda (Commune V), Niamey, Niger
+- Téléphone et WhatsApp : +227 99 85 15 32 · E-mail : eppridad@gmail.com
+- Création : 2024
+- Diplômes préparés : CAP, BEP, Bac Pro (et TDR) ; filières : agriculture, élevage, environnement (eaux et forêts), génie rural, socio-économie rurale, transformation agroalimentaire
+- Effectifs : 60 élèves inscrits en présentiel en 2026-2027 ; 28 élèves formés en 2025-2026
+- Pratique : 4 sites de pratique en service à Niamey (siège de Gaweye, Timéré à Harobanda, terrain du troisième pont, site d'élevage et clinique vétérinaire)
+- Encadrement : docteurs, dont des docteurs vétérinaires, ingénieurs et praticiens de terrain
+- Convention : Direction communale de l'Élevage de Niamey – Commune V (encadrement et formation pratique des élèves)
+- Certificats : les formations courtes et en ligne délivrent des certificats EPPRIDAD numérotés, vérifiables par QR code (ce ne sont pas des diplômes d'État)
+- Formations en ligne : 100 % sur téléphone, en français, cours + exercices + quiz, paiement par dépôt Amana, Nita ou Wave, accès sous 24 h
+
+## Pages principales
+- [Accueil](https://www.eppridad.com/): présentation de l'école et accès aux formations en ligne
+- [L'école](https://www.eppridad.com/ecole.html): histoire, vision, équipe, sites de pratique, vie scolaire
+- [Filières](https://www.eppridad.com/filieres.html): filières et diplômes préparés
+- [Admission](https://www.eppridad.com/admission.html): conditions et procédure d'admission
+- [Formations en ligne](https://www.eppridad.com/formations-en-ligne.html): catalogue de l'Académie numérique, prix et inscription
+- [Formations courtes](https://www.eppridad.com/formations-courtes.html): formations pratiques du week-end à Niamey
+- [Services et accompagnement technique](https://www.eppridad.com/services.html): visite de site, plan d'affaires, recherche de financement, accompagnement sur mesure
+- [Partenariats](https://www.eppridad.com/partenariats.html): domaines de collaboration pour fondations, ONG, institutions et entreprises
+- [Articles](https://www.eppridad.com/articles.html): articles sur l'agriculture, l'élevage et l'entrepreneuriat rural au Sahel
+- [Contact](https://www.eppridad.com/contact.html)
+- [English version](https://www.eppridad.com/en/): institutional pages in English
+
+## Formations en ligne (Académie numérique)
+- [Agriculture hors sol low-cost](https://www.eppridad.com/formations/agriculture-hors-sol-low-cost.html): Formation en ligne certifiante EPPRIDAD : Produire salades et aromates sans terrain, sur une cour, une terrasse ou un toit… 10 h, 5 modules, 30 000 FCFA.
+- [Agriculture & Intelligence Artificielle](https://www.eppridad.com/formations/agriculture-intelligence-artificielle.html): Formation en ligne certifiante EPPRIDAD : Comprendre ce qu'est l'intelligence artificielle et l'utiliser avec discernement dans… 12 h, 5 modules, 55 000 FCFA.
+- [L'agriculture à la maison pour les enfants](https://www.eppridad.com/formations/agriculture-maison-enfants.html): Formation en ligne certifiante EPPRIDAD : Une formation à vivre en famille pour les enfants d'environ 6 à 12 ans, accompagnés… 6 h, 4 modules, 10 000 FCFA.
+- [Agriculture numérique & technologies agricoles](https://www.eppridad.com/formations/agriculture-numerique-technologies.html): Formation en ligne certifiante EPPRIDAD : Utiliser le numérique pour mieux décider et mieux vendre, avec les moyens d'une… 12 h, 5 modules, 45 000 FCFA.
+- [Agroforesterie au Sahel](https://www.eppridad.com/formations/agroforesterie-sahel.html): Formation en ligne certifiante EPPRIDAD : Garder, planter et conduire des arbres dans ses champs au Sahel : régénération… 8 h, 5 modules, 12 000 FCFA.
+- [Apiculture moderne au Niger](https://www.eppridad.com/formations/apiculture-niger.html): Formation en ligne certifiante EPPRIDAD : Installer et conduire un rucher de ruches kényanes au Niger : biologie de l'abeille… 10 h, 5 modules, 16 000 FCFA.
+- [Conserver et valoriser l'oignon : stockage, séchage et poudre](https://www.eppridad.com/formations/conserver-valoriser-oignon-stockage-sechage-poudre.html): Formation en ligne certifiante EPPRIDAD : L'oignon est la première culture maraîchère du Niger, mais une grande partie de la… 15 h, 5 modules, 25 000 FCFA.
+- [Créer son business agricole rentable](https://www.eppridad.com/formations/creer-business-agricole-rentable.html): Formation en ligne certifiante EPPRIDAD : Trouver une idée rentable, étudier son marché, construire son modèle économique et… 10 h, 5 modules, 40 000 FCFA.
+- [Créer sa marque agroalimentaire](https://www.eppridad.com/formations/creer-marque-agroalimentaire.html): Formation en ligne certifiante EPPRIDAD : Construire pas à pas une marque agroalimentaire solide au Niger : ce qu'est vraiment… 12 h, 5 modules, 45 000 FCFA.
+- [Découvrir les métiers de l'agriculture moderne](https://www.eppridad.com/formations/decouvrir-metiers-agriculture.html): Formation en ligne certifiante EPPRIDAD : Formation gratuite — Porte d'entrée dans l'écosystème EPPRIDAD. Découvrez les métiers, les… 5 h, 5 modules, gratuite.
+- [Construire une digue filtrante en pierres sèches](https://www.eppridad.com/formations/digue-filtrante-pierres-seches.html): Formation en ligne certifiante EPPRIDAD : Aménager une petite ravine ou un bas-fond avec des digues filtrantes en pierres sèches… 6 h, 5 modules, 10 000 FCFA.
+- [Drones agricoles et agriculture intelligente](https://www.eppridad.com/formations/drones-agricoles-agriculture-intelligente.html): Formation en ligne certifiante EPPRIDAD : Comprendre et exercer le métier de prestataire de services par drone dans une… 15 h, 5 modules, 65 000 FCFA.
+- [Démarrer un élevage avicole rentable](https://www.eppridad.com/formations/elevage-avicole-rentable.html): Formation en ligne certifiante EPPRIDAD : De la construction du poulailler à la vente, maîtrisez toutes les étapes pour un… 12 h, 5 modules, 12 000 FCFA.
+- [Élevage moderne rentable](https://www.eppridad.com/formations/elevage-moderne-rentable.html): Formation en ligne certifiante EPPRIDAD : Les bases de l'élevage moderne, aviculture, pisciculture, santé animale et… 12 h, 5 modules, 45 000 FCFA.
+- [Ferme Intégrée 400 m²](https://www.eppridad.com/formations/ferme-integree-400m2.html): Formation en ligne certifiante EPPRIDAD : Master Class Premium — Créez une ferme intégrée productive sur 400 m². Eau… 25 h, 10 modules, 52 500 FCFA.
+- [Fabriquer du fromage artisanal](https://www.eppridad.com/formations/fromage-artisanal.html): Formation en ligne certifiante EPPRIDAD : Transformer le lait local en produits sûrs et vendables : hygiène et pasteurisation… 6 h, 5 modules, 10 000 FCFA.
+- [Créer et gérer une petite exploitation agricole](https://www.eppridad.com/formations/gestion-exploitation-agricole.html): Formation en ligne certifiante EPPRIDAD : Business plan, gestion des coûts, accès au crédit — bases de gestion pour un… 10 h, 5 modules, 15 000 FCFA.
+- [Huile de sésame et karité](https://www.eppridad.com/formations/huile-sesame-karite.html): Formation en ligne certifiante EPPRIDAD : Produire une huile de sésame et un beurre de karité propres et rentables : tri et… 5 h, 5 modules, 10 000 FCFA.
+- [Maîtriser l'irrigation goutte-à-goutte](https://www.eppridad.com/formations/irrigation-goutte-a-goutte.html): Formation en ligne certifiante EPPRIDAD : Concevoir, installer et entretenir un petit système goutte-à-goutte adapté au Sahel… 8 h, 5 modules, 12 000 FCFA.
+- [Jus, sirops, smoothies et compotes : bissap, gingembre, baobab et fruits de saison](https://www.eppridad.com/formations/jus-sirops-smoothies-compotes-fruits-locaux.html): Formation en ligne certifiante EPPRIDAD : Le bissap, le gingembre, le tamarin, le jus de pain de singe et les jus de mangue… 21 h, 7 modules, 35 000 FCFA.
+- [Management de la Qualité & Normalisation](https://www.eppridad.com/formations/management-qualite-normalisation.html): Formation en ligne certifiante EPPRIDAD : Mettre en place, pas à pas, un vrai système qualité dans une petite unité de… 20 h, 10 modules, 38 500 FCFA.
+- [Maraîchage en saison sèche au Niger](https://www.eppridad.com/formations/maraichage-saison-seche.html): Formation en ligne certifiante EPPRIDAD : Produire des légumes en saison sèche avec les techniques adaptées au climat nigérien.… 8 h, 5 modules, 12 000 FCFA.
+- [Marketing digital pour vendre ses produits agricoles](https://www.eppridad.com/formations/marketing-digital-produits-agricoles.html): Formation en ligne certifiante EPPRIDAD : Vendre ses produits agricoles en ligne au Niger : page Facebook professionnelle… 10 h, 5 modules, 40 000 FCFA.
+- [Mon jardin productif](https://www.eppridad.com/formations/mon-jardin-productif.html): Formation en ligne certifiante EPPRIDAD : Transformer sa cour en source de revenus — concevoir un jardin productif, choisir les… 8 h, 5 modules, 25 000 FCFA.
+- [Pisciculture et aquaculture au Sahel](https://www.eppridad.com/formations/pisciculture-aquaculture.html): Formation en ligne certifiante EPPRIDAD : Créez et gérez un étang piscicole rentable : tilapia, silure africain, gestion de… 10 h, 5 modules, 15 000 FCFA.
+- [Construire et défendre son plan d'affaires agricole](https://www.eppridad.com/formations/plan-affaires-agricole-niger.html): Formation en ligne certifiante EPPRIDAD : De l'idée au financement. Apprenez à rédiger, chiffrer et présenter un plan d'affaires… 10 h, 5 modules, 35 000 FCFA.
+- [Produire et utiliser le compost](https://www.eppridad.com/formations/produire-utiliser-compost.html): Formation en ligne certifiante EPPRIDAD : Fertilité des sols et agriculture durable au Sahel. Fabriquez votre compost, restaurez… 10 h, 5 modules, 30 000 FCFA.
+- [Reboisement et lutte contre la désertification](https://www.eppridad.com/formations/reboisement-desertification.html): Formation en ligne certifiante EPPRIDAD : Comprendre la dégradation des terres et la combattre sur votre parcelle : choisir les… 9 h, 5 modules, 12 000 FCFA.
+- [Santé et soins des petits ruminants](https://www.eppridad.com/formations/sante-petits-ruminants.html): Formation en ligne certifiante EPPRIDAD : Reconnaître, prévenir et réagir face aux principales maladies des chèvres et des… 8 h, 5 modules, 14 000 FCFA.
+- [Transformation et conservation des céréales](https://www.eppridad.com/formations/transformation-cereales.html): Formation en ligne certifiante EPPRIDAD : Valoriser le mil, le sorgho et le niébé : séchage et stockage sans pertes, mouture et… 7 h, 5 modules, 10 000 FCFA.
+- [Transformer l'arachide : huile, pâte et tourteau](https://www.eppridad.com/formations/transformer-arachide-huile-pate-tourteau.html): Formation en ligne certifiante EPPRIDAD : L'huile, la pâte d'arachide et les boules de tourteau font partie du quotidien des… 15 h, 5 modules, 25 000 FCFA.
+- [Transformer les produits agricoles et créer une marque](https://www.eppridad.com/formations/transformer-produits-agricoles-marque.html): Formation en ligne certifiante EPPRIDAD : Passer du produit brut au produit de marque : choisir un premier produit sûr, calculer… 12 h, 5 modules, 50 000 FCFA.
+- [Transformer la tomate : purée, concentré et tomate séchée](https://www.eppridad.com/formations/transformer-tomate-puree-concentre-sechee.html): Formation en ligne certifiante EPPRIDAD : Pendant la pleine récolte, la tomate se vend mal et se perd vite. Cette formation vous… 15 h, 5 modules, 25 000 FCFA.
