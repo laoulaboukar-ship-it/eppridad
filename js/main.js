@@ -193,7 +193,18 @@ function applyLang(lang) {
 
 // Le bouton EN ouvre la vraie version anglaise des pages institutionnelles (dossier /en/),
 // lisible par Google, au lieu de traduire quelques mots du menu.
-if (langBtn) {
+const SUR_EN = /^\/en\//.test(location.pathname);
+if (langBtn && SUR_EN) {
+  // Pages anglaises : le bouton ramène à la page française correspondante.
+  langBtn.textContent = 'FR';
+  langBtn.setAttribute('title', 'Version française');
+  langBtn.addEventListener('click', () => {
+    const page = (location.pathname.split('/').pop() || 'index.html');
+    const FR = { 'index.html':'', '':'', 'school.html':'ecole.html', 'programs.html':'filieres.html',
+                 'partnerships.html':'partenariats.html', 'contact.html':'contact.html' };
+    location.href = '/' + (FR[page] !== undefined ? FR[page] : '');
+  });
+} else if (langBtn) {
   try { localStorage.setItem('eppridad_lang', 'fr'); } catch (_) {}
   langBtn.textContent = 'EN';
   langBtn.setAttribute('title', 'English version');
