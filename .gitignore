@@ -19,3 +19,4 @@ node_modules/
 # (optionnel - tu peux le garder comme référence)
 outils/visuels/sortie/
 outils/en_a_traduire.json
+__pycache__/
