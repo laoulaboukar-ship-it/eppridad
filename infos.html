@@ -35,7 +35,6 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="shortcut icon" href="favicon.ico">
 <link rel="stylesheet" href="css/bandeau-infos.css">
-<script src="js/promo-fetes.js" defer></script>
 <script src="js/mesure.js" async></script>
 </head>
 <body>
@@ -292,46 +291,11 @@
 
 <script src="js/forms.js"></script>
 <script src="js/main.js"></script>
-
-  <div id="pwa-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:linear-gradient(135deg,#1a5d1a,#0d3d0d);color:#fff;padding:12px 16px;align-items:center;gap:10px;z-index:99999;box-shadow:0 -4px 18px rgba(0,0,0,.3);font-family:sans-serif;">
-    <img src="/web-app-manifest-192x192.png" style="width:42px;height:42px;border-radius:9px;flex-shrink:0;" alt="EPPRIDAD">
-    <div style="flex:1;">
-      <div style="font-size:13px;font-weight:700;">Installer l'app EPPRIDAD</div>
-      <div style="font-size:11px;opacity:.7;">Accès rapide · Fonctionne hors ligne</div>
-    </div>
-    <button onclick="installPWA()" style="background:#d4af37;color:#0a150a;border:none;border-radius:7px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;">Installer</button>
-    <button onclick="document.getElementById('pwa-banner').style.display='none'" style="background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:7px;padding:8px 10px;font-size:13px;cursor:pointer;">✕</button>
-  </div>
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function() {
-        navigator.serviceWorker.register('/sw.js').then(function(reg) {
-          reg.addEventListener('updatefound', function() {
-            var nw = reg.installing;
-            nw.addEventListener('statechange', function() {
-              if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-                if (confirm('Nouvelle version disponible. Recharger ?')) location.reload();
-              }
-            });
-          });
-        }).catch(function(e) { console.error('SW:', e); });
-      });
-    }
-    var deferredPrompt;
-    window.addEventListener('beforeinstallprompt', function(e) {
-      e.preventDefault(); deferredPrompt = e;
-      var b = document.getElementById('pwa-banner');
-      if (b) b.style.display = 'flex';
-    });
-    function installPWA() {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(function(r) {
-        if (r.outcome === 'accepted') document.getElementById('pwa-banner').style.display = 'none';
-        deferredPrompt = null;
-      });
-    }
-  </script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+</script>
 
 <!-- ═══ MESSAGERIE PANEL ═══ -->
 <div id="messageriePanel" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;padding:20px;">
@@ -406,7 +370,6 @@
 
 <script src="js/supabase.js"></script>
 <script src="js/infos.js"></script>
-<script src="js/chatbot.js"></script>
 <script src="js/bandeau-infos.js" defer></script>
 </body>
 </html>
