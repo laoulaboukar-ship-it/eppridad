@@ -380,8 +380,8 @@
   if (/(^|-)2g$/.test(c.effectiveType || '')) return;
   v.muted = true; v.defaultMuted = true; v.setAttribute('muted',''); v.setAttribute('autoplay',''); v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
   var portrait = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
-  v.src = portrait ? '/videos/accueil-portrait-leger.mp4' : '/videos/accueil-paysage-leger.mp4';
-  v.addEventListener('playing', function(){ v.classList.add('pret'); var l=document.getElementById('hx-legende'); if(l) l.textContent='Travaux pratiques de stagiaires, décembre 2026'; }, {once:true});
+  v.src = portrait ? '/videos/accueil-ecole-portrait.mp4' : '/videos/accueil-ecole-paysage.mp4';
+  v.addEventListener('playing', function(){ v.classList.add('pret'); var l=document.getElementById('hx-legende'); if(l) l.textContent='Nos élèves en travaux pratiques sur les sites de l’école'; }, {once:true});
   var lancer = function(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); };
   v.load(); lancer();
   // si le téléphone a bloqué la lecture automatique (mode économie d'énergie), on relance au premier geste
