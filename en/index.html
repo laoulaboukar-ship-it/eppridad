@@ -226,7 +226,7 @@
 .hx .mosaique figure:hover img,.hx .vie .photos img:hover{transform:scale(1.05)}
 .hx .vie .photos{overflow:visible}.hx .vie .photos > div{overflow:hidden;border-radius:10px}
 .hx .carte{transition:transform .4s ease,box-shadow .4s ease}.hx .carte:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(13,31,13,.08)}}
-@media(prefers-reduced-motion:reduce){.hx *,.hx *:before,.hx *:after{animation:none!important;transition:none!important}.hx .rv{opacity:1;transform:none}.hx .zoomlent img{transform:none}.hx .hero video{display:none}}
+@media(prefers-reduced-motion:reduce){.hx *,.hx *:before,.hx *:after{animation:none!important;transition:none!important}.hx .rv{opacity:1;transform:none}.hx .zoomlent img{transform:none}}
 @media(max-width:860px){.hx .sec{padding:68px 0}.hx .mot,.hx .dipl,.hx .terrain .grille,.hx .equipe,.hx .vie{grid-template-columns:1fr;gap:34px}.hx .trois{grid-template-columns:1fr}.hx .mosaique{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.hx .grand{grid-column:span 2}.hx .hero .faits{gap:20px}}
 </style>
 <main class="hx">
@@ -375,14 +375,19 @@
     var io = new IntersectionObserver(function(en){ en.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('vu'); io.unobserve(x.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
     els.forEach(function(e){ io.observe(e); });
   }
-  // vidéo de fond : seulement si la connexion le permet
-  var v = document.getElementById('hx-video'); if (!v || reduit) return;
+  // vidéo de fond : sauf connexion très lente (2G)
+  var v = document.getElementById('hx-video'); if (!v) return;
   var c = navigator.connection || {};
-  if (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')) return;
+  if (/(^|-)2g$/.test(c.effectiveType || '')) return;
+  v.muted = true; v.defaultMuted = true; v.setAttribute('muted',''); v.setAttribute('autoplay',''); v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
   var portrait = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
   v.src = portrait ? '/videos/accueil-portrait.mp4' : '/videos/accueil-paysage.mp4';
-  v.addEventListener('canplay', function(){ v.classList.add('pret'); var l=document.getElementById('hx-legende'); if(l) l.textContent='Trainees\' practical work, December 2026'; }, {once:true});
-  v.load(); var p = v.play(); if (p && p.catch) p.catch(function(){});
+  v.addEventListener('playing', function(){ v.classList.add('pret'); var l=document.getElementById('hx-legende'); if(l) l.textContent='Trainees\' practical work, December 2026'; }, {once:true});
+  var lancer = function(){ var p = v.play(); if (p && p.catch) p.catch(function(){}); };
+  v.load(); lancer();
+  // si le téléphone a bloqué la lecture automatique (mode économie d'énergie), on relance au premier geste
+  ['touchstart','click','scroll','keydown'].forEach(function(ev){ window.addEventListener(ev, function(){ if (v.paused) lancer(); }, {once:true, passive:true}); });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && v.paused) lancer(); });
 })();
 </script>
 </main>
