@@ -205,12 +205,34 @@
 .hx .coord{margin-top:26px;font-size:15.5px;color:rgba(255,255,255,.85);line-height:1.9}
 .hx .coord a{color:#fff}
 .hx .wa{position:fixed;right:18px;bottom:18px;z-index:50;width:54px;height:54px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+
+/* mouvement discret */
+.hx .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.hx .hero video.pret{opacity:1}
+.hx .hero img{animation:hx-zoom 22s ease-out both}
+@keyframes hx-zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hx .hero .wrap > *{animation:hx-monte .9s cubic-bezier(.2,.7,.2,1) both}
+.hx .hero .wrap > *:nth-child(2){animation-delay:.12s}.hx .hero .wrap > *:nth-child(3){animation-delay:.24s}
+.hx .hero .wrap > *:nth-child(4){animation-delay:.36s}.hx .hero .wrap > *:nth-child(5){animation-delay:.48s}
+@keyframes hx-monte{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hx .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.hx .rv.vu{opacity:1;transform:none}
+.hx .rv-d1{transition-delay:.12s}.hx .rv-d2{transition-delay:.24s}.hx .rv-d3{transition-delay:.36s}
+.hx .zoomlent{overflow:hidden;border-radius:10px}
+.hx .zoomlent img{transform:scale(1.07);transition:transform 6s ease-out}
+.hx .zoomlent.vu img{transform:scale(1)}
+@media(hover:hover){.hx .mosaique img,.hx .vie .photos img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.hx .mosaique figure:hover img,.hx .vie .photos img:hover{transform:scale(1.05)}
+.hx .vie .photos{overflow:visible}.hx .vie .photos > div{overflow:hidden;border-radius:10px}
+.hx .carte{transition:transform .4s ease,box-shadow .4s ease}.hx .carte:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(13,31,13,.08)}}
+@media(prefers-reduced-motion:reduce){.hx *,.hx *:before,.hx *:after{animation:none!important;transition:none!important}.hx .rv{opacity:1;transform:none}.hx .zoomlent img{transform:none}.hx .hero video{display:none}}
 @media(max-width:860px){.hx .sec{padding:68px 0}.hx .mot,.hx .dipl,.hx .terrain .grille,.hx .equipe,.hx .vie{grid-template-columns:1fr;gap:34px}.hx .trois{grid-template-columns:1fr}.hx .mosaique{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.hx .grand{grid-column:span 2}.hx .hero .faits{gap:20px}}
 </style>
 <main class="hx">
 
 <section class="hero">
   <img src="images/ecole/promotion-groupe.jpg" alt="Les élèves de l'EPPRIDAD en tenue de l'école, avec leurs encadreurs">
+  <video id="hx-video" muted playsinline loop preload="none" aria-hidden="true"></video>
   <div class="wrap">
     <span class="sur">École professionnelle agricole · Niamey</span>
     <h1>On apprend un métier en le pratiquant.</h1>
@@ -221,17 +243,17 @@
     </div>
     <div class="faits"><span><b>60</b>élèves cette année</span><span><b>4</b>sites de pratique</span><span><b>6</b>filières</span></div>
   </div>
-  <span class="legende">La promotion 2025-2026 et ses encadreurs</span>
+  <span class="legende" id="hx-legende">La promotion 2025-2026 et ses encadreurs</span>
 </section>
 
 <section class="sec">
   <div class="wrap mot">
-    <div>
+    <div class="rv">
       <span class="sur">Pourquoi l'EPPRIDAD</span>
       <h2>Une école pour ceux qui veulent travailler la terre</h2>
     </div>
     <div>
-      <blockquote>« Au Niger, beaucoup de jeunes veulent vivre de l'agriculture ou de l'élevage, mais peu ont pu apprendre le métier dans de bonnes conditions. Nous avons créé l'EPPRIDAD pour qu'ils apprennent sur le terrain, avec des gens qui connaissent le métier. »</blockquote>
+      <blockquote class="rv rv-d1">« Au Niger, beaucoup de jeunes veulent vivre de l'agriculture ou de l'élevage, mais peu ont pu apprendre le métier dans de bonnes conditions. Nous avons créé l'EPPRIDAD pour qu'ils apprennent sur le terrain, avec des gens qui connaissent le métier. »</blockquote>
       <div class="sign">La Direction de l'EPPRIDAD</div>
     </div>
   </div>
@@ -239,10 +261,10 @@
 
 <section class="sec journee">
   <div class="wrap">
-    <span class="sur">À l'école</span>
-    <h2>Ce que font nos élèves</h2>
+    <span class="sur rv">À l'école</span>
+    <h2 class="rv">Ce que font nos élèves</h2>
     <p style="max-width:640px">Une grande partie de la formation se passe dehors : dans les parcelles, avec les animaux, à l'atelier de transformation.</p>
-    <div class="mosaique">
+    <div class="mosaique rv rv-d1">
       <figure class="grand"><img src="images/ecole/elevage-pratique.jpg" alt="Séance pratique d'élevage de petits ruminants"><figcaption>Séance d'élevage sur le site de la clinique vétérinaire</figcaption></figure>
       <figure class="haut"><img src="images/ecole/agri-sol.jpg" alt="Observation du sol avec un formateur"><figcaption>Observer le sol avant de planter</figcaption></figure>
       <figure class="haut"><img src="images/ecole/transfo-cuisson.jpg" alt="Élèves surveillant la cuisson"><figcaption>Atelier de transformation</figcaption></figure>
@@ -257,14 +279,14 @@
 
 <section class="sec">
   <div class="wrap dipl">
-    <div>
+    <div class="rv">
       <span class="sur">Les diplômes</span>
       <h2>Du CAP au Bac Pro, pas à pas</h2>
       <p>Chaque niveau alterne cours en salle et pratique sur nos sites. On peut entrer dès la 6e, sans le BEPC.</p>
       <div class="filieres"><b>Six filières :</b> agrosylvopastorale, agriculture, élevage et santé animale, environnement et eaux-forêts, génie rural, socio-économie rurale. La transformation agroalimentaire fait partie de toutes.</div>
       <p style="margin-top:22px"><a class="lien" href="filieres.html">Voir les filières en détail</a></p>
     </div>
-    <ul class="niveaux">
+    <ul class="niveaux rv rv-d1">
       <li><b>CAP</b><span>Le premier diplôme : les bases de l'agriculture, de l'élevage et de l'environnement.</span></li>
       <li><b>BEP</b><span>Une année commune, puis une année d'examen dans la filière choisie.</span></li>
       <li><b>Bac Pro</b><span>Pour conduire et gérer une exploitation.</span></li>
@@ -276,7 +298,7 @@
 
 <section class="sec terrain">
   <div class="wrap grille">
-    <img src="images/ecole/terrain-pratique.jpg" alt="Élèves de l'EPPRIDAD sur un terrain de pratique">
+    <div class="zoomlent rv"><img src="images/ecole/terrain-pratique.jpg" alt="Élèves de l'EPPRIDAD sur un terrain de pratique"></div>
     <div>
       <span class="sur">Sur le terrain</span>
       <h2>Quatre sites où l'on pratique vraiment</h2>
@@ -300,7 +322,7 @@
       <p>La direction scientifique et pédagogique est assurée par un docteur, ancien Directeur général de l'Institut pratique de développement rural (IPDR) de Kollo.</p>
       <p><a class="lien" href="ecole.html#equipe">Découvrir l'équipe</a></p>
     </div>
-    <img src="images/ecole/elevage-encadreur.jpg" alt="Un encadreur explique la conduite d'un troupeau à des élèves">
+    <div class="zoomlent rv"><img src="images/ecole/elevage-encadreur.jpg" alt="Un encadreur explique la conduite d'un troupeau à des élèves"></div>
   </div>
 </section>
 
@@ -308,7 +330,7 @@
   <div class="wrap">
     <span class="sur">Se former autrement</span>
     <h2>Pour ceux qui ne peuvent pas venir deux ans</h2>
-    <div class="trois">
+    <div class="trois rv rv-d1">
       <div class="carte"><h3>Formations courtes</h3><div class="info">Prochaine : « Fabriquer son compost », 23 et 24 janvier 2027</div><p>Un week-end par mois : la théorie le samedi, la pratique le dimanche, et un certificat EPPRIDAD.</p><a class="lien" href="formations-courtes.html">Voir le calendrier</a></div>
       <div class="carte"><h3>Formations en ligne</h3><div class="info">33 formations, dont une gratuite</div><p>Sur votre téléphone, à votre rythme : des cours, des exercices et un certificat vérifiable par QR code.</p><a class="lien" href="formations-en-ligne.html">Voir les formations</a></div>
       <div class="carte"><h3>Accompagnement</h3><div class="info">Pour les porteurs de projets</div><p>Visite de terrain, plan d'affaires, montage du financement : nous suivons votre projet agricole jusqu'au bout.</p><a class="lien" href="services.html">En savoir plus</a></div>
@@ -322,24 +344,45 @@
       <span class="sur">La vie à l'école</span>
       <h2>Une tenue, des horaires, des valeurs</h2>
       <p>Les cours ont lieu du lundi au samedi. Les élèves portent la tenue de l'école, en classe comme sur le terrain. Le credo de l'élève résume ce que l'école attend d'eux :</p>
-      <div class="credo">Je suis bâtisseur.<br>Je suis discipliné.<br>Je suis solidaire.<br>Je suis leader.<br>Je suis EPPRIDAD.</div>
+      <div class="credo rv rv-d1">Je suis bâtisseur.<br>Je suis discipliné.<br>Je suis solidaire.<br>Je suis leader.<br>Je suis EPPRIDAD.</div>
     </div>
-    <div class="photos">
-      <img src="images/ecole/tenue-ecole.jpg" alt="Élèves de l'EPPRIDAD en tenue de l'école">
-      <img src="images/ecole/transfo-portrait1.jpg" alt="Une élève pendant l'atelier de transformation">
+    <div class="photos rv rv-d2">
+      <div><img src="images/ecole/tenue-ecole.jpg" alt="Élèves de l'EPPRIDAD en tenue de l'école"></div>
+      <div><img src="images/ecole/transfo-portrait1.jpg" alt="Une élève pendant l'atelier de transformation"></div>
     </div>
   </div>
 </section>
 
 <section class="sec venir">
   <div class="wrap">
-    <h2>Venez nous rencontrer</h2>
+    <h2 class="rv">Venez nous rencontrer</h2>
     <p>Les inscriptions pour l'année 2026–2027 sont ouvertes. Passez à l'école ou écrivez-nous : nous répondons à toutes les questions des jeunes et des familles.</p>
     <a class="btn btn-plein" href="inscription.html">S'inscrire</a>
     <div class="coord">Rue des Chinois, Gaweye (Commune V), Niamey<br>+227 99 85 15 32 (appel et WhatsApp) · <a href="mailto:contact@eppridad.com">contact@eppridad.com</a><br>Du lundi au vendredi 7 h 30 – 17 h, le samedi 8 h – 13 h</div>
   </div>
 </section>
 
+
+<script>
+(function(){
+  var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // apparition douce des blocs, une seule fois
+  var els = document.querySelectorAll('.hx .rv, .hx .zoomlent');
+  if (!('IntersectionObserver' in window) || reduit) { els.forEach(function(e){ e.classList.add('vu'); }); }
+  else {
+    var io = new IntersectionObserver(function(en){ en.forEach(function(x){ if (x.isIntersecting){ x.target.classList.add('vu'); io.unobserve(x.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){ io.observe(e); });
+  }
+  // vidéo de fond : seulement si la connexion le permet
+  var v = document.getElementById('hx-video'); if (!v || reduit) return;
+  var c = navigator.connection || {};
+  if (c.saveData || /(^|-)2g$/.test(c.effectiveType || '')) return;
+  var portrait = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
+  v.src = portrait ? 'videos/accueil-portrait.mp4' : 'videos/accueil-paysage.mp4';
+  v.addEventListener('canplay', function(){ v.classList.add('pret'); var l=document.getElementById('hx-legende'); if(l) l.textContent='Travaux pratiques de stagiaires, décembre 2026'; }, {once:true});
+  v.load(); var p = v.play(); if (p && p.catch) p.catch(function(){});
+})();
+</script>
 </main>
 
 <footer>
