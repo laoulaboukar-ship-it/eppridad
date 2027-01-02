@@ -4367,7 +4367,7 @@ async function ouvrirFicheApprenantParMatricule(matricule, nomComplet){
       </div>
       <button onclick="document.getElementById('ficheApprenantModal').style.display='none'" style="background:none;border:none;color:rgba(255,255,255,.5);font-size:24px;cursor:pointer;line-height:1">×</button>
     </div>
-    <div id="fiche-appr-body" style="padding:20px"><div style="text-align:center;padding:30px;color:rgba(255,255,255,.4)">⏳ Chargement…</div></div>
+    <div id="fiche-appr-mat-body" style="padding:20px"><div style="text-align:center;padding:30px;color:rgba(255,255,255,.4)">⏳ Chargement…</div></div>
   </div>`;
   modal.style.display='flex';
   try{
@@ -4387,7 +4387,7 @@ async function ouvrirFicheApprenantParMatricule(matricule, nomComplet){
     const certMap={}; certs.forEach(c=>{certMap[c.formation_id]=c;});
     const progMap={};
     quiz.forEach(q=>{ if(!progMap[q.formation_id]||q.pourcentage>progMap[q.formation_id]) progMap[q.formation_id]=Math.round(q.pourcentage||0); });
-    const body=document.getElementById('fiche-appr-body');
+    const body=document.getElementById('fiche-appr-mat-body');
     if(!body) return;
     body.innerHTML=`
       <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--or);margin-bottom:10px">🎓 Formations & Progression</div>
@@ -4425,7 +4425,7 @@ async function ouvrirFicheApprenantParMatricule(matricule, nomComplet){
         <button onclick="changerStatutApprenant('${matS}','actif');document.getElementById('ficheApprenantModal').style.display='none'" style="background:rgba(76,175,80,.1);color:#81c784;border:1px solid rgba(76,175,80,.22);border-radius:9px;padding:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">▶️ Réactiver</button>
       </div>`;
   }catch(e){
-    const body=document.getElementById('fiche-appr-body');
+    const body=document.getElementById('fiche-appr-mat-body');
     if(body) body.innerHTML=`<div style="color:#ef9a9a;padding:20px">Erreur : ${escH(e.message)}</div>`;
   }
 }
@@ -5002,6 +5002,7 @@ function renderInscriptionCard(i){
               ${i.ville?`<div style="font-size:12px;color:rgba(255,255,255,.45)">📍 ${safeHtml(i.ville)}</div>`:''}
             </div>
 
+            ${(i.type_inscription==='enligne'||/^ENL-/.test(i.reference||''))&&i.filiere?`<div style="font-size:14px;color:#fff;background:rgba(201,168,76,.12);border-radius:8px;padding:9px 12px;margin-bottom:6px;border-left:3px solid var(--or)"><span style="font-size:11px;color:var(--or);font-weight:800;text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:2px">Formation choisie</span><strong>${safeHtml(i.filiere)}</strong></div>`:''}
             ${i.resume?`<div style="font-size:12.5px;color:rgba(255,255,255,.75);background:rgba(255,255,255,.06);border-radius:8px;padding:8px 12px;margin-bottom:6px;border-left:3px solid var(--or)">${safeHtml(i.resume)}</div>`:''}
             ${i.message?`<div style="font-size:11.5px;color:rgba(255,255,255,.6);margin-bottom:6px;font-style:italic;background:rgba(201,168,76,.08);border-radius:6px;padding:6px 10px;border-left:3px solid rgba(201,168,76,.4)">"${safeHtml(String(i.message).substring(0,120))}${String(i.message).length>120?'…':''}"</div>`:''}
             ${i.note_admin?`<div style="font-size:11.5px;color:#90caf9;margin-bottom:6px;background:rgba(25,118,210,.12);border-radius:6px;padding:6px 10px">📝 ${safeHtml(i.note_admin)}</div>`:''}
@@ -5241,12 +5242,91 @@ async function ouvrirFicheApprenant(email, prenom, nom, telephone, reference){
 //           d'en créer un nouveau (évite les doublons type Faïzatou
 //           qui s'est retrouvée avec 2 matricules différents).
 // ══════════════════════════════════════════════════════════════
+// ── Réinscription d'une personne qui a déjà un compte ─────────────────
+// Au lieu de créer un 2e compte (2 identifiants = confusion), on propose
+// en premier d'ajouter la nouvelle formation à son compte existant :
+// elle la retrouve dans le même espace, avec ses identifiants habituels.
+async function chercherCompteExistant(prenom, nom, tel, email){
+  try{
+    const comptes = await adminApi('lister_comptes', {}).then(r=>r.data||[]).catch(()=>[]);
+    const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+    const chiffres=t=>String(t||'').replace(/\D/g,'').slice(-8);
+    const nomC=norm(prenom+' '+nom), pre=norm(prenom), telC=chiffres(tel), mail=String(email||'').trim().toLowerCase();
+    return comptes.filter(c=>c.role!=='admin').find(c=>{
+      const telCpt=chiffres(c.telephone||c.tel||'');
+      if(telC.length===8 && telCpt===telC) return true;
+      if(nomC && norm(c.nom_complet)===nomC) return true;
+      if(mail && String(c.email||'').toLowerCase()===mail && pre && norm(c.nom_complet).includes(pre)) return true;
+      return false;
+    })||null;
+  }catch(_){ return null; }
+}
+
+function choixDoublonInscription(o){
+  let m=document.getElementById('doublonModal');
+  if(!m){ m=document.createElement('div'); m.id='doublonModal';
+    m.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px';
+    document.body.appendChild(m); }
+  window._doublonCtx=o;
+  const btn='width:100%;border-radius:10px;padding:12px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:8px';
+  m.innerHTML=`<div style="background:#0f2818;border:1px solid rgba(201,168,76,.3);border-radius:16px;max-width:480px;width:100%;padding:22px">
+    <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:8px">Cette personne a déjà un compte</div>
+    <div style="font-size:13px;color:rgba(255,255,255,.75);line-height:1.5">${escH(o.prenom+' '+o.nom)} est déjà inscrite sous le matricule <strong style="color:var(--or)">${escH(o.matricule)}</strong>.<br>Formation demandée : <strong>${escH(o.formation_titre||'—')}</strong></div>
+    <div id="doublon-fb" style="font-size:12px;margin-top:10px;min-height:16px;color:#81c784"></div>
+    <button onclick="ajouterFormationCompteExistant()" style="${btn};background:linear-gradient(135deg,#16503f,#2e7d52);color:#fff;border:none">Ajouter cette formation à son compte existant (recommandé)</button>
+    <button onclick="document.getElementById('doublonModal').remove();const c=window._doublonCtx;quickActiverAcces(c.reference,c.prenom,c.nom,c.tel,c.email,c.formation_titre,c.formation_ordre,true)" style="${btn};background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.15)">Créer quand même un nouveau compte séparé</button>
+    <button onclick="document.getElementById('doublonModal').remove()" style="${btn};background:none;color:rgba(255,255,255,.5);border:none">Annuler</button>
+  </div>`;
+}
+
+async function ajouterFormationCompteExistant(){
+  const o=window._doublonCtx||{}; const fb=document.getElementById('doublon-fb');
+  const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  try{
+    if(fb){ fb.style.color='#81c784'; fb.textContent='Ajout en cours…'; }
+    const db2=getDBv30();
+    const {data:formations}=await db2.from('formations_enligne').select('id,titre,ordre');
+    const liste=formations||[]; const t=norm(o.formation_titre);
+    let f=t?liste.find(x=>norm(x.titre)===t):null;
+    if(!f&&t) f=liste.find(x=>norm(x.titre).startsWith(t.slice(0,25))||t.startsWith(norm(x.titre).slice(0,25)));
+    if(!f&&o.formation_ordre){ const ob=String(o.formation_ordre)==='29'?'0':String(o.formation_ordre); f=liste.find(x=>String(x.ordre)===ob); }
+    if(!f&&o.formation_ordre) f=liste.find(x=>String(x.ordre)===String(o.formation_ordre))||liste.find(x=>String(x.id)===String(o.formation_ordre));
+    if(!f) throw new Error("Formation introuvable. Ouvrez sa fiche et ajoutez-la avec « Gérer accès ».");
+    const {data:deja}=await db2.from('acces_formations').select('id,actif').eq('matricule',o.matricule).eq('formation_id',f.id);
+    const fin=new Date(); fin.setFullYear(fin.getFullYear()+1);
+    if(!(deja&&deja.length)){
+      await adminSecure('admin_enl_acces_activer',{p_matricule:o.matricule,p_formation:f.id,p_date_fin:fin.toISOString().split('T')[0]});
+    } else if(!deja[0].actif){
+      await adminSecure('admin_enl_acces_etat',{p_acces_id:deja[0].id,p_actif:true});
+    }
+    try{ const {data:ins}=await adminTable('inscriptions').select('id').eq('reference',o.reference);
+      if(ins&&ins[0]) await sb.update('inscriptions',{statut:'traite'},{col:'id',val:'eq.'+ins[0].id}); }catch(_){}
+    window._enlData=null;
+    const msg=encodeURIComponent('Bonjour '+o.prenom+' 👋\n\nLa formation « '+f.titre+' » a été ajoutée à votre espace EPPRIDAD.\n\nConnectez-vous avec vos identifiants habituels (identifiant : '+o.matricule+') :\nhttps://www.eppridad.com/espace-etudiant.html\n\nVous y retrouverez toutes vos formations. Bonne formation !\n📞 +227 99 85 15 32');
+    const wa='https://wa.me/'+normaliserTel(o.tel)+'?text='+msg;
+    const m=document.getElementById('doublonModal');
+    if(m) m.firstElementChild.innerHTML=`<div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:8px">Formation ajoutée</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.75);line-height:1.5">« ${escH(f.titre)} » est maintenant dans l'espace de ${escH(o.prenom)} (matricule ${escH(o.matricule)}). ${deja&&deja.length?'Elle y était déjà : l\'accès est actif.':'Accès valable 1 an.'}<br>Elle se connecte avec ses identifiants habituels.</div>
+      <a href="${wa}" target="_blank" style="display:block;text-align:center;background:#25D366;color:#fff;border-radius:10px;padding:12px;font-size:13px;font-weight:800;text-decoration:none;margin-top:14px">Prévenir sur WhatsApp</a>
+      <button onclick="document.getElementById('doublonModal').remove();if(typeof loadInscriptions==='function')loadInscriptions()" style="width:100%;background:none;color:rgba(255,255,255,.6);border:none;padding:12px;cursor:pointer;font-family:inherit">Fermer</button>`;
+  }catch(e){ if(fb){ fb.style.color='#ef9a9a'; fb.textContent='❌ '+e.message; } }
+}
+
 async function quickActiverAcces(reference, prenom, nom, tel, email, formation_titre, formation_ordre, forceNewAccount){
   showLoadingOverlayV27(true, "Activation de l'accès…");
 
   try{
     if(!_s || _s.role!=='admin' || !_adminPwd){
       throw new Error('Session admin expirée. Reconnectez-vous.');
+    }
+    // Avant de créer un compte : la personne en a-t-elle déjà un ?
+    // (même téléphone, même nom complet, ou même email avec le même prénom)
+    if(!forceNewAccount){
+      const existant = await chercherCompteExistant(prenom, nom, tel, email);
+      if(existant){
+        showLoadingOverlayV27(false);
+        return choixDoublonInscription({reference, prenom, nom, tel, email, formation_titre, formation_ordre, matricule: existant.matricule});
+      }
     }
     const res = await fetch(`${SUPABASE_URL}/functions/v1/creer-apprenant-enligne`, {
       method:'POST',
@@ -5263,6 +5343,10 @@ async function quickActiverAcces(reference, prenom, nom, tel, email, formation_t
       // Le message invite à "confirmer pour créer un nouveau compte" :
       // on propose maintenant vraiment ce choix, au lieu de juste afficher
       // l'erreur sans suite possible.
+      if(result.doublon && !forceNewAccount && result.matriculeExistant){
+        showLoadingOverlayV27(false);
+        return choixDoublonInscription({reference, prenom, nom, tel, email, formation_titre, formation_ordre, matricule: result.matriculeExistant, message: result.message});
+      }
       if(result.doublon && !forceNewAccount){
         showLoadingOverlayV27(false);
         const veutForcer = confirm(
